@@ -1,0 +1,14 @@
+.DS_Store
+build/
+out/
+dist/
+*.xcuserstate
+xcuserdata/
+DerivedData/
+.vs/
+*.user
+*.obj
+*.pdb
+*.ilk
+__pycache__/
+*.pyc
