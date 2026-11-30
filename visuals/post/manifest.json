@@ -1,0 +1,125 @@
+{
+  "styles": "The post stages of every theme, used by each theme's Kosmik visuals and by the Kosmik Look effect (Style). look = uLook (x = active, then per stage: pixel base / opaque / hue); opaque = which uLook component makes it opaque (-1 = none).",
+  "post": [
+    {
+      "id": 0,
+      "name": "Glitch",
+      "shader": "post/glitch.frag",
+      "look": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "opaque": -1
+    },
+    {
+      "id": 1,
+      "name": "Acid",
+      "shader": "post/acid.frag",
+      "look": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "opaque": -1
+    },
+    {
+      "id": 2,
+      "name": "Pixel",
+      "shader": "post/pixel.frag",
+      "look": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "opaque": -1
+    },
+    {
+      "id": 3,
+      "name": "CRT",
+      "shader": "post/crt.frag",
+      "look": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "opaque": 2
+    },
+    {
+      "id": 4,
+      "name": "Prism",
+      "shader": "post/prism.frag",
+      "look": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "opaque": 2
+    },
+    {
+      "id": 5,
+      "name": "Tape",
+      "shader": "post/tape.frag",
+      "look": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "opaque": 1
+    },
+    {
+      "id": 6,
+      "name": "Neon",
+      "shader": "post/neon.frag",
+      "look": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "opaque": -1
+    },
+    {
+      "id": 7,
+      "name": "Haze",
+      "shader": "post/haze.frag",
+      "look": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "opaque": 2
+    },
+    {
+      "id": 8,
+      "name": "Liquid",
+      "shader": "post/liquid.frag",
+      "look": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "opaque": -1
+    },
+    {
+      "id": 9,
+      "name": "Haunt",
+      "shader": "post/haunt.frag",
+      "look": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "opaque": 2
+    }
+  ]
+}

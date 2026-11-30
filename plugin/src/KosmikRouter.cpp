@@ -3,6 +3,7 @@
 // which group each deck has selected and forwards the control over OSC to that group's layer: left deck = layer A,
 // right deck = layer B (group g = layers 2g-1 and 2g). Knobs use soft takeover per layer. The picture passes through.
 #include <FFGLSDK.h>
+#include "kz_gl.h"
 #include <array>
 #include <cmath>
 #include <cstring>
@@ -102,7 +103,7 @@ const std::vector< Control > kControls = {
 };
 // OSC name of the plugin that holds the visuals ("kosmik" once Phase 2 merges every visual into one plugin).
 #ifndef KOSMIK_VISUALS_PLUGIN
-#define KOSMIK_VISUALS_PLUGIN "kosmikpilot"
+#define KOSMIK_VISUALS_PLUGIN "kosmik"
 #endif
 const std::string kVisualsPlugin = KOSMIK_VISUALS_PLUGIN;
 const int kLayers    = 8;
@@ -150,6 +151,13 @@ public:
 		SetFragmentShader( kPassThrough );
 	}
 
+	FFResult SetFloatParameter( unsigned int index, float value ) override
+	{
+		if( index < params.size() && params[ index ]->GetType() == FF_TYPE_EVENT )
+			latch.Note( index, value );
+		return Effect::SetFloatParameter( index, value );
+	}
+
 	void Update() override
 	{
 		for( int d = 0; d < 2; ++d )
@@ -157,8 +165,10 @@ public:
 			const std::string deck = d == 0 ? "L" : "R";
 			for( int g = 1; g <= 4; ++g )
 			{
+				const unsigned int idx = (unsigned int)( d * ( 4 + kControls.size() ) + ( g - 1 ) );// see the constructor's order
 				auto p = GetParam( deck + "Group" + std::to_string( g ) );
-				if( p && p->GetValue() > 0.5f && group[ d ] != g )
+				const bool pressed = latch.Take( idx ) || ( p && p->GetValue() > 0.5f );
+				if( pressed && group[ d ] != g )
 				{
 					group[ d ] = g;
 					pickedUp[ d ].fill( false );// new target layer: every knob waits for pickup again
@@ -217,6 +227,7 @@ private:
 
 	OscOut osc;
 	std::shared_ptr< ParamText > pStatus;
+	kz::Latch latch;
 	unsigned int statusIndex = 0;
 	int group[ 2 ]   = { 1, 1 };
 	bool statusDirty = true;

@@ -1,8 +1,9 @@
-// Tunnel: psychedelic kaleidoscope tunnel (ported from the TouchDesigner rig, 2026-11-30)
-// Uniforms set by the Kosmik plugin (same meaning as in TouchDesigner):
+// Tunnel: translated from the TouchDesigner rig (tunnel.frag) by tools/td2ffgl.py.
+// Edit this file from now on; see plugin/glsl/kz_header.glsl for the uniforms and inputs.
+// Tunnel: psychedelic kaleidoscope tunnel (1280x720, premultiplied alpha output)
+// Uniforms (Vectors page of the GLSL TOP):
 //   uAudio = (low, mid, high, beat)      uCtl = (intensity, speed, organic, hue)
 //   uTime  = (phase: integrated speed, aspect, glitch, beatcount)   uExtra = (scene, drive, 0, 0)
-// Available from the plugin: in vec2 i_uv; out vec4 fragColor; uniform vec2 resolution;
 
 float hash21(vec2 p) {
     p = fract(p * vec2(123.34, 456.21));
@@ -21,23 +22,25 @@ vec3 pal(float t) {
     return 0.5 + 0.5 * cos(6.28318 * (vec3(0.0, 0.33, 0.67) + t));
 }
 
-vec4 kosmikVisual(vec2 st) {
-    vec2 uv = (st - 0.5) * vec2(uTime.y, 1.0);
+void main() {
+    vec2 uv = (i_uv - 0.5) * vec2(uTime.y, 1.0);
 
     float inten = uCtl.x;
     float speed = uCtl.y;
     float organic = uCtl.z;
     float hue = uCtl.w;
     float low = uAudio.x, mid = uAudio.y, high = uAudio.z, beat = uAudio.w;
-    float t = uTime.x;
+    float t = uTime.x;                       // already speed-integrated, so speed changes never jump
     int sc = int(mod(uExtra.x, 4.0));
 
+    // organic domain warp: 0 = rigid geometry, 1 = smoky wobble
     vec2 w = uv;
     for (int i = 0; i < 3; i++) {
         w += organic * 0.10 * vec2(sin(w.y * 2.7 + t * 1.3 + float(i)),
                                    cos(w.x * 2.3 - t * 1.1 + float(i) * 1.7));
     }
 
+    // kaleidoscope fold (8 segments), mids rotate it
     float r = length(w);
     float a = atan(w.y, w.x) + t * 0.2 + mid * 0.6;
     float segs = sc == 0 ? 8.0 : (sc == 1 ? 6.0 : (sc == 2 ? 12.0 : 4.0));
@@ -45,6 +48,7 @@ vec4 kosmikVisual(vec2 st) {
     a = abs(mod(a, sector) - sector * 0.5);
     vec2 k = r * vec2(cos(a), sin(a));
 
+    // tunnel depth: bass and beat push you forward
     float depth = 0.5 / (r + 0.06) + t * 1.5 + low * 1.4 + beat * 0.8;
 
     float ringF = sc == 3 ? 8.0 : (sc == 2 ? 18.0 : 14.0);
@@ -63,6 +67,7 @@ vec4 kosmikVisual(vec2 st) {
     col *= 0.25 + inten * (0.55 + 0.9 * low + 0.6 * beat);
     col = clamp(col, 0.0, 1.0);
 
+    // transparent where dark, color <= alpha keeps it a valid premultiplied pixel
     float alpha = max(col.r, max(col.g, col.b));
-    return vec4(col, alpha);
+    fragColor = (vec4(col, alpha));
 }

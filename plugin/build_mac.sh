@@ -35,12 +35,13 @@ PLIST
   codesign --force --sign - "$B" >/dev/null
   echo "built $B ($(lipo -archs "$B/Contents/MacOS/$2"))"
 }
-build KosmikPilot "Kosmik Pilot"
+build Kosmik "Kosmik"
+build KosmikLook "Kosmik Look"
 build KosmikRouter "Kosmik Router"
 if [ "$INSTALL" = 1 ]; then
   DEST="$HOME/Documents/Resolume Arena/Extra Effects"
   mkdir -p "$DEST"
-  for b in "Kosmik Pilot" "Kosmik Router"; do
+  for b in "Kosmik" "Kosmik Look" "Kosmik Router"; do
     # ditto replaces the bundle's files in place (no recursive delete needed)
     ditto "${OUT:?}/$b.bundle" "${DEST:?}/$b.bundle"
   done

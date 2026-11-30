@@ -16,6 +16,24 @@ controller mapping are the same on both.
 - A Hercules DJControl Mix Ultra (the controller mapping is made for it)
 - A microphone or line input for the audio reaction
 
+## What's in it now (Phase 2: Classic)
+- **Kosmik** (source, ID `KZMK`): every visual in one plugin, picked with the **Visual** option, so every clip has the
+  same OSC/MIDI addresses (`.../video/source/kosmik/<param>`). Knobs Intensity, Speed, Organic, Hue, Glitch, Audio;
+  Scene + Next scene, Look 1-4 + Next look / Store look (stored with the clip), Reset, Freeze, Scrub, Resolution
+  (Full / 75 / 50 / 33 %), Debug meters, Input and FPS read-outs. Set the clip's **FFT** to **External** and Arena's
+  Preferences > Audio > External Audio FFT Input to your microphone for the audio reaction.
+- **Kosmik Look** (effect, `KZLK`): the theme post stages (Glitch, Acid, Pixel, CRT, Prism, Tape, Neon, Haze, Liquid,
+  Haunt) on any clip, layer or group.
+- **Kosmik Router** (effect, `KZRT`, on the composition): gives each Hercules deck its own output group (left = layer
+  A, right = layer B) with soft takeover; needs Arena's OSC input on port 7000.
+- Visuals: `visuals/<theme>/manifest.json` lists them (passes, feedback, textures, post stage, calm defaults). Only the
+  selected visual is compiled; a shader that fails shows a test pattern and writes the error to Arena's log.
+
+Build: `plugin/build_mac.sh [--dev] [--install]` on macOS (`--dev` reloads shaders from `visuals/` while Arena runs),
+CMake on Windows (see `CMakeLists.txt`); CI builds both and a Windows self-test kit on every push.
+New visual from the TouchDesigner rig: `python3 tools/td2ffgl.py <td.frag> visuals/<theme>/<name>.frag`, add it to the
+theme's manifest (next free `id`, never reuse one), `python3 tools/check_shaders.py`.
+
 ## Layout (planned)
 | Folder | Holds |
 |---|---|
