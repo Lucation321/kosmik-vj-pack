@@ -40,3 +40,4 @@ function(kosmik_plugin target display_name)
 endfunction()
 
 kosmik_plugin(KosmikPilot "Kosmik Pilot")
+kosmik_plugin(KosmikRouter "Kosmik Router")

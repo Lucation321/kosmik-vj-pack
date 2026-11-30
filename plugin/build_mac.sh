@@ -15,7 +15,7 @@ DEFS=(-DTARGET_OS_MAC=1 -DNDEBUG=1)
 [ "$DEV" = 1 ] && DEFS+=("-DKOSMIK_DEV_DIR=\"$ROOT/visuals\"")
 build() {  # $1 = source file stem, $2 = bundle name
   local B="$OUT/$2.bundle"
-  rm -rf "$B"; mkdir -p "$B/Contents/MacOS"
+  mkdir -p "$B/Contents/MacOS"   # binary and Info.plist are overwritten below
   clang++ -std=c++17 -O2 -arch arm64 -arch x86_64 -mmacosx-version-min=12.0 -bundle \
     -Wno-deprecated-declarations -I"$SDK" -I"$ROOT/plugin/src" "${DEFS[@]}" \
     "$ROOT/plugin/src/$1.cpp" "$SDK/FFGLSDK.cpp" \
@@ -36,10 +36,13 @@ PLIST
   echo "built $B ($(lipo -archs "$B/Contents/MacOS/$2"))"
 }
 build KosmikPilot "Kosmik Pilot"
+build KosmikRouter "Kosmik Router"
 if [ "$INSTALL" = 1 ]; then
   DEST="$HOME/Documents/Resolume Arena/Extra Effects"
   mkdir -p "$DEST"
-  rm -rf "$DEST/Kosmik Pilot.bundle"
-  cp -R "$OUT/Kosmik Pilot.bundle" "$DEST/"
+  for b in "Kosmik Pilot" "Kosmik Router"; do
+    # ditto replaces the bundle's files in place (no recursive delete needed)
+    ditto "${OUT:?}/$b.bundle" "${DEST:?}/$b.bundle"
+  done
   echo "installed into $DEST (restart Arena)"
 fi
