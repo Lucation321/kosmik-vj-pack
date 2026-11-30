@@ -122,7 +122,7 @@ for f in frags:
     parts.append(f'\t{{ "{f.parent.name}/{f.name}", {cstr(f.read_text(encoding="utf-8"))} }},')
 parts += ["};", "", "static const std::vector< KzVisual > kzVisuals = {"]
 for vid, t, v in visuals:
-    d = t["defaults"]
+    d = dict(t["defaults"], **v.get("defaults", {}))  # per-visual defaults override the theme's
     look = v.get("look", t.get("look", [1, 1, 0, 0]))
     passes = []
     for p in v["passes"]:

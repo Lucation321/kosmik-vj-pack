@@ -1,0 +1,103 @@
+{
+  "theme": "Haze",
+  "about": "Bold plain shapes of light for a hazy room (a dot = a rod, a line = a sheet, a ring = a cone). White by default, moves at rest.",
+  "rate": [
+    0.0,
+    1.2
+  ],
+  "rate_note": "phase speed = 1.2 x Speed^2: Snake about one cell a second at Speed 0.5 (THEMES.md); 0 = frozen",
+  "defaults": {
+    "intensity": 1.0,
+    "speed": 0.5,
+    "organic": 0.3,
+    "hue": 0.0,
+    "glitch": 0.0,
+    "audio": 0.4
+  },
+  "post": "post/haze.frag",
+  "look": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "visuals": [
+    {
+      "id": 4,
+      "name": "Snake",
+      "scenes": 3,
+      "defaults": {
+        "organic": 0.0
+      },
+      "passes": [
+        {
+          "shader": "haze/snake.frag"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Sweep",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "haze/sweep.frag"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Blocks",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "haze/blocks.frag"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Ring",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "haze/ring.frag"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Beams",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "haze/beams.frag"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Dots",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "haze/dots.frag"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Flash",
+      "scenes": 3,
+      "defaults": {
+        "organic": 0.4,
+        "audio": 0.0
+      },
+      "passes": [
+        {
+          "shader": "haze/flash.frag"
+        }
+      ]
+    }
+  ]
+}

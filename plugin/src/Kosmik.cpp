@@ -292,6 +292,14 @@ private:
 			if( pFreeze->GetValue() > 0.5f )
 				Push( pFreeze, 0.0f );
 		}
+		// Picking another visual loads its calm defaults (not when a composition loads: the first frame only records it).
+		if( V && lastVisual >= 0 && vi != lastVisual )
+		{
+			for( int k = 0; k < kKnobs; ++k )
+				Push( pKnob[ k ], V->defaults[ k ] );
+			Push( pScene, 0.0f );
+		}
+		lastVisual = vi;
 		const int look = (int)std::lround( pLook->GetRealValue() );
 		if( Fired( pStoreLook ) )
 			StoreLook( vi, look );
@@ -602,7 +610,7 @@ private:
 	int fpsFrames = 0;
 	float phase = 0.0f, beatEnv = 0.0f, bassAvg = 0.0f, sinceBeat = 1.0f;
 	float peak[ 3 ] = { 0.02f, 0.02f, 0.02f };
-	int beatCount = 0, reloadTick = 0, meterTick = 0, lastLook = -1, sampleRateSeen = 0;
+	int beatCount = 0, reloadTick = 0, meterTick = 0, lastLook = -1, lastVisual = -1, sampleRateSeen = 0;
 };
 
 static PluginInstance p = Source::CreatePlugin< Kosmik >( {
