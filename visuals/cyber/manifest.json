@@ -1,0 +1,110 @@
+{
+  "theme": "Cyber",
+  "about": "Cyberpunk / synthwave night city in neon magenta, cyan and orange; calm, almost still at rest.",
+  "rate": [
+    0.0,
+    1.0
+  ],
+  "rate_note": "phase speed = Speed^2 units/s like Acid; check the feel against TD",
+  "defaults": {
+    "intensity": 1.0,
+    "speed": 0.15,
+    "organic": 0.3,
+    "hue": 0.0,
+    "glitch": 0.0,
+    "audio": 0.4
+  },
+  "post": "post/neon.frag",
+  "look": [
+    1,
+    1,
+    0,
+    0
+  ],
+  "textures": {
+    "neon_text_0": {
+      "file": "assets/cyber/neon_text_0.png"
+    },
+    "neon_text_1": {
+      "file": "assets/cyber/neon_text_1.png"
+    },
+    "neon_text_2": {
+      "file": "assets/cyber/neon_text_2.png"
+    },
+    "neon_glow_0": {
+      "file": "assets/cyber/neon_glow_0.png"
+    },
+    "neon_glow_1": {
+      "file": "assets/cyber/neon_glow_1.png"
+    },
+    "neon_glow_2": {
+      "file": "assets/cyber/neon_glow_2.png"
+    }
+  },
+  "visuals": [
+    {
+      "id": 17,
+      "name": "Sunset",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "cyber/sunset.frag"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "City",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "cyber/city.frag"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Beams",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "cyber/beams.frag"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Neon",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "cyber/neon.frag",
+          "inputs": [
+            "tex:neon_text_#",
+            "tex:neon_glow_#"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Trails",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "cyber/trails.frag"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Rings",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "cyber/rings.frag"
+        }
+      ]
+    }
+  ]
+}

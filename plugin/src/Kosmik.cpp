@@ -529,7 +529,19 @@ private:
 					ins.push_back( output( std::min( n - 1, (size_t)std::atoi( nm.c_str() + 5 ) ) ) );
 				else if( nm.compare( 0, 4, "tex:" ) == 0 )
 				{
-					const std::string tn = nm.substr( 4 );
+					// "tex:name_#" = one texture per scene: # is the scene number (falls back to 0 if missing)
+					std::string tn   = nm.substr( 4 );
+					const size_t hp = tn.find( '#' );
+					if( hp != std::string::npos )
+					{
+						const int sc        = (int)std::lround( pScene->GetRealValue() );
+						std::string perScene = tn;
+						perScene.replace( hp, 1, std::to_string( sc ) );
+						bool found = false;
+						for( const auto& t : kzTextures )
+							found = found || perScene == t.name;
+						tn.replace( hp, 1, found ? std::to_string( sc ) : "0" );
+					}
 					int tw = 1, th = 1;
 					for( const auto& t : kzTextures )
 						if( tn == t.name )
