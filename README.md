@@ -20,12 +20,17 @@ controller mapping are the same on both.
 - **Kosmik** (source, ID `KZMK`): every visual in one plugin, picked with the **Visual** option, so every clip has the
   same OSC/MIDI addresses (`.../video/source/kosmik/<param>`). Knobs Intensity, Speed, Organic, Hue, Glitch, Audio;
   Scene + Next scene, Look 1-4 + Next look / Store look (stored with the clip), Reset, Freeze, Scrub, Resolution
-  (Full / 75 / 50 / 33 %), Debug meters, Input and FPS read-outs. Set the clip's **FFT** to **External** and Arena's
+  (Global / Full / 75 / 50 / 33 %), Debug meters, Input and FPS read-outs. Set the clip's **FFT** to **External** and Arena's
   Preferences > Audio > External Audio FFT Input to your microphone for the audio reaction.
 - **Kosmik Look** (effect, `KZLK`): the theme post stages (Glitch, Acid, Pixel, CRT, Prism, Tape, Neon, Haze, Liquid,
   Haunt) on any clip, layer or group.
 - **Kosmik Router** (effect, `KZRT`, on the composition): gives each Hercules deck its own output group (left = layer
   A, right = layer B) with soft takeover; needs Arena's OSC input on port 7000.
+- **Per-computer quality:** `Kosmik settings.txt` next to the plugins (created on first run, read live):
+  `quality = full | high | medium | low` (100 / 75 / 50 / 33 % render size, or a percentage). Every clip whose
+  Resolution is "Global" (the default) follows it, so one composition runs on a fast and a slow computer.
+  For layers that cover only part of the projector, 720p clips also help:
+  `python3 tools/make_test_composition.py --clip-size 1280x720`.
 - Visuals: `visuals/<theme>/manifest.json` lists them (passes, feedback, textures, post stage, calm defaults). Only the
   selected visual is compiled; a shader that fails shows a test pattern and writes the error to Arena's log.
 

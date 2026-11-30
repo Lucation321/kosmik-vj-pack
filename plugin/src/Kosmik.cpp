@@ -11,6 +11,7 @@
 #include <sstream>
 #include <sys/stat.h>
 #include "kz_gl.h"
+#include "kz_settings.h"
 #include "generated/textures.h"
 
 using namespace ffglqs;
@@ -85,7 +86,8 @@ public:
 		AddParam( pLowIn = Param::Create( "LowIn", 0.0f ) );
 		AddParam( pMidIn = Param::Create( "MidIn", 0.0f ) );
 		AddParam( pHighIn = Param::Create( "HighIn", 0.0f ) );
-		AddParam( pRes = ParamOption::Create( "Resolution", { { "Full", 0 }, { "75%", 1 }, { "50%", 2 }, { "33%", 3 } } ) );
+		// "Global" follows the quality line in "Kosmik settings.txt" next to the plugins (one setting per computer).
+		AddParam( pRes = ParamOption::Create( "Resolution", { { "Global", 0 }, { "Full", 1 }, { "75%", 2 }, { "50%", 3 }, { "33%", 4 } } ) );
 		AddParam( pDebug = ParamBool::Create( "Debug", false ) );
 		AddParam( pInput = Param::Create( "Input", 0.0f ) );// written by the plugin: input level, shows audio arrives
 		AddParam( pFFT = ParamFFT::Create( "FFT", 512 ) );// 512 bins (47 Hz each) is plenty and 4x less to copy per clip
@@ -483,7 +485,8 @@ private:
 			return;
 		}
 		const KzVisual& V = kzVisuals[ vi ];
-		const float scale = kScales[ std::max( 0, std::min( 3, (int)std::lround( pRes->GetRealValue() ) ) ) ];
+		const int res     = std::max( 0, std::min( 4, (int)std::lround( pRes->GetRealValue() ) ) );
+		const float scale = res == 0 ? kz::SettingsFile::Get().Current().scale : kScales[ res - 1 ];
 		const size_t n = vg->passes.size();
 		// Direct path: one full-size pass, no feedback, and a post stage that is a plain copy at Glitch 0
 		// (manifest "clean_post": true) -> draw the visual straight into Arena's framebuffer (saves a pass per clip).

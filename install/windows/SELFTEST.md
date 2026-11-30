@@ -28,6 +28,10 @@ Write your answers into a text file (or just a message) as you go. The numbers i
 2. Click the column header **Load Test** (8 layers play at once). Click any playing clip; in its parameters
    (bottom panel) find **FPS** under Kosmik.
    - [4] The FPS value with 1 clip playing and with Load Test playing.
+   - With Load Test still playing, open the file `Documents\Resolume Arena\Extra Effects\Kosmik settings.txt`
+     (the plugin creates it the first time it runs) in Notepad, change `quality = full` to `quality = medium`,
+     save. Within 2 seconds the visuals render at half resolution (no restart needed).
+   - [4b] The FPS value with `quality = medium`. Then set it back to `full` (or keep `medium` if full was below 50).
 3. [5] Your graphics card and Windows version: press Win + R, type `dxdiag`, Enter; write down the
    **Display** tab's "Name" and the **System** tab's "Operating System".
 4. Click **Look Test**: the tunnel with an old-TV (CRT) look. Click the clip, scroll to **Kosmik Look**, change

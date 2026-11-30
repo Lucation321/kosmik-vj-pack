@@ -1,21 +1,28 @@
 #!/usr/bin/env python3
 """Write the self-test composition composition/Kosmik Selftest.avc (Resolume Arena 7.29 format, Mac and Windows).
 
-Usage: python3 tools/make_test_composition.py [out.avc]
+Usage: python3 tools/make_test_composition.py [out.avc] [--clip-size 1280x720]
 
 One deck, 4 groups "Out 1-4" x layers A / B (the real rig's layout), 1920x1080, Kosmik Router on the composition:
   column 1-4  Tunnel / Fluid / Grid / Logo on layer 1 only (Out 1 A): one clean picture each
   column 5    "Load test": 8 layers at once (Tunnel, Fluid, Grid, Logo x 2): the frame-rate test
   column 6    "Look test": Tunnel with the Kosmik Look effect (style CRT, amount 0.5) on layer 1
+--clip-size renders every clip at that size (Arena scales it into the 1920x1080 composition): less work for Arena and
+the GPU when layers only cover part of the projector. Default 1920x1080.
 Clips are stored by plugin ID (KZMK / KZLK / KZRT), never by file path, and every Kosmik clip listens to Arena's
 external audio input (FFT = External). Only the values that differ from the defaults are written; Arena fills in
 the rest when it loads the file.
 """
-import pathlib, sys
+import argparse, pathlib
 from xml.sax.saxutils import quoteattr
 
 root = pathlib.Path(__file__).resolve().parent.parent
-out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else root / "composition" / "Kosmik Selftest.avc"
+ap = argparse.ArgumentParser()
+ap.add_argument("out", nargs="?", default=str(root / "composition" / "Kosmik Selftest.avc"))
+ap.add_argument("--clip-size", default="1920x1080")
+args = ap.parse_args()
+out = pathlib.Path(args.out)
+CW, CH = (int(x) for x in args.clip_size.lower().split("x"))
 
 VISUALS = {"Tunnel": 0, "Fluid": 1, "Grid": 2, "Logo": 3}
 STYLES = {"Glitch": 0, "Acid": 1, "Pixel": 2, "CRT": 3}
@@ -60,9 +67,9 @@ def clip(layer, column, visual, look_style=None):
     params = choice("Visual", "FLOAT", VISUALS[visual]) + choice("FFT", "INT32", 2)
     return (f'<Clip name="Clip" uniqueId="{uid()}" layerIndex="{layer}" columnIndex="{column}">'
             + name_param("Kosmik", visual if look_style is None else f"{visual} + Look") +
-            '<VideoTrack name="VideoTrack"><Params name="Params">' + rng("Width", "1920", "1920") + rng("Height", "1080", "1080") +
+            '<VideoTrack name="VideoTrack"><Params name="Params">' + rng("Width", "1920", CW) + rng("Height", "1080", CH) +
             f'</Params><RenderPass name="RenderPassChain">{effects}</RenderPass>'
-            '<PrimarySource><VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">'
+            f'<PrimarySource><VideoSource storage="0" name="VideoSource" width="{CW}" height="{CH}" type="GeneratorVideoSource">'
             f'<RenderPass name="Kosmik" type="FFGLGenerator" uniqueTypeId="KZMK" uniqueId="{uid()}" baseType="Generator">'
             f'<Params name="Params">{params}</Params><FFGLPlugin name="FFGLPlugin" uniqueId="KZMK"/></RenderPass>'
             '</VideoSource></PrimarySource></VideoTrack></Clip>')
