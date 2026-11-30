@@ -49,7 +49,9 @@ jobs:
       - run: |
           cd build/Release
           for b in *.bundle; do codesign --force --sign - "$b"; done
-          ditto -c -k --keepParent *.bundle ../kosmik-plugins-mac.zip
+          mkdir -p ../kosmik-plugins-mac
+          cp -R *.bundle ../kosmik-plugins-mac/
+          ditto -c -k --keepParent ../kosmik-plugins-mac ../kosmik-plugins-mac.zip
       - uses: actions/upload-artifact@v4
         with:
           name: kosmik-plugins-mac
