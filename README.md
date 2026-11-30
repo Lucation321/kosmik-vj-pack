@@ -4,8 +4,11 @@ Audio-reactive generative visuals for **Resolume Arena**, played live with a **H
 Everything runs inside Arena: the visuals are FFGL plugins (Windows and macOS), so there is no other software to run
 next to it.
 
-**Status: work in progress.** Nothing here is ready to install yet. When it is, every version will be on the
-Releases page as one zip per system, with a double-click installer and a step-by-step guide.
+**Status: work in progress.** Nothing here is ready to install yet.
+
+**Two versions, one pack:** every release will have a **Windows** zip and a **macOS** zip (Apple Silicon and Intel),
+built from the same code, each with a double-click installer and a step-by-step guide. The composition and the
+controller mapping are the same on both.
 
 ## What you will need
 - Resolume Arena 7.29 or newer (Arena, not Avenue: the pack uses Advanced Output for projection mapping)
