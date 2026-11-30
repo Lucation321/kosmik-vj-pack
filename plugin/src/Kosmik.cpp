@@ -327,8 +327,8 @@ private:
 		}
 		// Clock: speed-integrated so speed changes never jump; Freeze stops it, Scrub offsets it.
 		const float speed = pKnob[ kSpeed ]->GetValue();
-		if( !( pFreeze->GetValue() > 0.5f ) && V )
-			phase += dt * ( V->rate[ 0 ] + V->rate[ 1 ] * speed * speed );
+		const float rate  = ( !( pFreeze->GetValue() > 0.5f ) && V ) ? V->rate[ 0 ] + V->rate[ 1 ] * speed * speed : 0.0f;
+		phase += dt * rate;
 		const float t = phase + ( pScrub->GetValue() - 0.5f ) * 10.0f;
 
 		const float aspect = currentViewport.height > 0 ? (float)currentViewport.width / (float)currentViewport.height : 16.0f / 9.0f;
@@ -337,7 +337,7 @@ private:
 		Set4( u.audio, low, mid, high, beat );
 		Set4( u.ctl, pKnob[ kIntensity ]->GetValue(), speed, pKnob[ kOrganic ]->GetValue(), hue );
 		Set4( u.time, t, aspect, glitch, (float)beatCount );
-		Set4( u.extra, (float)std::lround( pScene->GetRealValue() ), 0.0f, 0.0f, 0.0f );
+		Set4( u.extra, (float)std::lround( pScene->GetRealValue() ), rate, 0.0f, 0.0f );// y = phase units per second (Acid Trails)
 		if( V )
 			Set4( u.look, V->look[ 0 ], V->look[ 1 ], V->look[ 2 ], V->look[ 3 ] );
 		Set4( u.post, glitch, timeNow, beat, hue );

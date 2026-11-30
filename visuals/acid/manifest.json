@@ -1,0 +1,88 @@
+{
+  "theme": "Acid",
+  "about": "Acid house / psychedelic / fractal in colour; calm, almost still at rest, the controller brings it to life.",
+  "rate": [
+    0.0,
+    1.0
+  ],
+  "rate_note": "phase speed = Speed^2 units/s (0 = frozen, barely creeps at the default 0.15); check the feel against TD",
+  "defaults": {
+    "intensity": 1.0,
+    "speed": 0.15,
+    "organic": 0.3,
+    "hue": 0.0,
+    "glitch": 0.0,
+    "audio": 0.4
+  },
+  "post": "post/acid.frag",
+  "look": [
+    1,
+    1,
+    0,
+    0
+  ],
+  "visuals": [
+    {
+      "id": 11,
+      "name": "Mandel",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "acid/mandel.frag"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Julia",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "acid/julia.frag"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Kali",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "acid/kali.frag"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Warp",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "acid/warp.frag"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Trails",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "acid/trails.frag",
+          "feedback": true,
+          "format": "rgba16f"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Box",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "acid/box.frag"
+        }
+      ]
+    }
+  ]
+}
