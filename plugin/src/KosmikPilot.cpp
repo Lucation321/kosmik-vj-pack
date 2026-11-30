@@ -68,13 +68,14 @@ public:
 		const float dt = std::max( 0.0f, std::min( deltaTime, 0.1f ) );
 
 		// Our own bands from Arena's FFT, with a slow auto-gain per band (like the TouchDesigner rig).
-		Audio& a       = audioParams[ pFFT ];
-		const float raw[ 3 ] = { a.GetBass(), a.GetMed(), a.GetHigh() };
+		// Bands straight from Arena's FFT bins (linear magnitudes, 0 Hz .. sampleRate/2), in dB mapped to 0-1:
+		// -80 dB = 0, -20 dB = 1. (The SDK's Audio helper returns 0 unless its gain is set, so we don't use it.)
+		const float raw[ 3 ] = { BandLevel( 30.0f, 150.0f ), BandLevel( 150.0f, 2000.0f ), BandLevel( 2000.0f, 12000.0f ) };
 		float band[ 3 ];
 		bool anyData = false;
 		for( int i = 0; i < 3; ++i )
 		{
-			if( raw[ i ] > 1e-5f )
+			if( raw[ i ] > 0.0f )
 				anyData = true;
 			peak[ i ] = std::max( raw[ i ], peak[ i ] * std::pow( 0.5f, dt / 8.0f ) );
 			band[ i ] = clamp01( raw[ i ] / std::max( peak[ i ], 0.02f ) );
@@ -97,12 +98,23 @@ public:
 		const float beat = clamp01( beatEnv * sens );
 		if( ++meterTick % 6 == 0 )
 		{
-			const float level = clamp01( std::sqrt( std::max( 0.0f, a.GetVolume() ) ) * 2.0f );
+			const float level = BandLevel( 30.0f, 12000.0f );
 			if( std::fabs( level - pInput->GetValue() ) > 0.002f )
 			{
 				pInput->SetValue( level );
 				RaiseParamEvent( IndexOf( "Input" ), FF_EVENT_FLAG_VALUE );
 			}
+#ifdef KOSMIK_DEV_DIR
+			if( ++diagTick % 20 == 0 )// dev builds: raw FFT numbers from Arena, about every 2 s
+			{
+				float mx = 0.0f;
+				for( float v : pFFT->fftData )
+					mx = std::max( mx, v );
+				FFGLLog::LogToHost( ( "Kosmik: fft bins=" + std::to_string( pFFT->fftData.size() ) + " max=" + std::to_string( mx ) +
+				                      " low=" + std::to_string( raw[ 0 ] ) + " mid=" + std::to_string( raw[ 1 ] ) + " high=" + std::to_string( raw[ 2 ] ) +
+				                      " sr=" + std::to_string( sampleRateSeen ) ).c_str() );
+			}
+#endif
 			if( !loggedFFT && anyData )
 			{
 				loggedFFT = true;
@@ -145,7 +157,29 @@ public:
 		shader.Set( "uHost", bpm / 200.0f, barPhase, anyData ? 1.0f : 0.0f, pDebug->GetValue() > 0.5f ? 1.0f : 0.0f );
 	}
 
+	void SetSampleRate( unsigned int sampleRate ) override
+	{
+		sampleRateSeen = (int)sampleRate;
+		Source::SetSampleRate( sampleRate );
+	}
+
 private:
+	// Loudest bin between two frequencies, in dB, mapped -80 dB -> 0 and -20 dB -> 1.
+	float BandLevel( float fromHz, float toHz ) const
+	{
+		const auto& bins = pFFT->fftData;
+		if( bins.empty() )
+			return 0.0f;
+		const float nyquist = ( sampleRateSeen > 0 ? (float)sampleRateSeen : 48000.0f ) * 0.5f;
+		const size_t a      = (size_t)std::max( 1.0f, fromHz / nyquist * (float)bins.size() );
+		const size_t b      = std::min( bins.size(), (size_t)( toHz / nyquist * (float)bins.size() ) + 1 );
+		float mx            = 0.0f;
+		for( size_t i = a; i < b; ++i )
+			mx = std::max( mx, bins[ i ] );
+		const float db = 20.0f * std::log10( std::max( mx, 1e-6f ) );
+		return clamp01( ( db + 80.0f ) / 60.0f );
+	}
+
 	unsigned int IndexOf( const std::string& name ) const
 	{
 		for( unsigned int i = 0; i < params.size(); ++i )
@@ -204,6 +238,8 @@ private:
 	int reloadTick = 0;
 	int meterTick  = 0;
 	bool loggedFFT = false;
+	int diagTick   = 0;
+	int sampleRateSeen = 0;
 	long long lastMtime = 0;
 	std::string lastGoodBase;
 };
