@@ -12,3 +12,4 @@ DerivedData/
 *.ilk
 __pycache__/
 *.pyc
+plugin/src/generated/
