@@ -27,4 +27,8 @@ Releases page as one zip per system, with a double-click installer and a step-by
 | `tools/` | build and test scripts |
 
 ## Licence
-Not decided yet. Until a licence file is added, all rights are reserved.
+- Code and shaders: MIT (see `LICENSE`): use, change and share them, keep the copyright notice.
+- The Kosmik constellation logo and other Kosmik brand art in `assets/` are **not** covered by the MIT licence: all
+  rights reserved. They are included only so the pack works as made; don't reuse them elsewhere.
+- Third-party parts keep their own licences (Resolume FFGL SDK: BSD-3-Clause; fonts: SIL Open Font License),
+  stored next to them.
