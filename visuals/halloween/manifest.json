@@ -1,0 +1,86 @@
+{
+  "theme": "Halloween",
+  "about": "Original Halloween pieces: raymarched jack-o'-lanterns, a moonlit graveyard in silhouettes, sheet ghosts in fog, eyes in the dark, spider webs with dew; calm at rest, the controller brings it to life. Haunt (stock footage) stays in the TouchDesigner rig / a local video deck.",
+  "rate": [
+    0.0,
+    1.0
+  ],
+  "rate_note": "phase speed = Speed^2 units/s like Acid, Cyber and Saver (the hw_* clips are copies of the same TD clip template); check the feel against TD",
+  "defaults": {
+    "intensity": 1.0,
+    "speed": 0.15,
+    "organic": 0.3,
+    "hue": 0.0,
+    "glitch": 0.0,
+    "audio": 0.4
+  },
+  "post": "post/haunt.frag",
+  "look": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "visuals": [
+    {
+      "id": 29,
+      "name": "Pumpkins",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "halloween/pumpkins.frag",
+          "scale": 0.75,
+          "inputs": [
+            "tex:logo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "name": "Graveyard",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "halloween/graveyard.frag"
+        }
+      ],
+      "look": [
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": 31,
+      "name": "Ghosts",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "halloween/ghosts.frag"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "name": "Eyes",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "halloween/eyes.frag"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "name": "Web",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "halloween/web.frag"
+        }
+      ]
+    }
+  ]
+}
