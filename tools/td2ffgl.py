@@ -50,7 +50,12 @@ def main():
     src = pathlib.Path(a.src)
     text = src.read_text(encoding="utf-8")
     if a.common:
-        text = pathlib.Path(a.common).read_text(encoding="utf-8") + "\n" + text
+        common = pathlib.Path(a.common)
+        marker = "//#include " + common.stem          # retro: the shader says where (after its #defines)
+        if marker in text:
+            text = text.replace(marker, common.read_text(encoding="utf-8"))
+        else:
+            text = common.read_text(encoding="utf-8") + "\n" + text
     body, extra = translate(text)
     head = f"// {a.name or src.stem}: translated from the TouchDesigner rig ({src.name}) by tools/td2ffgl.py.\n" \
            "// Edit this file from now on; see plugin/glsl/kz_header.glsl for the uniforms and inputs.\n"

@@ -1,0 +1,25 @@
+{
+  "theme": "Retro",
+  "about": "Glitch art, very old computers and meme energy, all original pastiche drawn in code: a rolling-hills desktop with error pop-ups, a dancing pixel cat, a worn VHS tape, screensavers, text-mode screens. Calm at rest, the controller brings it to life. Mosh (datamosh on own camera footage) stays in the TouchDesigner rig for now.",
+  "rate": [0.0, 1.2],
+  "rate_note": "phase speed = 1.2 x Speed^2 units/s, as rg_common.glsl documents for the TD clips; check the feel against TD",
+  "defaults": { "intensity": 1.0, "speed": 0.15, "organic": 0.3, "hue": 0.0, "glitch": 0.0, "audio": 0.4 },
+  "post": "post/tape.frag",
+  "look": [1, 0, 0, 0],
+  "textures": {
+    "font": { "file": "assets/retro/font.png" },
+    "cat": { "file": "assets/retro/cat_sprites.png" }
+  },
+  "visuals": [
+    { "id": 39, "name": "Desktop", "scenes": 3, "look": [1, 1, 0, 0],
+      "passes": [ { "shader": "retro/desktop.frag", "inputs": [ "tex:font", "tex:logo" ] } ] },
+    { "id": 40, "name": "Cat", "scenes": 3, "scene_looks": [ [1, 0, 0, 0], [1, 0, 0, 0], [1, 1, 0, 0] ],
+      "passes": [ { "shader": "retro/cat.frag", "inputs": [ "tex:font", "tex:cat" ] } ] },
+    { "id": 41, "name": "VHS", "scenes": 3,
+      "passes": [ { "shader": "retro/vhs.frag", "inputs": [ "tex:font", "tex:logo" ] } ] },
+    { "id": 42, "name": "Saver", "scenes": 3,
+      "passes": [ { "shader": "retro/saver.frag", "inputs": [ "tex:font", "tex:logo" ] } ] },
+    { "id": 43, "name": "ASCII", "scenes": 3,
+      "passes": [ { "shader": "retro/ascii.frag", "inputs": [ "tex:font", "tex:logo" ] } ] }
+  ]
+}

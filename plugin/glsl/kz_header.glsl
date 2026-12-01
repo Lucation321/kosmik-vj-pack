@@ -3,7 +3,7 @@
 uniform vec4 uAudio;   // low, mid, high, beat
 uniform vec4 uCtl;     // intensity, speed, organic, hue
 uniform vec4 uTime;    // phase (speed-integrated), aspect, glitch, beat count
-uniform vec4 uExtra;   // scene, phase rate (units per second), 0, 0
+uniform vec4 uExtra;   // scene, phase rate (units per second), Audio knob, 0
 uniform vec4 uLook;    // active, pixel base, 0, 0 (post stages)
 uniform vec4 uPost;    // glitch, time, beat, hue (post stages)
 uniform vec4 uGlitch;  // = uPost (the Classic glitch stage)

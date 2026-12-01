@@ -337,9 +337,18 @@ private:
 		Set4( u.audio, low, mid, high, beat );
 		Set4( u.ctl, pKnob[ kIntensity ]->GetValue(), speed, pKnob[ kOrganic ]->GetValue(), hue );
 		Set4( u.time, t, aspect, glitch, (float)beatCount );
-		Set4( u.extra, (float)std::lround( pScene->GetRealValue() ), rate, 0.0f, 0.0f );// y = phase units per second (Acid Trails)
+		Set4( u.extra, (float)std::lround( pScene->GetRealValue() ), rate, pKnob[ kAudio ]->GetValue(), 0.0f );// y = phase units per second (Acid Trails), z = Audio knob (Retro Desktop)
 		if( V )
-			Set4( u.look, V->look[ 0 ], V->look[ 1 ], V->look[ 2 ], V->look[ 3 ] );
+		{
+			const float* lk = V->look;
+			if( !V->sceneLooks.empty() )                 // "scene_looks" in the manifest (Retro Cat: desktop scene opaque)
+			{
+				const auto& sl = V->sceneLooks[ (size_t)std::max( 0L, std::lround( pScene->GetRealValue() ) ) % V->sceneLooks.size() ];
+				if( sl.size() == 4 )
+					lk = sl.data();
+			}
+			Set4( u.look, lk[ 0 ], lk[ 1 ], lk[ 2 ], lk[ 3 ] );
+		}
 		Set4( u.post, glitch, timeNow, beat, hue );
 		Set4( u.meters, raw[ 0 ] * 4.0f, raw[ 1 ] * 4.0f, raw[ 2 ] * 4.0f, beatEnv );
 		Set4( u.host, bpm / 200.0f, barPhase, anyData ? 1.0f : 0.0f, pDebug->GetValue() > 0.5f ? 1.0f : 0.0f );
