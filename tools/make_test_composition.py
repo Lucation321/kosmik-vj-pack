@@ -13,6 +13,7 @@ Clips are stored by plugin ID (KZMK / KZLK / KZRT), never by file path, and ever
 external audio input (FFT = External). Only the values that differ from the defaults are written; Arena fills in
 the rest when it loads the file.
 """
+# FFT source as Arena stores it: 0 = Composition, 1 = External (the audio input, e.g. the mic), 2 = Local.
 import argparse, pathlib
 from xml.sax.saxutils import quoteattr
 
@@ -64,7 +65,7 @@ def clip(layer, column, visual, look_style=None):
     effects = transform()
     if look_style is not None:
         effects += ffgl_effect("Kosmik Look", "KZLK", choice("Style", "FLOAT", STYLES[look_style]) + rng("Amount", "0.3", "0.5"))
-    params = choice("Visual", "FLOAT", VISUALS[visual]) + choice("FFT", "INT32", 2)
+    params = choice("Visual", "FLOAT", VISUALS[visual]) + choice("FFT", "INT32", 1)
     return (f'<Clip name="Clip" uniqueId="{uid()}" layerIndex="{layer}" columnIndex="{column}">'
             + name_param("Kosmik", visual if look_style is None else f"{visual} + Look") +
             '<VideoTrack name="VideoTrack"><Params name="Params">' + rng("Width", "1920", CW) + rng("Height", "1080", CH) +
