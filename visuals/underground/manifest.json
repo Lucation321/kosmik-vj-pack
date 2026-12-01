@@ -1,0 +1,67 @@
+{
+  "theme": "Underground",
+  "about": "Abstract, pixelated, monochrome (Book of Shapes patterns): a still picture at rest, the controller brings it to life. Woven and Structures (3D) are pre-rendered video loops, not part of this plugin.",
+  "rate": [
+    0.0,
+    1.2
+  ],
+  "rate_note": "phase speed = 1.2 x Speed^2, the TD rate CHOP of every ug_* COMP; 0 = frozen",
+  "defaults": {
+    "intensity": 1.0,
+    "speed": 0.15,
+    "organic": 0.3,
+    "hue": 0.0,
+    "glitch": 0.0,
+    "audio": 0.4
+  },
+  "post": "post/pixel.frag",
+  "look": [
+    1,
+    3,
+    4,
+    0
+  ],
+  "look_note": "TD uLook = (active, pixel 2, dither levels 4) at 1280x720; pixel base 3 keeps the same visible pixel size at 1080p",
+  "visuals": [
+    {
+      "id": 50,
+      "name": "Nodes",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "underground/nodes.frag"
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "name": "Cubes",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "underground/cubes.frag"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "name": "Shards",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "underground/shards.frag"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "name": "Strands",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "underground/strands.frag"
+        }
+      ]
+    }
+  ]
+}
