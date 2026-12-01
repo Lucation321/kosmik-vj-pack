@@ -1,0 +1,142 @@
+{
+  "theme": "Liquid",
+  "about": "Liquid metal, ferrofluid, microscope worlds: near-monochrome silver / black chrome at rest with a hint of iridescence; calm, almost still at rest.",
+  "rate": [
+    0.0,
+    1.0
+  ],
+  "rate_note": "phase speed = Speed^2 units/s like Acid (the TD Liquid clips were built from the Acid template); check the feel against TD",
+  "defaults": {
+    "intensity": 1.0,
+    "speed": 0.15,
+    "organic": 0.3,
+    "hue": 0.0,
+    "glitch": 0.0,
+    "audio": 0.4
+  },
+  "post": "post/liquid.frag",
+  "look": [
+    1,
+    1,
+    0,
+    0
+  ],
+  "textures": {
+    "hdri": {
+      "file": "assets/liquid/studio_small_09.png"
+    }
+  },
+  "visuals": [
+    {
+      "id": 44,
+      "name": "Ferro",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "liquid/ferro.frag",
+          "scale": 0.5,
+          "inputs": [
+            "tex:hdri"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "name": "Mercury",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "liquid/mercury.frag",
+          "scale": 0.5,
+          "inputs": [
+            "tex:hdri"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "name": "Field",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "liquid/field.frag"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "name": "Micro",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "liquid/micro.frag",
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "name": "Crystal",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "liquid/rd_first.frag",
+          "inputs": [
+            "pass:5"
+          ],
+          "format": "rgba32f",
+          "scale": 0.333333
+        },
+        {
+          "shader": "liquid/rd.frag",
+          "format": "rgba32f",
+          "scale": 0.333333
+        },
+        {
+          "shader": "liquid/rd.frag",
+          "format": "rgba32f",
+          "scale": 0.333333
+        },
+        {
+          "shader": "liquid/rd.frag",
+          "format": "rgba32f",
+          "scale": 0.333333
+        },
+        {
+          "shader": "liquid/rd.frag",
+          "format": "rgba32f",
+          "scale": 0.333333
+        },
+        {
+          "shader": "liquid/rd.frag",
+          "format": "rgba32f",
+          "scale": 0.333333
+        },
+        {
+          "shader": "liquid/crystal.frag",
+          "inputs": [
+            "pass:5",
+            "tex:hdri"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "name": "Oil",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "liquid/oil.frag",
+          "scale": 0.5,
+          "inputs": [
+            "tex:hdri",
+            "tex:logo"
+          ]
+        }
+      ]
+    }
+  ]
+}

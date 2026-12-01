@@ -299,6 +299,13 @@ private:
 				Push( pKnob[ k ], V->defaults[ k ] );
 			Push( pScene, 0.0f );
 		}
+		// Age = seconds since the visual or its scene last changed (uExtra.w; Liquid Crystal re-seeds and warms up on it).
+		const int sceneNow = (int)std::lround( pScene->GetRealValue() );
+		if( vi != lastVisual || sceneNow != lastScene )
+			age = 0.0f;
+		else
+			age += dt;
+		lastScene  = sceneNow;
 		lastVisual = vi;
 		const int look = (int)std::lround( pLook->GetRealValue() );
 		if( Fired( pStoreLook ) )
@@ -337,7 +344,7 @@ private:
 		Set4( u.audio, low, mid, high, beat );
 		Set4( u.ctl, pKnob[ kIntensity ]->GetValue(), speed, pKnob[ kOrganic ]->GetValue(), hue );
 		Set4( u.time, t, aspect, glitch, (float)beatCount );
-		Set4( u.extra, (float)std::lround( pScene->GetRealValue() ), rate, pKnob[ kAudio ]->GetValue(), 0.0f );// y = phase units per second (Acid Trails), z = Audio knob (Retro Desktop)
+		Set4( u.extra, (float)std::lround( pScene->GetRealValue() ), rate, pKnob[ kAudio ]->GetValue(), age );// y = phase units per second (Acid Trails), z = Audio knob (Retro Desktop), w = age
 		if( V )
 		{
 			const float* lk = V->look;
@@ -629,9 +636,9 @@ private:
 
 	float fpsTime = 0.0f;
 	int fpsFrames = 0;
-	float phase = 0.0f, beatEnv = 0.0f, bassAvg = 0.0f, sinceBeat = 1.0f;
+	float age = 0.0f, phase = 0.0f, beatEnv = 0.0f, bassAvg = 0.0f, sinceBeat = 1.0f;
 	float peak[ 3 ] = { 0.02f, 0.02f, 0.02f };
-	int beatCount = 0, reloadTick = 0, meterTick = 0, lastLook = -1, lastVisual = -1, sampleRateSeen = 0;
+	int beatCount = 0, reloadTick = 0, meterTick = 0, lastLook = -1, lastVisual = -1, lastScene = -1, sampleRateSeen = 0;
 };
 
 static PluginInstance p = Source::CreatePlugin< Kosmik >( {

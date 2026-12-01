@@ -178,7 +178,7 @@ private:
 	std::unordered_map< std::string, GLint > locs;
 };
 
-// A texture you can render into. RGBA8 or RGBA16F, linear filtering, clamped edges.
+// A texture you can render into. format 0 = RGBA8, 1 = RGBA16F, 2 = RGBA32F; linear filtering, clamped edges.
 struct Target
 {
 	Target() = default;
@@ -190,8 +190,8 @@ struct Target
 	}
 	GLuint fbo = 0, tex = 0;
 	int w = 0, h = 0;
-	bool hdr = false;
-	bool Ensure( int width, int height, bool wantHdr )
+	int hdr = 0;// format
+	bool Ensure( int width, int height, int wantHdr )
 	{
 		if( fbo && width == w && height == h && wantHdr == hdr )
 			return true;
@@ -201,7 +201,7 @@ struct Target
 		hdr = wantHdr;
 		glGenTextures( 1, &tex );
 		glBindTexture( GL_TEXTURE_2D, tex );
-		glTexImage2D( GL_TEXTURE_2D, 0, hdr ? GL_RGBA16F : GL_RGBA8, w, h, 0, GL_RGBA, hdr ? GL_FLOAT : GL_UNSIGNED_BYTE, nullptr );
+		glTexImage2D( GL_TEXTURE_2D, 0, hdr == 2 ? GL_RGBA32F : hdr == 1 ? GL_RGBA16F : GL_RGBA8, w, h, 0, GL_RGBA, hdr ? GL_FLOAT : GL_UNSIGNED_BYTE, nullptr );
 		glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR );
 		glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR );
 		glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE );
@@ -312,7 +312,7 @@ struct Uniforms
 	float audio[ 4 ]  = { 0, 0, 0, 0 };// low, mid, high, beat
 	float ctl[ 4 ]    = { 0.7f, 0.3f, 0.3f, 0 };// intensity, speed, organic, hue
 	float time[ 4 ]   = { 0, 16.0f / 9.0f, 0, 0 };// phase, aspect, glitch, beat count
-	float extra[ 4 ]  = { 0, 0, 0, 0 };// scene, drive, 0, 0
+	float extra[ 4 ]  = { 0, 0, 0, 0 };// scene, rate, Audio knob, seconds since the visual or scene changed
 	float look[ 4 ]   = { 1, 1, 0, 0 };// active, pixel base
 	float post[ 4 ]   = { 0, 0, 0, 0 };// glitch, time, beat, hue
 	float meters[ 4 ] = { 0, 0, 0, 0 };
