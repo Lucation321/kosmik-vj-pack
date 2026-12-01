@@ -1,0 +1,95 @@
+{
+  "theme": "Saver",
+  "about": "Old-school computer screensavers re-made as original pieces (pipes, starfield, bouncing lines, ray-cast maze, a flock of records, bouncing voxel logo); calm at rest, the controller brings it to life.",
+  "rate": [
+    0.0,
+    1.0
+  ],
+  "rate_note": "phase speed = Speed^2 units/s like Acid and Cyber (same TD clock); Pipes grow 6 segments per unit = one about every 7 s at the default 0.15 (THEMES.md: every few seconds); check the feel against TD",
+  "defaults": {
+    "intensity": 1.0,
+    "speed": 0.15,
+    "organic": 0.3,
+    "hue": 0.0,
+    "glitch": 0.0,
+    "audio": 0.4
+  },
+  "post": "post/crt.frag",
+  "look": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "visuals": [
+    {
+      "id": 23,
+      "name": "Pipes",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "saver/pipes.frag"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Stars",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "saver/stars.frag"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Mystify",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "saver/mystify.frag"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Maze",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "saver/maze.frag"
+        }
+      ],
+      "look": [
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": 27,
+      "name": "Flyers",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "saver/flyers.frag"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Logo",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "saver/logo.frag",
+          "inputs": [
+            "tex:logo"
+          ]
+        }
+      ]
+    }
+  ]
+}
