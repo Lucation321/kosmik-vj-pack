@@ -31,7 +31,7 @@ def fl(v) -> str:
     return s + ("" if "." in s or "e" in s else ".0") + "f"
 
 
-# ---------- PNG (8-bit gray / RGB / RGBA / gray+alpha, not interlaced) ----------
+# ---------- PNG (8- or 16-bit gray / RGB / RGBA / gray+alpha, not interlaced; 16-bit keeps the high byte) ----------
 def read_png(path: pathlib.Path):
     d = path.read_bytes()
     assert d[:8] == b"\x89PNG\r\n\x1a\n", f"{path}: not a PNG"
@@ -41,29 +41,31 @@ def read_png(path: pathlib.Path):
         chunk = d[pos + 8:pos + 8 + n]
         if kind == b"IHDR":
             w, h, depth, ctype, _, _, inter = struct.unpack(">IIBBBBB", chunk)
-            assert depth == 8 and inter == 0 and ctype in (0, 2, 4, 6), f"{path}: unsupported PNG format"
+            assert depth in (8, 16) and inter == 0 and ctype in (0, 2, 4, 6), f"{path}: unsupported PNG format"
         elif kind == b"IDAT":
             idat += chunk
         pos += 12 + n
     ch = {0: 1, 2: 3, 4: 2, 6: 4}[ctype]
+    bpp = ch * depth // 8  # bytes per pixel, the PNG filters work on bytes
     raw = zlib.decompress(idat)
-    stride = w * ch
+    stride = w * bpp
     rows, prev = [], bytearray(stride)
     for y in range(h):
         f = raw[y * (stride + 1)]
         line = bytearray(raw[y * (stride + 1) + 1:(y + 1) * (stride + 1)])
         if f == 1:
-            for i in range(ch, stride): line[i] = (line[i] + line[i - ch]) & 255
+            for i in range(bpp, stride): line[i] = (line[i] + line[i - bpp]) & 255
         elif f == 2:
             line = bytearray((a + b) & 255 for a, b in zip(line, prev))
         elif f == 3:
-            for i in range(stride): line[i] = (line[i] + ((line[i - ch] if i >= ch else 0) + prev[i]) // 2) & 255
+            for i in range(stride): line[i] = (line[i] + ((line[i - bpp] if i >= bpp else 0) + prev[i]) // 2) & 255
         elif f == 4:
             for i in range(stride):
-                a = line[i - ch] if i >= ch else 0; b = prev[i]; c = prev[i - ch] if i >= ch else 0
+                a = line[i - bpp] if i >= bpp else 0; b = prev[i]; c = prev[i - bpp] if i >= bpp else 0
                 p = a + b - c; pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
                 line[i] = (line[i] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)) & 255
-        rows.append(line); prev = line
+        prev = line
+        rows.append(line if depth == 8 else line[0::2])
     planes = []
     for k in range(4):  # expand to RGBA planes, rows bottom-up (OpenGL's texture origin)
         src = {1: [0, 0, 0, None], 2: [0, 0, 0, 1], 3: [0, 1, 2, None], 4: [0, 1, 2, 3]}[ch][k]

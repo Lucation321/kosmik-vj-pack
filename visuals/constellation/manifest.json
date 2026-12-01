@@ -1,0 +1,96 @@
+{
+  "theme": "Constellation",
+  "about": "The constellation logo animated: drawn stroke by stroke, swooshes orbiting the stars, a star map that bursts into a galaxy, a puffy chrome sticker, an endless droste zoom. Moves a little at rest (Speed 0.3). Wall (photos of the graffiti container) stays in the TouchDesigner rig for now.",
+  "rate": [
+    0.0,
+    1.0
+  ],
+  "rate_note": "phase speed = Speed^2 units/s like Acid, Cyber, Saver and Halloween (the cn_* clips are copies of the same TD clip template ug_cubes); check the feel against TD",
+  "defaults": {
+    "intensity": 1.0,
+    "speed": 0.3,
+    "organic": 0.3,
+    "hue": 0.0,
+    "glitch": 0.0,
+    "audio": 0.5
+  },
+  "post": "post/prism.frag",
+  "look": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "textures": {
+    "maps": {
+      "file": "assets/constellation/maps.png"
+    }
+  },
+  "visuals": [
+    {
+      "id": 34,
+      "name": "Ink",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "constellation/ink.frag",
+          "inputs": [
+            "tex:maps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "name": "Orbit",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "constellation/orbit.frag",
+          "inputs": [
+            "tex:maps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "name": "Stars",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "constellation/stars.frag",
+          "inputs": [
+            "tex:maps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "name": "Chrome",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "constellation/chrome.frag",
+          "inputs": [
+            "tex:maps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "name": "Echo",
+      "scenes": 3,
+      "passes": [
+        {
+          "shader": "constellation/echo.frag",
+          "inputs": [
+            "tex:maps"
+          ]
+        }
+      ]
+    }
+  ]
+}
