@@ -42,14 +42,14 @@ void main() {
 
     // kaleidoscope fold (8 segments), mids rotate it
     float r = length(w);
-    float a = atan(w.y, w.x) + t * 0.2 + mid * 0.6;
+    float a = atan(w.y, w.x) + t * 0.2 + mid * 0.1;
     float segs = sc == 0 ? 8.0 : (sc == 1 ? 6.0 : (sc == 2 ? 12.0 : 4.0));
     float sector = 6.28318 / segs;
     a = abs(mod(a, sector) - sector * 0.5);
     vec2 k = r * vec2(cos(a), sin(a));
 
-    // tunnel depth: bass and beat push you forward
-    float depth = 0.5 / (r + 0.06) + t * 1.5 + low * 1.4 + beat * 0.8;
+    // tunnel depth: only the speed knob moves you forward, the music lights it up (a hint of bass so it breathes)
+    float depth = 0.5 / (r + 0.06) + t * 1.5 + low * 0.15 + beat * 0.08;
 
     float ringF = sc == 3 ? 8.0 : (sc == 2 ? 18.0 : 14.0);
     float rings = sin(depth * ringF + k.x * 12.0);

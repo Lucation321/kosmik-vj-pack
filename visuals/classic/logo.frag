@@ -2,7 +2,8 @@
 // Input 0 = the logo texture (assets/logo/logo_white.png, straight alpha). Output is premultiplied.
 //   uAudio = (low, mid, high, beat)   uCtl = (intensity, speed, organic, hue)   uTime = (phase, aspect, glitch, beats)
 // Calm at rest: the sticker as it is. Hue 0 = original colours, turning it tints the white base.
-// Organic = a slow sway, Speed = how fast it sways, bass and beats pulse the size.
+// Speed = how far and how fast it swings (slow: nearly still, full: across the picture), Organic = a wider swing,
+// bass and beats pulse the size.
 
 vec3 pal(float t) {
     return 0.5 + 0.5 * cos(6.28318 * (vec3(0.0, 0.33, 0.67) + t));
@@ -15,8 +16,11 @@ void main() {
     float t = uTime.x;
 
     float size = 0.78 * (1.0 + 0.07 * beat + 0.04 * low);
-    float ang = organic * 0.12 * sin(t * 0.9);
-    uv.y += organic * 0.015 * sin(t * 1.3);
+    float wide = 0.4 + 0.6 * organic;
+    float m = wide * pow(uCtl.y, 1.5);
+    float ang = organic * 0.12 * sin(t * 0.9) + m * 1.3 * sin(t * 1.7);
+    uv += vec2(m * 0.45 * sin(t * 1.3), organic * 0.015 * sin(t * 1.3) + m * 0.2 * sin(t * 2.3));
+    size *= 1.0 + m * 0.3 * sin(t * 1.1);
     uv = mat2(cos(ang), -sin(ang), sin(ang), cos(ang)) * uv;
     vec2 tuv = uv / size + 0.5;
 

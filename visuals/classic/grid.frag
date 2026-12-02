@@ -34,13 +34,13 @@ void main() {
         float z = 0.35 / h;
         float x = uv.x * z;
         float gx = line(x * 0.7 + 0.5, w);
-        float gz = line(z * 0.7 - t * 2.0 - low * 0.8, w);
+        float gz = line(z * 0.7 - t * 2.0 - low * 0.1, w);
         v = max(gx, gz) * smoothstep(0.0, 0.5, h * 3.0) * (1.0 - smoothstep(6.0, 14.0, z));
         v *= 1.0 - smoothstep(0.0, 0.03, abs(uv.y) - 0.0) * 0.0;
     } else if (scene < 1.5) {
         // 1: concentric square tunnel
         float d = max(abs(uv.x), abs(uv.y)) + 0.01;
-        float depth = 0.45 / d + t * 1.2 + low * 1.0;
+        float depth = 0.45 / d + t * 1.2 + low * 0.12;
         float rings = line(depth, w * 1.5);
         float diag = line((uv.x / d) * 0.0 + atan(uv.y, uv.x) * 3.0 / 3.14159, w);
         v = max(rings, diag * 0.7) * smoothstep(0.0, 0.2, d);
@@ -49,8 +49,8 @@ void main() {
         float r = length(uv);
         float a = atan(uv.y, uv.x) / 6.28318;
         float spokes = line(a * 16.0 + t * 0.15, w);
-        float rings = line(r * 6.0 - t * 0.8 - low * 0.5, w * 1.5);
-        float sweep = pow(max(0.0, 1.0 - fract(a - t * 0.2 - beat * 0.1) * 3.0), 3.0);
+        float rings = line(r * 6.0 - t * 0.8 - low * 0.08, w * 1.5);
+        float sweep = pow(max(0.0, 1.0 - fract(a - t * 0.2) * 3.0), 3.0);
         v = max(max(spokes * 0.7, rings), sweep) * smoothstep(0.0, 0.1, r);
     }
 
