@@ -23,7 +23,9 @@
 
 ## Knobs
 Intensity, Speed, Organic, Hue, Glitch and Audio work as on the Kosmik clips. The Hercules knobs do not reach this effect yet.
-- **Picture**: how much of the real camera picture stays.
+- **Picture**: how much of the real camera picture stays. About 0.5 keeps the people recognisable inside the effect.
+- Tested 2 December 2026 (Arena 7.29, M1 Max, built-in camera): all six styles follow one person well; 48-53 fps at 1080p
+  with seven other Kosmik layers (57-60 without the camera). The room needs light.
 - **Backdrop**: 1 = black behind it instead of see-through.
 - **Threshold / Softness**: clean up the mask when bits are missing or flicker.
 
