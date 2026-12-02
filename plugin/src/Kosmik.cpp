@@ -104,6 +104,11 @@ public:
 		AddParam( pSnap = ParamOption::Create( "SceneOn", { { "Now", 0 }, { "Beat", 1 }, { "Bar", 2 } } ) );// when Next scene happens
 		AddParam( pDropNow = ParamTrigger::Create( "DropNow" ) );// next scene at once (+ flash if Drops flashes)
 
+		// Lyrics, appended after DropNow: the line the Lyrics visual shows (typed, or sent over OSC by tools/kosmik-lyrics).
+		pText = ParamText::create( "Text", "" );
+		SetParamInfo( (unsigned int)params.size(), "Text", FF_TYPE_TEXT, "" );
+		params.push_back( pText );
+
 		const std::map< std::string, std::string > display = {
 			{ "NextScene", "Next scene" }, { "NextLook", "Next look" }, { "StoreLook", "Store look" },
 			{ "LowIn", "Low in" }, { "SceneOn", "Scene on" }, { "DropNow", "Drop now" }, { "MidIn", "Mid in" }, { "HighIn", "High in" }
@@ -147,6 +152,9 @@ public:
 		for( auto& t : textures )
 			glDeleteTextures( 1, &t.second );
 		textures.clear();
+		if( textTex )
+			glDeleteTextures( 1, &textTex );
+		textTex = 0;
 		testPattern.Release();
 		flashProg.Release();
 		copy.Release();
@@ -346,7 +354,9 @@ private:
 		}
 		// Age = seconds since the visual or its scene last changed (uExtra.w; Liquid Crystal re-seeds and warms up on it).
 		const int sceneNow = (int)std::lround( pScene->GetRealValue() );
-		if( vi != lastVisual || sceneNow != lastScene )
+		const bool usesText = V && UsesText( *V );
+		const bool textChanged = usesText && LayoutText();// Lyrics: age counts from the last change of the text
+		if( vi != lastVisual || ( sceneNow != lastScene && !usesText ) || textChanged )
 			age = 0.0f;
 		else
 			age += dt;
@@ -428,6 +438,100 @@ private:
 			mx = std::max( mx, bins[ i ] );
 		const float l = ( 20.0f * std::log10( std::max( mx, 1e-6f ) ) + 80.0f ) / 60.0f;
 		return loud ? std::max( 0.0f, l ) : clamp01( l );
+	}
+
+	// ---------- text (Lyrics) ----------
+	static bool UsesText( const KzVisual& V )
+	{
+		for( const auto& P : V.passes )
+			for( const auto& i : P.inputs )
+				if( i == "text" )
+					return true;
+		return false;
+	}
+
+	// UTF-8 -> Latin-1 codes (the atlas' 224 characters); anything else is left out.
+	static std::string Latin1( const std::string& t )
+	{
+		std::string out;
+		for( size_t i = 0; i < t.size(); )
+		{
+			const unsigned char c = (unsigned char)t[ i ];
+			const int len         = c < 0x80 ? 1 : c >= 0xF0 ? 4 : c >= 0xE0 ? 3 : c >= 0xC0 ? 2 : 1;
+			if( len == 1 && c < 0x80 )
+				out += c < 32 ? ' ' : (char)c;
+			else if( len == 2 && c <= 0xC3 && i + 1 < t.size() )
+				out += (char)( ( ( c & 0x1F ) << 6 ) | ( (unsigned char)t[ i + 1 ] & 0x3F ) );
+			i += (size_t)len;
+		}
+		return out;
+	}
+
+	// Wraps the Text parameter into up to 4 lines of 32 characters when it changed (true); the old lines become "previous".
+	bool LayoutText()
+	{
+		if( pText->text == shownText )
+			return false;
+		shownText = pText->text;
+		for( int i = 0; i < 4 * kTextW * 4; ++i )
+		{
+			textPx[ 4 * kTextW * 4 + i ] = textPx[ i ];
+			textPx[ i ]                  = 0;
+		}
+		std::vector< std::string > words;
+		std::stringstream ss( Latin1( shownText ) );
+		for( std::string w; ss >> w; )
+			words.push_back( w.substr( 0, kTextW - 1 ) );
+		size_t total = 0;
+		for( const auto& w : words )
+			total += w.size() + 1;
+		// Fewest lines of about 16 characters, so the type is big and the lines are about equally long.
+		const size_t want = total <= 18 ? 1 : total <= 40 ? 2 : total <= 66 ? 3 : 4;
+		const size_t width = std::min( (size_t)kTextW - 1, total / want + 4 );
+		int row = 0, wordNo = 0;
+		size_t x = 0;
+		for( const auto& w : words )
+		{
+			if( x > 0 && x + 1 + w.size() > ( row < 3 ? width : (size_t)kTextW - 1 ) )
+			{
+				if( ++row > 3 )
+					break;
+				x = 0;
+			}
+			if( x > 0 )
+				PutChar( row, x++, ' ', wordNo );
+			for( char c : w )
+				PutChar( row, x++, c, wordNo );
+			++wordNo;
+		}
+		textDirty = true;
+		return true;
+	}
+
+	void PutChar( int row, size_t x, char c, int wordNo )
+	{
+		unsigned char* px = &textPx[ ( (size_t)row * kTextW + x ) * 4 ];
+		px[ 0 ]           = (unsigned char)c;
+		px[ 1 ]           = (unsigned char)std::min( wordNo, 255 );
+	}
+
+	GLuint TextTexture()
+	{
+		if( !textTex )
+		{
+			glGenTextures( 1, &textTex );
+			textDirty = true;
+		}
+		if( textDirty )
+		{
+			glBindTexture( GL_TEXTURE_2D, textTex );
+			glTexImage2D( GL_TEXTURE_2D, 0, GL_RGBA8, kTextW, kTextH, 0, GL_RGBA, GL_UNSIGNED_BYTE, textPx.data() );
+			glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST );
+			glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST );
+			glBindTexture( GL_TEXTURE_2D, 0 );
+			textDirty = false;
+		}
+		return textTex;
 	}
 
 	// ---------- shaders ----------
@@ -590,6 +694,8 @@ private:
 					ins.push_back( { pg.tgt[ 1 - cur ].tex, w, h } );
 				else if( nm.compare( 0, 5, "pass:" ) == 0 )
 					ins.push_back( output( std::min( n - 1, (size_t)std::atoi( nm.c_str() + 5 ) ) ) );
+				else if( nm == "text" )
+					ins.push_back( { TextTexture(), kTextW, kTextH } );
 				else if( nm.compare( 0, 4, "tex:" ) == 0 )
 				{
 					// "tex:name_#" = one texture per scene: # is the scene number (falls back to 0 if missing)
@@ -694,7 +800,7 @@ private:
 	std::shared_ptr< Param > pKnob[ kKnobs ], pScrub, pLowIn, pMidIn, pHighIn, pInput;
 	std::shared_ptr< ParamTrigger > pNext, pReset, pNextLook, pStoreLook, pDropNow;
 	std::shared_ptr< ParamBool > pFreeze, pDebug;
-	std::shared_ptr< ParamText > pLooks;
+	std::shared_ptr< ParamText > pLooks, pText;
 	std::shared_ptr< ParamFFT > pFFT;
 	std::shared_ptr< ParamRange > pFps;
 
@@ -702,6 +808,11 @@ private:
 	std::map< std::string, std::unique_ptr< kz::Program > > posts;
 	std::map< std::string, GLuint > textures;
 	kz::Program testPattern, copy, meters, flashProg;
+	static const int kTextW = 32, kTextH = 8;
+	std::array< unsigned char, kTextW * kTextH * 4 > textPx = {};
+	std::string shownText;
+	GLuint textTex = 0;
+	bool textDirty = false;
 	kz::Uniforms u;
 	kz::Latch latch;
 	int cur = 0;
