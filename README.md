@@ -26,6 +26,12 @@ controller mapping are the same on both.
   Haunt) on any clip, layer or group.
 - **Kosmik Router** (effect, `KZRT`, on the composition): gives each Hercules deck its own output group (left = layer
   A, right = layer B) with soft takeover; needs Arena's OSC input on port 7000.
+- **Autopilot** (in the Kosmik Router, off by default): tick **Autopilot** and it plays when nobody does. After **AutoIdle**
+  minutes (0-10) without a controller move or a clip launch it changes the scene of both decks' layers every
+  **AutoEvery** bars (4 / 8 / 16 / 32, from Arena's tempo); **AutoDo** adds a slow hue drift, or also the next clip (the
+  decks take turns, empty slots are skipped, a layer that plays nothing stays off). Any touch hands control back.
+  Status shows "AUTO waits" / "AUTO". Clip changes and noticing clip launches need Arena's web server on port 8080
+  (Preferences > Webserver); scenes and hue work without it. Not noticed: knobs turned on a clip with the mouse.
 - **Per-computer quality:** `Kosmik settings.txt` next to the plugins (created on first run, read live):
   `quality = full | high | medium | low` (100 / 75 / 50 / 33 % render size, or a percentage). Every clip whose
   Resolution is "Global" (the default) follows it, so one composition runs on a fast and a slow computer.

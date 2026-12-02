@@ -4,6 +4,7 @@
 // right deck = layer B (group g = layers 2g-1 and 2g). Knobs use soft takeover per layer. The picture passes through.
 #include <FFGLSDK.h>
 #include "kz_gl.h"
+#include <algorithm>
 #include <array>
 #include <chrono>
 #include <cmath>
@@ -23,6 +24,7 @@ typedef SOCKET kz_socket;
 #include <unistd.h>
 typedef int kz_socket;
 #endif
+#include "kz_arena_rest.h"
 
 using namespace ffglqs;
 
@@ -173,6 +175,15 @@ public:
 		}
 		AddParam( Param::Create( "HueNudge", 0.5f ) );// BROWSE turn (relative): every layer's hue
 		AddParam( Param::Create( "DeckStep", 0.5f ) );// SHIFT + BROWSE turn (relative): next / previous deck
+		// Autopilot, appended after DeckStep.
+		autoIndex = (unsigned int)params.size();
+		AddParam( ParamBool::Create( "Autopilot", false ) );
+		pEvery = ParamOption::Create( "AutoEvery", { { "4 bars", 4 }, { "8 bars", 8 }, { "16 bars", 16 }, { "32 bars", 32 } }, 2 );
+		AddParam( pEvery );
+		pIdle = ParamRange::Create( "AutoIdle", 2.0f, { 0.0f, 10.0f } );// minutes without a touch before it drives
+		AddParam( pIdle );
+		pDo = ParamOption::Create( "AutoDo", { { "Scenes", 0 }, { "Scenes + hue", 1 }, { "Scenes + hue + clips", 2 } }, 1 );
+		AddParam( pDo );
 		for( auto& l : scrub )
 			l = 0.5f;
 		for( auto& l : fxLatched )
@@ -198,6 +209,14 @@ public:
 	{
 		if( index < params.size() && params[ index ]->GetType() == FF_TYPE_EVENT )
 			latch.Note( index, value );
+		// Any change that comes from outside = somebody plays: the autopilot waits. Arena repeats values and sends back
+		// the ones the router set itself; those are equal to the current value and don't count.
+		if( index < autoIndex && index != statusIndex )
+		{
+			const bool event = params[ index ]->GetType() == FF_TYPE_EVENT;
+			if( event ? value > 0.5f : value != params[ index ]->GetValue() )
+				lastTouch = Clock::now();
+		}
 		return Effect::SetFloatParameter( index, value );
 	}
 
@@ -265,12 +284,15 @@ public:
 			}
 		}
 		UpdatePhase5();
+		UpdateAutopilot();
 		if( statusDirty )
 		{
 			statusDirty = false;
 			std::string s = "L: Out " + std::to_string( group[ 0 ] ) + "  R: Out " + std::to_string( group[ 1 ] );
 			if( deckSteps != 0 )
 				s += std::string( "  DECK " ) + ( deckSteps > 0 ? "+" : "" ) + std::to_string( deckSteps );
+			if( autoState > 0 )
+				s += autoState == 1 ? "  AUTO waits" : autoState == 2 ? "  AUTO" : "  AUTO (no clips: web server off)";
 			pStatus->text = s;
 			RaiseParamEvent( statusIndex, FF_EVENT_FLAG_VALUE );
 		}
@@ -473,6 +495,115 @@ private:
 		}
 	}
 
+	// Bars from the host's bar phase; if that stands still (no tempo, paused) the router's own clock counts on.
+	bool NewBar()
+	{
+		const auto now    = Clock::now();
+		const float secs  = std::chrono::duration< float >( now - lastBar ).count();
+		const float barS  = bpm > 1.0f ? 240.0f / bpm : 2.0f;
+		const bool wrap   = barPhase < lastPhase - 0.5f && secs > barS * 0.4f;
+		const bool moving = std::fabs( barPhase - lastPhase ) > 1e-5f;
+		if( moving )
+			lastMoving = now;
+		lastPhase = barPhase;
+		const bool standing = std::chrono::duration< float >( now - lastMoving ).count() > 1.0f;
+		if( !wrap && !( standing && secs >= barS ) )
+			return false;
+		lastBar = now;
+		return true;
+	}
+	void UpdateAutopilot()
+	{
+		const bool newBar = NewBar();// always counted, so switching on keeps the running phrase
+		if( newBar )
+			++bars;
+		const auto now = Clock::now();
+		int state      = 0;
+		if( Held( "Autopilot" ) )
+		{
+			rest.Start();
+			WatchClips();
+			const int what = (int)pDo->GetRealValue();
+			state          = std::chrono::duration< float >( now - lastTouch ).count() >= pIdle->GetValue() * 60.0f ? 2 : 1;
+			if( state == 2 )
+			{
+				if( what == 2 && now - rest.Get( 1 ).when > std::chrono::seconds( 10 ) )
+					state = 3;
+				const int every = (std::max)( 1, (int)pEvery->GetRealValue() );
+				if( newBar && bars % every == 0 )
+					Phrase( what );
+				if( what >= 1 && now - lastDrift > std::chrono::milliseconds( 250 ) )
+				{
+					// A slow drift instead of a jump: 0.05 (18 degrees) per phrase.
+					const float barS = bpm > 1.0f ? 240.0f / bpm : 2.0f;
+					lastDrift        = now;
+					for( int d = 0; d < 2; ++d )
+					{
+						SetHue( 2 * group[ d ] - 1 + d, layerValue[ 2 * group[ d ] - 2 + d ][ kHue ] + 0.05f * 0.25f / ( barS * every ) );
+						pickedUp[ d ][ kHue ] = false;
+					}
+				}
+			}
+		}
+		if( state != autoState )
+		{
+			autoState   = state;
+			statusDirty = true;
+		}
+	}
+	// Every phrase: next scene on both decks' layers. With clips, the decks take turns: one changes its clip instead.
+	void Phrase( int what )
+	{
+		++phrases;
+		for( int d = 0; d < 2; ++d )
+		{
+			const int layer = 2 * group[ d ] - 1 + d;
+			if( what == 2 && phrases % 2 == d && NextClip( layer ) )
+				continue;
+			SendClips( layer, "nextscene", 1.0f );
+		}
+	}
+	// Connect the next non-empty column. A layer that plays nothing stays off.
+	bool NextClip( int layer )
+	{
+		const auto s = rest.Get( layer );
+		if( s.serial == 0 || !s.playing || Clock::now() - s.when > std::chrono::seconds( 10 ) )
+			return false;
+		int cur = 0;
+		while( !( s.playing >> cur & 1u ) )
+			++cur;
+		for( int k = 1; k < 32; ++k )
+		{
+			const int c = ( cur + k ) % 32;
+			if( !( s.filled >> c & 1u ) || ( s.playing >> c & 1u ) )
+				continue;
+			expected[ layer - 1 ] = 1u << c;
+			Press( "/composition/layers/" + std::to_string( layer ) + "/clips/" + std::to_string( c + 1 ) + "/connect" );
+			return true;
+		}
+		return false;
+	}
+	// Clip launches go straight to Arena (pads, mouse), not through the router: a clip that starts on any layer and
+	// was not started by the autopilot also counts as a touch.
+	void WatchClips()
+	{
+		for( int l = 0; l < kLayers; ++l )
+		{
+			const auto s = rest.Get( l + 1 );
+			if( s.serial == seen[ l ] )
+				continue;
+			const bool first = seen[ l ] == 0;
+			seen[ l ]        = s.serial;
+			const unsigned started = s.playing & ~lastPlaying[ l ];
+			lastPlaying[ l ]       = s.playing;
+			if( first || !started )
+				continue;
+			if( started & ~expected[ l ] )
+				lastTouch = Clock::now();
+			expected[ l ] &= ~started;
+		}
+	}
+
 	void Send( int layer, const Control& c, float v )
 	{
 		const std::string L = "/composition/layers/" + std::to_string( layer );
@@ -516,6 +647,16 @@ private:
 	Clock::time_point dropUntil[ 2 ] = {};
 	int deckSteps = 0, deckPresses = 0;
 	Clock::time_point lastDeckClick = {}, lastDeckSwitch = {};
+	// Autopilot state
+	std::shared_ptr< ParamOption > pEvery, pDo;
+	std::shared_ptr< ParamRange > pIdle;
+	unsigned int autoIndex = 0;
+	int autoState          = 0;// 0 off, 1 waits for idle, 2 drives, 3 drives without clip changes (no web server)
+	int bars = 0, phrases = 0;
+	float lastPhase             = 0.0f;
+	Clock::time_point lastTouch = Clock::now(), lastBar = Clock::now(), lastMoving = {}, lastDrift = {};
+	unsigned seen[ kLayers ] = {}, lastPlaying[ kLayers ] = {}, expected[ kLayers ] = {};
+	kz::ArenaRest rest;
 };
 
 static PluginInstance p = Effect::CreatePlugin< KosmikRouter >( {
