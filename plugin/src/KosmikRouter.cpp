@@ -25,6 +25,7 @@ typedef SOCKET kz_socket;
 typedef int kz_socket;
 #endif
 #include "kz_arena_rest.h"
+#include "kz_djay.h"
 
 using namespace ffglqs;
 
@@ -78,7 +79,16 @@ private:
 };
 
 const char* kPassThrough = R"GLSL(
-void main() { fragColor = texture( inputTexture, i_uv ); }
+uniform vec2 maxUV;
+uniform vec4 uDrop;// flash, brightness, picture size, -
+void main()
+{
+	vec2 uv   = ( i_uv - 0.5 * maxUV ) / uDrop.z + 0.5 * maxUV;
+	vec4 c    = texture( inputTexture, clamp( uv, vec2( 0.0 ), maxUV ) );
+	float in_ = step( 0.0, uv.x ) * step( 0.0, uv.y ) * step( uv.x, maxUV.x ) * step( uv.y, maxUV.y );
+	c.rgb     = c.rgb * in_ * uDrop.y * ( 1.0 + 3.0 * uDrop.x ) + vec3( 0.6 * uDrop.x );
+	fragColor = vec4( c.rgb, max( c.a, uDrop.x * 0.6 ) );
+}
 )GLSL";
 
 // What a deck control does on its layer.
@@ -199,6 +209,15 @@ public:
 		// Appended after AllSceneOn: what a touch does while the Autopilot is on.
 		pTouch = ParamOption::Create( "AutoTouch", { { "Wait", 0 }, { "Stop", 1 }, { "Keep going", 2 } }, 2 );
 		AddParam( pTouch );
+		// Appended after AutoTouch: what to do with the sections djay Pro 6 sends (kz_djay.h), and how strongly.
+		pDjay = ParamOption::Create( "Djay", { { "Off", 0 }, { "Strobe builds", 1 }, { "Flash + scene", 2 }, { "Dark, then bang", 3 }, { "Mix", 4 } } );
+		AddParam( pDjay );
+		pDjayAmt = ParamRange::Create( "DjayAmount", 0.8f, { 0.0f, 1.0f } );
+		AddParam( pDjayAmt );
+		// Page 2 pads pick their group with their own parameters: a mode button's light would put the controller on page 1.
+		for( const char* deck : { "L", "R" } )
+			for( int g = 1; g <= 4; ++g )
+				AddParam( ParamTrigger::Create( std::string( deck ) + "Page" + std::to_string( g ) ) );
 		for( auto& l : scrub )
 			l = 0.5f;
 		for( auto& l : fxLatched )
@@ -244,7 +263,8 @@ public:
 			{
 				const unsigned int idx = (unsigned int)( d * ( 4 + kControls.size() ) + ( g - 1 ) );// see the constructor's order
 				auto p = GetParam( deck + "Group" + std::to_string( g ) );
-				const bool pressed = latch.Take( idx ) || ( p && p->GetValue() > 0.5f );
+				const bool paged   = Fired( deck + "Page" + std::to_string( g ) );
+				const bool pressed = latch.Take( idx ) || ( p && p->GetValue() > 0.5f ) || paged;
 				if( pressed && group[ d ] != g )
 				{
 					group[ d ] = g;
@@ -299,6 +319,7 @@ public:
 			}
 		}
 		UpdatePhase5();
+		UpdateDjay();
 		UpdateAutopilot();
 		UpdateAll();
 		if( statusDirty )
@@ -309,6 +330,7 @@ public:
 				s += std::string( "  DECK " ) + ( deckSteps > 0 ? "+" : "" ) + std::to_string( deckSteps );
 			if( autoState > 0 )
 				s += autoState == 1 ? "  AUTO waits" : autoState == 2 ? "  AUTO" : "  AUTO (no clips: web server off)";
+			s += djayText;
 			pStatus->text = s;
 			RaiseParamEvent( statusIndex, FF_EVENT_FLAG_VALUE );
 		}
@@ -596,7 +618,13 @@ private:
 				if( what == 2 && now - rest.Get( 1 ).when > std::chrono::seconds( 10 ) )
 					state = 3;
 				const int every = (std::max)( 1, (int)pEvery->GetRealValue() );
-				if( newBar && bars % every == 0 )
+				if( newSection )// djay says where the song changes: better than counting bars
+					bars = 0;
+				if( newSection && !newDrop )
+					Phrase( what );
+				else if( newDrop && what == 2 )
+					NextClip( 2 * group[ ++phrases % 2 ] - 1 + phrases % 2 );
+				else if( newBar && bars > 0 && bars % every == 0 )
 					Phrase( what );
 				// With "Keep going" the hue rests for a while after a touch, or the hue knobs could never be picked up.
 				if( what >= 1 && !( touch == 2 && quiet < 8.0f ) && now - lastDrift > std::chrono::milliseconds( 250 ) )
@@ -617,6 +645,90 @@ private:
 			autoState   = state;
 			statusDirty = true;
 		}
+	}
+	// djay Pro 6 says which section plays and which comes next: build up tension in a Buildup, let go on the Drop.
+	void UpdateDjay()
+	{
+		const auto now  = Clock::now();
+		const float dt  = (std::min)( 0.1f, std::chrono::duration< float >( now - lastDjay ).count() );
+		lastDjay        = now;
+		const int mode  = (int)std::lround( pDjay->GetRealValue() );
+		const bool on   = djay.Poll( mode > 0 );
+		const float amt = pDjayAmt->GetValue();
+		newSection = newDrop = false;
+		std::string text = mode > 0 ? on ? "  djay" : "  djay?" : "";
+		float strobe = 0.0f, dark = 0.0f;
+		if( on && djay.active >= 0 )
+		{
+			const auto& d = djay.deck[ djay.active ];
+			if( !d.type.empty() )
+				text += ": " + d.type + ( d.next.empty() ? "" : " > " + d.next );
+			const bool deckNew = djay.active != djayDeck;
+			if( d.type != djayType || deckNew )
+			{
+				// A song faded in somewhere in the middle of its section is not a new section.
+				newSection = !d.type.empty() && ( !deckNew || now - d.typeAt < std::chrono::seconds( 2 ) );
+				djayType   = d.type;
+				djayDeck   = djay.active;
+				buildBar   = d.bar;
+				if( newSection && d.type == "Drop" && now - lastDrop > std::chrono::seconds( 6 ) )
+				{
+					newDrop  = true;
+					lastDrop = now;
+					flash    = amt;
+					dropBeat = d.bar * 4.0f + d.barPhase;
+					dropHit  = 0;
+					for( int k = 0; k < 2; ++k )
+						SendClips( 2 * group[ k ] - 1 + k, "dropnow", 1.0f );
+				}
+				if( d.type == "Buildup" )// Mix: never the same look twice in a row
+					buildLook = mode < 4 ? mode : mixLook = 4 - mixLook;// 1, 3, 1, 3: both are easy to see
+				else if( !newDrop )
+					buildLook = mode < 4 ? mode : buildLook;
+			}
+			const float beats = (std::max)( 0.0f, ( d.bar - buildBar ) * 4.0f + d.barPhase );
+			if( d.type == "Buildup" )
+			{
+				const float p = 1.0f - std::exp( -beats / 20.0f );// the length isn't known: most of it after 8 bars
+				if( buildLook == 1 )
+				{
+					const float rate = beats < 16.0f ? 1.0f : beats < 48.0f ? 2.0f : 4.0f;// flashes per beat
+					strobe           = amt * ( 0.25f + 0.75f * p ) * ( std::fmod( d.barPhase * rate, 1.0f ) < 0.5f ? 0.0f : 1.0f );
+				}
+				else if( buildLook == 3 )
+					dark = amt * p;
+			}
+			else if( d.type == "Drop" && lastDrop != Clock::time_point{} )
+			{
+				const float since = d.bar * 4.0f + d.barPhase - dropBeat;// beats since the drop hit
+				if( since >= 0.0f && since < 8.0f )
+					strobe = amt * ( std::fmod( d.barPhase * 4.0f, 1.0f ) < 0.5f ? 0.0f : 1.0f );
+				const int hit = (int)since;
+				if( since >= 0.0f && hit != dropHit )
+				{
+					dropHit = hit;
+					if( hit > 0 && hit < 16 )
+						flash = (std::max)( flash, amt * 0.6f );
+					if( hit > 0 && hit % 16 == 0 )
+						for( int k = 0; k < 2; ++k )
+							SendClips( 2 * group[ k ] - 1 + k, "dropnow", 1.0f );
+				}
+			}
+		}
+		else
+		{
+			djayDeck = -1;
+			djayType.clear();
+		}
+		if( text != djayText )
+		{
+			djayText    = text;
+			statusDirty = true;
+		}
+		// Darkness comes slowly and opens at once on the drop (over a second when a buildup ends without one).
+		darkNow = dark > darkNow ? dark : newDrop ? 0.0f : (std::max)( dark, darkNow - dt );
+		flash *= std::exp( -dt * 7.0f );
+		shader.Set( "uDrop", flash < 0.01f ? 0.0f : flash, ( 1.0f - 0.9f * strobe ) * ( 1.0f - 0.85f * darkNow ), 1.0f - 0.4f * darkNow, 0.0f );
 	}
 	void SwitchOff( const std::string& name )
 	{
@@ -744,6 +856,15 @@ private:
 	Clock::time_point lastTouch = Clock::now(), lastBar = Clock::now(), lastMoving = {}, lastDrift = {};
 	unsigned seen[ kLayers ] = {}, lastPlaying[ kLayers ] = {}, expected[ kLayers ] = {};
 	kz::ArenaRest rest;
+	// djay state
+	std::shared_ptr< ParamOption > pDjay;
+	std::shared_ptr< ParamRange > pDjayAmt;
+	kz::Djay djay;
+	std::string djayText, djayType;
+	int djayDeck = -1, buildLook = 2, mixLook = 3, dropHit = 0;
+	float buildBar = 0.0f, dropBeat = 0.0f, flash = 0.0f, darkNow = 0.0f;
+	bool newSection = false, newDrop = false;
+	Clock::time_point lastDjay = Clock::now(), lastDrop = {};
 };
 
 static PluginInstance p = Effect::CreatePlugin< KosmikRouter >( {

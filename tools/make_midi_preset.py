@@ -96,7 +96,7 @@ for d, (D, ch, sch, pch) in enumerate([("L", 2, 5, 7), ("R", 3, 6, 8)]):
         p, shifted = k % 8 + 1, (k // 8) % 2 == 1
         s = "SHIFT + " if shifted else ""
         if p not in (5, 6):
-            r(f"{side} page 2 {s}pad {p} (n{n}): group Out {k // 16 + 1}", "note", pch, n, f"{lo}group{k // 16 + 1}", "event")
+            r(f"{side} page 2 {s}pad {p} (n{n}): group Out {k // 16 + 1}", "note", pch, n, f"{lo}page{k // 16 + 1}", "event")
         if p <= 4:
             fx = ["Strobe", "Shift RGB", "Fragment", "Mirror Quad"][p - 1]
             if shifted:
@@ -112,7 +112,7 @@ for d, (D, ch, sch, pch) in enumerate([("L", 2, 5, 7), ("R", 3, 6, 8)]):
 
 seen = {}
 for row in rows:
-    key = (row[1], row[2], row[3], "group" in row[4] and "page 2" in row[0])  # a page 2 pad also picks its group
+    key = (row[1], row[2], row[3], "page" in row[4] and "page 2" in row[0])  # a page 2 pad also picks its group
     assert key not in seen, f"duplicate MIDI message {key}: {row[0]} / {seen[key]}"
     seen[key] = row[0]
 

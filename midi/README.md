@@ -135,30 +135,30 @@ as an input in Arena's MIDI preferences while testing.
 | Left SHIFT + pad 7 (Out 4): latch Fragment | ch 7 note 62 | `router/lfxlatch3` | event |
 | Left pad 8 (Out 4, hold): Mirror Quad | ch 7 note 55 | `router/lfx4` | range |
 | Left SHIFT + pad 8 (Out 4): latch Mirror Quad | ch 7 note 63 | `router/lfxlatch4` | event |
-| Left page 2 pad 1 (n64): group Out 1 | ch 7 note 64 | `router/lgroup1` | event |
+| Left page 2 pad 1 (n64): group Out 1 | ch 7 note 64 | `router/lpage1` | event |
 | Left page 2 pad 1 (n64, hold): group Strobe | ch 7 note 64 | `router/lgfx1` | range |
-| Left page 2 pad 2 (n65): group Out 1 | ch 7 note 65 | `router/lgroup1` | event |
+| Left page 2 pad 2 (n65): group Out 1 | ch 7 note 65 | `router/lpage1` | event |
 | Left page 2 pad 2 (n65, hold): group Shift RGB | ch 7 note 65 | `router/lgfx2` | range |
-| Left page 2 pad 3 (n66): group Out 1 | ch 7 note 66 | `router/lgroup1` | event |
+| Left page 2 pad 3 (n66): group Out 1 | ch 7 note 66 | `router/lpage1` | event |
 | Left page 2 pad 3 (n66, hold): group Fragment | ch 7 note 66 | `router/lgfx3` | range |
-| Left page 2 pad 4 (n67): group Out 1 | ch 7 note 67 | `router/lgroup1` | event |
+| Left page 2 pad 4 (n67): group Out 1 | ch 7 note 67 | `router/lpage1` | event |
 | Left page 2 pad 4 (n67, hold): group Mirror Quad | ch 7 note 67 | `router/lgfx4` | range |
 | Left page 2 pad 6 (n69): Autopilot on / off | ch 7 note 69 | `router/autopilot` | toggle |
-| Left page 2 pad 7 (n70): group Out 1 | ch 7 note 70 | `router/lgroup1` | event |
+| Left page 2 pad 7 (n70): group Out 1 | ch 7 note 70 | `router/lpage1` | event |
 | Left page 2 pad 7 (n70): next scene | ch 7 note 70 | `router/lnextscene` | event |
-| Left page 2 pad 8 (n71): group Out 1 | ch 7 note 71 | `router/lgroup1` | event |
+| Left page 2 pad 8 (n71): group Out 1 | ch 7 note 71 | `router/lpage1` | event |
 | Left page 2 pad 8 (n71): DROP | ch 7 note 71 | `router/ldrop` | event |
-| Left page 2 SHIFT + pad 1 (n72): group Out 1 | ch 7 note 72 | `router/lgroup1` | event |
+| Left page 2 SHIFT + pad 1 (n72): group Out 1 | ch 7 note 72 | `router/lpage1` | event |
 | Left page 2 SHIFT + pad 1 (n72): latch group Strobe | ch 7 note 72 | `router/lgfxlatch1` | event |
-| Left page 2 SHIFT + pad 2 (n73): group Out 1 | ch 7 note 73 | `router/lgroup1` | event |
+| Left page 2 SHIFT + pad 2 (n73): group Out 1 | ch 7 note 73 | `router/lpage1` | event |
 | Left page 2 SHIFT + pad 2 (n73): latch group Shift RGB | ch 7 note 73 | `router/lgfxlatch2` | event |
-| Left page 2 SHIFT + pad 3 (n74): group Out 1 | ch 7 note 74 | `router/lgroup1` | event |
+| Left page 2 SHIFT + pad 3 (n74): group Out 1 | ch 7 note 74 | `router/lpage1` | event |
 | Left page 2 SHIFT + pad 3 (n74): latch group Fragment | ch 7 note 74 | `router/lgfxlatch3` | event |
-| Left page 2 SHIFT + pad 4 (n75): group Out 1 | ch 7 note 75 | `router/lgroup1` | event |
+| Left page 2 SHIFT + pad 4 (n75): group Out 1 | ch 7 note 75 | `router/lpage1` | event |
 | Left page 2 SHIFT + pad 4 (n75): latch group Mirror Quad | ch 7 note 75 | `router/lgfxlatch4` | event |
-| Left page 2 SHIFT + pad 7 (n78): group Out 1 | ch 7 note 78 | `router/lgroup1` | event |
+| Left page 2 SHIFT + pad 7 (n78): group Out 1 | ch 7 note 78 | `router/lpage1` | event |
 | Left page 2 SHIFT + pad 7 (n78): next scene | ch 7 note 78 | `router/lnextscene` | event |
-| Left page 2 SHIFT + pad 8 (n79): group Out 1 | ch 7 note 79 | `router/lgroup1` | event |
+| Left page 2 SHIFT + pad 8 (n79): group Out 1 | ch 7 note 79 | `router/lpage1` | event |
 | Left page 2 SHIFT + pad 8 (n79): DROP | ch 7 note 79 | `router/ldrop` | event |
 | Right volume fader: layer opacity | ch 3 CC 0 | `router/rvolume` | range |
 | Right FILTER: hue | ch 3 CC 1 | `router/rhue` | range |
@@ -257,29 +257,28 @@ as an input in Arena's MIDI preferences while testing.
 | Right SHIFT + pad 7 (Out 4): latch Fragment | ch 8 note 62 | `router/rfxlatch3` | event |
 | Right pad 8 (Out 4, hold): Mirror Quad | ch 8 note 55 | `router/rfx4` | range |
 | Right SHIFT + pad 8 (Out 4): latch Mirror Quad | ch 8 note 63 | `router/rfxlatch4` | event |
-| Right page 2 pad 1 (n64): group Out 1 | ch 8 note 64 | `router/rgroup1` | event |
+| Right page 2 pad 1 (n64): group Out 1 | ch 8 note 64 | `router/rpage1` | event |
 | Right page 2 pad 1 (n64, hold): group Strobe | ch 8 note 64 | `router/rgfx1` | range |
-| Right page 2 pad 2 (n65): group Out 1 | ch 8 note 65 | `router/rgroup1` | event |
+| Right page 2 pad 2 (n65): group Out 1 | ch 8 note 65 | `router/rpage1` | event |
 | Right page 2 pad 2 (n65, hold): group Shift RGB | ch 8 note 65 | `router/rgfx2` | range |
-| Right page 2 pad 3 (n66): group Out 1 | ch 8 note 66 | `router/rgroup1` | event |
+| Right page 2 pad 3 (n66): group Out 1 | ch 8 note 66 | `router/rpage1` | event |
 | Right page 2 pad 3 (n66, hold): group Fragment | ch 8 note 66 | `router/rgfx3` | range |
-| Right page 2 pad 4 (n67): group Out 1 | ch 8 note 67 | `router/rgroup1` | event |
+| Right page 2 pad 4 (n67): group Out 1 | ch 8 note 67 | `router/rpage1` | event |
 | Right page 2 pad 4 (n67, hold): group Mirror Quad | ch 8 note 67 | `router/rgfx4` | range |
 | Right page 2 pad 6 (n69): Autopilot on / off | ch 8 note 69 | `router/autopilot` | toggle |
-| Right page 2 pad 7 (n70): group Out 1 | ch 8 note 70 | `router/rgroup1` | event |
+| Right page 2 pad 7 (n70): group Out 1 | ch 8 note 70 | `router/rpage1` | event |
 | Right page 2 pad 7 (n70): next scene | ch 8 note 70 | `router/rnextscene` | event |
-| Right page 2 pad 8 (n71): group Out 1 | ch 8 note 71 | `router/rgroup1` | event |
+| Right page 2 pad 8 (n71): group Out 1 | ch 8 note 71 | `router/rpage1` | event |
 | Right page 2 pad 8 (n71): DROP | ch 8 note 71 | `router/rdrop` | event |
-| Right page 2 SHIFT + pad 1 (n72): group Out 1 | ch 8 note 72 | `router/rgroup1` | event |
+| Right page 2 SHIFT + pad 1 (n72): group Out 1 | ch 8 note 72 | `router/rpage1` | event |
 | Right page 2 SHIFT + pad 1 (n72): latch group Strobe | ch 8 note 72 | `router/rgfxlatch1` | event |
-| Right page 2 SHIFT + pad 2 (n73): group Out 1 | ch 8 note 73 | `router/rgroup1` | event |
+| Right page 2 SHIFT + pad 2 (n73): group Out 1 | ch 8 note 73 | `router/rpage1` | event |
 | Right page 2 SHIFT + pad 2 (n73): latch group Shift RGB | ch 8 note 73 | `router/rgfxlatch2` | event |
-| Right page 2 SHIFT + pad 3 (n74): group Out 1 | ch 8 note 74 | `router/rgroup1` | event |
+| Right page 2 SHIFT + pad 3 (n74): group Out 1 | ch 8 note 74 | `router/rpage1` | event |
 | Right page 2 SHIFT + pad 3 (n74): latch group Fragment | ch 8 note 74 | `router/rgfxlatch3` | event |
-| Right page 2 SHIFT + pad 4 (n75): group Out 1 | ch 8 note 75 | `router/rgroup1` | event |
+| Right page 2 SHIFT + pad 4 (n75): group Out 1 | ch 8 note 75 | `router/rpage1` | event |
 | Right page 2 SHIFT + pad 4 (n75): latch group Mirror Quad | ch 8 note 75 | `router/rgfxlatch4` | event |
-| Right page 2 SHIFT + pad 7 (n78): group Out 1 | ch 8 note 78 | `router/rgroup1` | event |
+| Right page 2 SHIFT + pad 7 (n78): group Out 1 | ch 8 note 78 | `router/rpage1` | event |
 | Right page 2 SHIFT + pad 7 (n78): next scene | ch 8 note 78 | `router/rnextscene` | event |
-| Right page 2 SHIFT + pad 8 (n79): group Out 1 | ch 8 note 79 | `router/rgroup1` | event |
+| Right page 2 SHIFT + pad 8 (n79): group Out 1 | ch 8 note 79 | `router/rpage1` | event |
 | Right page 2 SHIFT + pad 8 (n79): DROP | ch 8 note 79 | `router/rdrop` | event |
-(Page-2 pads: the table shows the first secondary bank; every bank from note 64 up maps the same way.)

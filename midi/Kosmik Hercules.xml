@@ -856,8 +856,8 @@
 			<RawInputMessage key="72057594037944214" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000104" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup1" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage1" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037944470" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000105" paramNodeName="ParamRange" behaviour="8">
@@ -867,8 +867,8 @@
 			<RawInputMessage key="72057594037944470" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000106" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup1" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage1" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037944726" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000107" paramNodeName="ParamRange" behaviour="8">
@@ -878,8 +878,8 @@
 			<RawInputMessage key="72057594037944726" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000108" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup1" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage1" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037944982" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000109" paramNodeName="ParamRange" behaviour="8">
@@ -889,8 +889,8 @@
 			<RawInputMessage key="72057594037944982" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000110" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup1" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage1" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037945238" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000111" paramNodeName="ParamRange" behaviour="8">
@@ -909,8 +909,8 @@
 			</NamedValues>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000113" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup1" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage1" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037946006" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000114" paramNodeName="ParamEvent" behaviour="1028">
@@ -919,8 +919,8 @@
 			<RawInputMessage key="72057594037946006" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000115" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup1" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage1" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037946262" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000116" paramNodeName="ParamEvent" behaviour="1028">
@@ -929,8 +929,8 @@
 			<RawInputMessage key="72057594037946262" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000117" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup1" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage1" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037946518" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000118" paramNodeName="ParamEvent" behaviour="1028">
@@ -939,8 +939,8 @@
 			<RawInputMessage key="72057594037946518" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000119" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup1" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage1" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037946774" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000120" paramNodeName="ParamEvent" behaviour="1028">
@@ -949,8 +949,8 @@
 			<RawInputMessage key="72057594037946774" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000121" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup1" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage1" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037947030" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000122" paramNodeName="ParamEvent" behaviour="1028">
@@ -959,8 +959,8 @@
 			<RawInputMessage key="72057594037947030" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000123" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup1" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage1" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037947286" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000124" paramNodeName="ParamEvent" behaviour="1028">
@@ -969,8 +969,8 @@
 			<RawInputMessage key="72057594037947286" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000125" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup1" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage1" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037948054" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000126" paramNodeName="ParamEvent" behaviour="1028">
@@ -979,8 +979,8 @@
 			<RawInputMessage key="72057594037948054" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000127" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup1" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage1" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037948310" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000128" paramNodeName="ParamEvent" behaviour="1028">
@@ -989,8 +989,8 @@
 			<RawInputMessage key="72057594037948310" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000129" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup2" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage2" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037948566" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000130" paramNodeName="ParamRange" behaviour="8">
@@ -1000,8 +1000,8 @@
 			<RawInputMessage key="72057594037948566" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000131" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup2" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage2" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037948822" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000132" paramNodeName="ParamRange" behaviour="8">
@@ -1011,8 +1011,8 @@
 			<RawInputMessage key="72057594037948822" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000133" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup2" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage2" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037949078" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000134" paramNodeName="ParamRange" behaviour="8">
@@ -1022,8 +1022,8 @@
 			<RawInputMessage key="72057594037949078" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000135" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup2" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage2" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037949334" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000136" paramNodeName="ParamRange" behaviour="8">
@@ -1042,8 +1042,8 @@
 			</NamedValues>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000138" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup2" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage2" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037950102" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000139" paramNodeName="ParamEvent" behaviour="1028">
@@ -1052,8 +1052,8 @@
 			<RawInputMessage key="72057594037950102" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000140" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup2" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage2" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037950358" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000141" paramNodeName="ParamEvent" behaviour="1028">
@@ -1062,8 +1062,8 @@
 			<RawInputMessage key="72057594037950358" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000142" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup2" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage2" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037950614" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000143" paramNodeName="ParamEvent" behaviour="1028">
@@ -1072,8 +1072,8 @@
 			<RawInputMessage key="72057594037950614" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000144" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup2" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage2" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037950870" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000145" paramNodeName="ParamEvent" behaviour="1028">
@@ -1082,8 +1082,8 @@
 			<RawInputMessage key="72057594037950870" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000146" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup2" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage2" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037951126" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000147" paramNodeName="ParamEvent" behaviour="1028">
@@ -1092,8 +1092,8 @@
 			<RawInputMessage key="72057594037951126" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000148" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup2" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage2" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037951382" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000149" paramNodeName="ParamEvent" behaviour="1028">
@@ -1102,8 +1102,8 @@
 			<RawInputMessage key="72057594037951382" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000150" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup2" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage2" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037952150" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000151" paramNodeName="ParamEvent" behaviour="1028">
@@ -1112,8 +1112,8 @@
 			<RawInputMessage key="72057594037952150" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000152" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup2" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage2" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037952406" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000153" paramNodeName="ParamEvent" behaviour="1028">
@@ -1122,8 +1122,8 @@
 			<RawInputMessage key="72057594037952406" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000154" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup3" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage3" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037952662" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000155" paramNodeName="ParamRange" behaviour="8">
@@ -1133,8 +1133,8 @@
 			<RawInputMessage key="72057594037952662" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000156" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup3" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage3" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037952918" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000157" paramNodeName="ParamRange" behaviour="8">
@@ -1144,8 +1144,8 @@
 			<RawInputMessage key="72057594037952918" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000158" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup3" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage3" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037953174" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000159" paramNodeName="ParamRange" behaviour="8">
@@ -1155,8 +1155,8 @@
 			<RawInputMessage key="72057594037953174" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000160" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup3" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage3" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037953430" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000161" paramNodeName="ParamRange" behaviour="8">
@@ -1175,8 +1175,8 @@
 			</NamedValues>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000163" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup3" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage3" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037954198" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000164" paramNodeName="ParamEvent" behaviour="1028">
@@ -1185,8 +1185,8 @@
 			<RawInputMessage key="72057594037954198" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000165" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup3" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage3" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037954454" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000166" paramNodeName="ParamEvent" behaviour="1028">
@@ -1195,8 +1195,8 @@
 			<RawInputMessage key="72057594037954454" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000167" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup3" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage3" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037954710" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000168" paramNodeName="ParamEvent" behaviour="1028">
@@ -1205,8 +1205,8 @@
 			<RawInputMessage key="72057594037954710" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000169" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup3" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage3" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037954966" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000170" paramNodeName="ParamEvent" behaviour="1028">
@@ -1215,8 +1215,8 @@
 			<RawInputMessage key="72057594037954966" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000171" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup3" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage3" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037955222" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000172" paramNodeName="ParamEvent" behaviour="1028">
@@ -1225,8 +1225,8 @@
 			<RawInputMessage key="72057594037955222" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000173" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup3" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage3" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037955478" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000174" paramNodeName="ParamEvent" behaviour="1028">
@@ -1235,8 +1235,8 @@
 			<RawInputMessage key="72057594037955478" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000175" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup3" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage3" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037956246" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000176" paramNodeName="ParamEvent" behaviour="1028">
@@ -1245,8 +1245,8 @@
 			<RawInputMessage key="72057594037956246" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000177" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup3" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage3" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037956502" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000178" paramNodeName="ParamEvent" behaviour="1028">
@@ -1255,8 +1255,8 @@
 			<RawInputMessage key="72057594037956502" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000179" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup4" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage4" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037956758" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000180" paramNodeName="ParamRange" behaviour="8">
@@ -1266,8 +1266,8 @@
 			<RawInputMessage key="72057594037956758" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000181" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup4" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage4" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037957014" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000182" paramNodeName="ParamRange" behaviour="8">
@@ -1277,8 +1277,8 @@
 			<RawInputMessage key="72057594037957014" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000183" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup4" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage4" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037957270" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000184" paramNodeName="ParamRange" behaviour="8">
@@ -1288,8 +1288,8 @@
 			<RawInputMessage key="72057594037957270" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000185" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup4" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage4" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037957526" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000186" paramNodeName="ParamRange" behaviour="8">
@@ -1308,8 +1308,8 @@
 			</NamedValues>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000188" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup4" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage4" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037958294" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000189" paramNodeName="ParamEvent" behaviour="1028">
@@ -1318,8 +1318,8 @@
 			<RawInputMessage key="72057594037958294" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000190" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup4" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage4" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037958550" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000191" paramNodeName="ParamEvent" behaviour="1028">
@@ -1328,8 +1328,8 @@
 			<RawInputMessage key="72057594037958550" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000192" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup4" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage4" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037958806" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000193" paramNodeName="ParamEvent" behaviour="1028">
@@ -1338,8 +1338,8 @@
 			<RawInputMessage key="72057594037958806" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000194" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup4" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage4" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037959062" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000195" paramNodeName="ParamEvent" behaviour="1028">
@@ -1348,8 +1348,8 @@
 			<RawInputMessage key="72057594037959062" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000196" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup4" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage4" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037959318" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000197" paramNodeName="ParamEvent" behaviour="1028">
@@ -1358,8 +1358,8 @@
 			<RawInputMessage key="72057594037959318" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000198" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup4" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage4" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037959574" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000199" paramNodeName="ParamEvent" behaviour="1028">
@@ -1368,8 +1368,8 @@
 			<RawInputMessage key="72057594037959574" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000200" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup4" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage4" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037960342" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000201" paramNodeName="ParamEvent" behaviour="1028">
@@ -1378,8 +1378,8 @@
 			<RawInputMessage key="72057594037960342" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000202" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup4" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lgroup4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/lpage4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/lpage4" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037960598" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000203" paramNodeName="ParamEvent" behaviour="1028">
@@ -2198,8 +2198,8 @@
 			<RawInputMessage key="72057594037944215" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000301" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup1" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage1" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037944471" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000302" paramNodeName="ParamRange" behaviour="8">
@@ -2209,8 +2209,8 @@
 			<RawInputMessage key="72057594037944471" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000303" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup1" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage1" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037944727" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000304" paramNodeName="ParamRange" behaviour="8">
@@ -2220,8 +2220,8 @@
 			<RawInputMessage key="72057594037944727" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000305" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup1" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage1" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037944983" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000306" paramNodeName="ParamRange" behaviour="8">
@@ -2231,8 +2231,8 @@
 			<RawInputMessage key="72057594037944983" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000307" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup1" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage1" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037945239" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000308" paramNodeName="ParamRange" behaviour="8">
@@ -2251,8 +2251,8 @@
 			</NamedValues>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000310" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup1" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage1" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037946007" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000311" paramNodeName="ParamEvent" behaviour="1028">
@@ -2261,8 +2261,8 @@
 			<RawInputMessage key="72057594037946007" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000312" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup1" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage1" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037946263" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000313" paramNodeName="ParamEvent" behaviour="1028">
@@ -2271,8 +2271,8 @@
 			<RawInputMessage key="72057594037946263" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000314" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup1" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage1" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037946519" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000315" paramNodeName="ParamEvent" behaviour="1028">
@@ -2281,8 +2281,8 @@
 			<RawInputMessage key="72057594037946519" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000316" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup1" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage1" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037946775" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000317" paramNodeName="ParamEvent" behaviour="1028">
@@ -2291,8 +2291,8 @@
 			<RawInputMessage key="72057594037946775" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000318" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup1" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage1" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037947031" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000319" paramNodeName="ParamEvent" behaviour="1028">
@@ -2301,8 +2301,8 @@
 			<RawInputMessage key="72057594037947031" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000320" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup1" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage1" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037947287" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000321" paramNodeName="ParamEvent" behaviour="1028">
@@ -2311,8 +2311,8 @@
 			<RawInputMessage key="72057594037947287" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000322" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup1" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage1" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037948055" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000323" paramNodeName="ParamEvent" behaviour="1028">
@@ -2321,8 +2321,8 @@
 			<RawInputMessage key="72057594037948055" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000324" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup1" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage1" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage1" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037948311" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000325" paramNodeName="ParamEvent" behaviour="1028">
@@ -2331,8 +2331,8 @@
 			<RawInputMessage key="72057594037948311" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000326" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup2" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage2" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037948567" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000327" paramNodeName="ParamRange" behaviour="8">
@@ -2342,8 +2342,8 @@
 			<RawInputMessage key="72057594037948567" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000328" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup2" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage2" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037948823" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000329" paramNodeName="ParamRange" behaviour="8">
@@ -2353,8 +2353,8 @@
 			<RawInputMessage key="72057594037948823" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000330" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup2" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage2" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037949079" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000331" paramNodeName="ParamRange" behaviour="8">
@@ -2364,8 +2364,8 @@
 			<RawInputMessage key="72057594037949079" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000332" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup2" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage2" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037949335" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000333" paramNodeName="ParamRange" behaviour="8">
@@ -2384,8 +2384,8 @@
 			</NamedValues>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000335" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup2" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage2" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037950103" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000336" paramNodeName="ParamEvent" behaviour="1028">
@@ -2394,8 +2394,8 @@
 			<RawInputMessage key="72057594037950103" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000337" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup2" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage2" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037950359" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000338" paramNodeName="ParamEvent" behaviour="1028">
@@ -2404,8 +2404,8 @@
 			<RawInputMessage key="72057594037950359" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000339" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup2" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage2" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037950615" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000340" paramNodeName="ParamEvent" behaviour="1028">
@@ -2414,8 +2414,8 @@
 			<RawInputMessage key="72057594037950615" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000341" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup2" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage2" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037950871" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000342" paramNodeName="ParamEvent" behaviour="1028">
@@ -2424,8 +2424,8 @@
 			<RawInputMessage key="72057594037950871" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000343" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup2" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage2" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037951127" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000344" paramNodeName="ParamEvent" behaviour="1028">
@@ -2434,8 +2434,8 @@
 			<RawInputMessage key="72057594037951127" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000345" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup2" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage2" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037951383" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000346" paramNodeName="ParamEvent" behaviour="1028">
@@ -2444,8 +2444,8 @@
 			<RawInputMessage key="72057594037951383" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000347" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup2" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage2" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037952151" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000348" paramNodeName="ParamEvent" behaviour="1028">
@@ -2454,8 +2454,8 @@
 			<RawInputMessage key="72057594037952151" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000349" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup2" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage2" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage2" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037952407" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000350" paramNodeName="ParamEvent" behaviour="1028">
@@ -2464,8 +2464,8 @@
 			<RawInputMessage key="72057594037952407" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000351" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup3" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage3" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037952663" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000352" paramNodeName="ParamRange" behaviour="8">
@@ -2475,8 +2475,8 @@
 			<RawInputMessage key="72057594037952663" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000353" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup3" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage3" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037952919" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000354" paramNodeName="ParamRange" behaviour="8">
@@ -2486,8 +2486,8 @@
 			<RawInputMessage key="72057594037952919" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000355" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup3" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage3" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037953175" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000356" paramNodeName="ParamRange" behaviour="8">
@@ -2497,8 +2497,8 @@
 			<RawInputMessage key="72057594037953175" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000357" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup3" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage3" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037953431" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000358" paramNodeName="ParamRange" behaviour="8">
@@ -2517,8 +2517,8 @@
 			</NamedValues>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000360" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup3" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage3" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037954199" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000361" paramNodeName="ParamEvent" behaviour="1028">
@@ -2527,8 +2527,8 @@
 			<RawInputMessage key="72057594037954199" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000362" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup3" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage3" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037954455" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000363" paramNodeName="ParamEvent" behaviour="1028">
@@ -2537,8 +2537,8 @@
 			<RawInputMessage key="72057594037954455" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000364" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup3" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage3" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037954711" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000365" paramNodeName="ParamEvent" behaviour="1028">
@@ -2547,8 +2547,8 @@
 			<RawInputMessage key="72057594037954711" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000366" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup3" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage3" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037954967" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000367" paramNodeName="ParamEvent" behaviour="1028">
@@ -2557,8 +2557,8 @@
 			<RawInputMessage key="72057594037954967" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000368" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup3" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage3" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037955223" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000369" paramNodeName="ParamEvent" behaviour="1028">
@@ -2567,8 +2567,8 @@
 			<RawInputMessage key="72057594037955223" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000370" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup3" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage3" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037955479" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000371" paramNodeName="ParamEvent" behaviour="1028">
@@ -2577,8 +2577,8 @@
 			<RawInputMessage key="72057594037955479" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000372" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup3" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage3" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037956247" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000373" paramNodeName="ParamEvent" behaviour="1028">
@@ -2587,8 +2587,8 @@
 			<RawInputMessage key="72057594037956247" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000374" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup3" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage3" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage3" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037956503" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000375" paramNodeName="ParamEvent" behaviour="1028">
@@ -2597,8 +2597,8 @@
 			<RawInputMessage key="72057594037956503" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000376" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup4" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage4" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037956759" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000377" paramNodeName="ParamRange" behaviour="8">
@@ -2608,8 +2608,8 @@
 			<RawInputMessage key="72057594037956759" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000378" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup4" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage4" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037957015" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000379" paramNodeName="ParamRange" behaviour="8">
@@ -2619,8 +2619,8 @@
 			<RawInputMessage key="72057594037957015" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000380" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup4" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage4" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037957271" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000381" paramNodeName="ParamRange" behaviour="8">
@@ -2630,8 +2630,8 @@
 			<RawInputMessage key="72057594037957271" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000382" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup4" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage4" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037957527" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000383" paramNodeName="ParamRange" behaviour="8">
@@ -2650,8 +2650,8 @@
 			</NamedValues>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000385" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup4" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage4" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037958295" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000386" paramNodeName="ParamEvent" behaviour="1028">
@@ -2660,8 +2660,8 @@
 			<RawInputMessage key="72057594037958295" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000387" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup4" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage4" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037958551" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000388" paramNodeName="ParamEvent" behaviour="1028">
@@ -2670,8 +2670,8 @@
 			<RawInputMessage key="72057594037958551" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000389" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup4" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage4" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037958807" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000390" paramNodeName="ParamEvent" behaviour="1028">
@@ -2680,8 +2680,8 @@
 			<RawInputMessage key="72057594037958807" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000391" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup4" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage4" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037959063" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000392" paramNodeName="ParamEvent" behaviour="1028">
@@ -2690,8 +2690,8 @@
 			<RawInputMessage key="72057594037959063" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000393" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup4" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage4" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037959319" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000394" paramNodeName="ParamEvent" behaviour="1028">
@@ -2700,8 +2700,8 @@
 			<RawInputMessage key="72057594037959319" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000395" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup4" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage4" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037959575" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000396" paramNodeName="ParamEvent" behaviour="1028">
@@ -2710,8 +2710,8 @@
 			<RawInputMessage key="72057594037959575" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000397" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup4" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage4" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037960343" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000398" paramNodeName="ParamEvent" behaviour="1028">
@@ -2720,8 +2720,8 @@
 			<RawInputMessage key="72057594037960343" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000399" paramNodeName="ParamEvent" behaviour="1028">
-			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup4" translationType="1" allowedTranslationTypes="11"/>
-			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rgroup4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="InputPath" path="/composition/video/effects/kosmikrouter/effect/rpage4" translationType="1" allowedTranslationTypes="11"/>
+			<ShortcutPath name="OutputPath" path="/composition/video/effects/kosmikrouter/effect/rpage4" translationType="1" allowedTranslationTypes="11"/>
 			<RawInputMessage key="72057594037960599" value="0" numSteps="128"/>
 		</Shortcut>
 		<Shortcut name="Shortcut" uniqueId="1812000000400" paramNodeName="ParamEvent" behaviour="1028">
