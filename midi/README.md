@@ -28,217 +28,217 @@ as an input in Arena's MIDI preferences while testing.
 ## Control table
 | Control | MIDI | Target | Kind |
 |---|---|---|---|
-| Crossfader | ch 1 CC 1 | `/composition/crossfader/phase` | range |
-| MASTER | ch 1 CC 4 | `/composition/master` | range |
-| BROWSE turn: hue of every layer | ch 1 CC 2 | `router/huenudge` | range |
-| SHIFT + BROWSE turn: next / previous deck | ch 4 CC 2 | `router/deckstep` | range |
-| BROWSE press: tap tempo | ch 1 note 1 | `/composition/tempocontroller/tempotap` | event |
-| SHIFT + BROWSE press: beat resync | ch 4 note 1 | `/composition/tempocontroller/resync` | event |
-| NEURAL MIX centre: blackout | ch 1 note 2 | `/composition/bypassed` | toggle |
-| Left volume fader: layer opacity | ch 2 CC 1 | `router/lvolume` | range |
-| Left FILTER: hue | ch 2 CC 2 | `router/lhue` | range |
-| Left LOW: speed | ch 2 CC 3 | `router/lspeed` | range |
-| Left MID: organic | ch 2 CC 4 | `router/lorganic` | range |
-| Left HIGH: glitch | ch 2 CC 5 | `router/lglitch` | range |
-| Left tempo fader: layer zoom | ch 2 CC 9 | `router/ltempo` | range |
-| Left jog ring: hue spin | ch 2 CC 10 | `router/lspin` | range |
-| Left jog top turn: scrub | ch 2 CC 11 | `router/lscrub` | range |
-| Left SHIFT + HIGH: Strobe amount | ch 5 CC 5 | `router/lfxamt1` | range |
-| Left SHIFT + MID: Shift RGB amount | ch 5 CC 4 | `router/lfxamt2` | range |
-| Left SHIFT + LOW: Fragment amount | ch 5 CC 3 | `router/lfxamt3` | range |
-| Left SHIFT + FILTER: Mirror Quad amount | ch 5 CC 2 | `router/lfxamt4` | range |
-| Left SHIFT + tempo fader: audio sensitivity | ch 5 CC 9 | `router/laudio` | range |
-| Left SHIFT + volume fader | ch 5 CC 1 | `router/lvolume` | range |
-| Left SHIFT + jog ring | ch 5 CC 10 | `router/lspin` | range |
-| Left SHIFT + jog top turn | ch 5 CC 11 | `router/lscrub` | range |
-| Left SHIFT (held) | ch 2 note 5 | `router/lshift` | range |
-| Left SYNC (hold): glitch burst | ch 2 note 6 | `router/lburst` | range |
-| Left CUE: reset visual + zoom (SHIFT: store look) | ch 2 note 7 | `router/lcue` | event |
-| Left PLAY (SHIFT: next look) | ch 2 note 8 | `router/lplay` | event |
-| Left jog top touch: freeze | ch 2 note 9 | `router/lfreeze` | range |
-| Left HEADPHONE: hide / show layer | ch 2 note 13 | `router/lhide` | event |
-| Left LOAD: hide / show group | ch 2 note 14 | `router/lhidegroup` | event |
-| Left HOT CUE: group Out 1 | ch 2 note 16 | `router/lgroup1` | event |
-| Left SHIFT + HOT CUE: group Out 1 (page 2) | ch 5 note 16 | `router/lgroup1` | event |
-| Left LOOP: group Out 2 | ch 2 note 17 | `router/lgroup2` | event |
-| Left SHIFT + LOOP: group Out 2 (page 2) | ch 5 note 17 | `router/lgroup2` | event |
-| Left FX: group Out 3 | ch 2 note 18 | `router/lgroup3` | event |
-| Left SHIFT + FX: group Out 3 (page 2) | ch 5 note 18 | `router/lgroup3` | event |
-| Left NEURAL MIX: group Out 4 | ch 2 note 19 | `router/lgroup4` | event |
-| Left SHIFT + NEURAL MIX: group Out 4 (page 2) | ch 5 note 19 | `router/lgroup4` | event |
-| Left SHIFT + SYNC (hold) | ch 5 note 6 | `router/lburst` | range |
-| Left SHIFT + CUE: store look | ch 5 note 7 | `router/lstorelook` | event |
-| Left SHIFT + PLAY: next look | ch 5 note 8 | `router/lnextlook` | event |
-| Left SHIFT + jog touch | ch 5 note 9 | `router/lfreeze` | range |
-| Left SHIFT + HEADPHONE | ch 5 note 13 | `router/lhide` | event |
-| Left SHIFT + LOAD | ch 5 note 14 | `router/lhidegroup` | event |
-| Left pad 1 (Out 1): clip 1 | ch 7 note 1 | `/composition/layers/1/clips/1/connect` | clip |
-| Left SHIFT + pad 1 (Out 1): clip 5 | ch 7 note 9 | `/composition/layers/1/clips/5/connect` | clip |
-| Left pad 2 (Out 1): clip 2 | ch 7 note 2 | `/composition/layers/1/clips/2/connect` | clip |
-| Left SHIFT + pad 2 (Out 1): clip 6 | ch 7 note 10 | `/composition/layers/1/clips/6/connect` | clip |
-| Left pad 3 (Out 1): clip 3 | ch 7 note 3 | `/composition/layers/1/clips/3/connect` | clip |
-| Left SHIFT + pad 3 (Out 1): clip 7 | ch 7 note 11 | `/composition/layers/1/clips/7/connect` | clip |
-| Left pad 4 (Out 1): clip 4 | ch 7 note 4 | `/composition/layers/1/clips/4/connect` | clip |
-| Left SHIFT + pad 4 (Out 1): clip 8 | ch 7 note 12 | `/composition/layers/1/clips/8/connect` | clip |
-| Left pad 5 (Out 1, hold): Strobe | ch 7 note 5 | `router/lfx1` | range |
-| Left SHIFT + pad 5 (Out 1): latch Strobe | ch 7 note 13 | `router/lfxlatch1` | event |
-| Left pad 6 (Out 1, hold): Shift RGB | ch 7 note 6 | `router/lfx2` | range |
-| Left SHIFT + pad 6 (Out 1): latch Shift RGB | ch 7 note 14 | `router/lfxlatch2` | event |
-| Left pad 7 (Out 1, hold): Fragment | ch 7 note 7 | `router/lfx3` | range |
-| Left SHIFT + pad 7 (Out 1): latch Fragment | ch 7 note 15 | `router/lfxlatch3` | event |
-| Left pad 8 (Out 1, hold): Mirror Quad | ch 7 note 8 | `router/lfx4` | range |
-| Left SHIFT + pad 8 (Out 1): latch Mirror Quad | ch 7 note 16 | `router/lfxlatch4` | event |
-| Left pad 1 (Out 2): clip 1 | ch 7 note 17 | `/composition/layers/3/clips/1/connect` | clip |
-| Left SHIFT + pad 1 (Out 2): clip 5 | ch 7 note 25 | `/composition/layers/3/clips/5/connect` | clip |
-| Left pad 2 (Out 2): clip 2 | ch 7 note 18 | `/composition/layers/3/clips/2/connect` | clip |
-| Left SHIFT + pad 2 (Out 2): clip 6 | ch 7 note 26 | `/composition/layers/3/clips/6/connect` | clip |
-| Left pad 3 (Out 2): clip 3 | ch 7 note 19 | `/composition/layers/3/clips/3/connect` | clip |
-| Left SHIFT + pad 3 (Out 2): clip 7 | ch 7 note 27 | `/composition/layers/3/clips/7/connect` | clip |
-| Left pad 4 (Out 2): clip 4 | ch 7 note 20 | `/composition/layers/3/clips/4/connect` | clip |
-| Left SHIFT + pad 4 (Out 2): clip 8 | ch 7 note 28 | `/composition/layers/3/clips/8/connect` | clip |
-| Left pad 5 (Out 2, hold): Strobe | ch 7 note 21 | `router/lfx1` | range |
-| Left SHIFT + pad 5 (Out 2): latch Strobe | ch 7 note 29 | `router/lfxlatch1` | event |
-| Left pad 6 (Out 2, hold): Shift RGB | ch 7 note 22 | `router/lfx2` | range |
-| Left SHIFT + pad 6 (Out 2): latch Shift RGB | ch 7 note 30 | `router/lfxlatch2` | event |
-| Left pad 7 (Out 2, hold): Fragment | ch 7 note 23 | `router/lfx3` | range |
-| Left SHIFT + pad 7 (Out 2): latch Fragment | ch 7 note 31 | `router/lfxlatch3` | event |
-| Left pad 8 (Out 2, hold): Mirror Quad | ch 7 note 24 | `router/lfx4` | range |
-| Left SHIFT + pad 8 (Out 2): latch Mirror Quad | ch 7 note 32 | `router/lfxlatch4` | event |
-| Left pad 1 (Out 3): clip 1 | ch 7 note 33 | `/composition/layers/5/clips/1/connect` | clip |
-| Left SHIFT + pad 1 (Out 3): clip 5 | ch 7 note 41 | `/composition/layers/5/clips/5/connect` | clip |
-| Left pad 2 (Out 3): clip 2 | ch 7 note 34 | `/composition/layers/5/clips/2/connect` | clip |
-| Left SHIFT + pad 2 (Out 3): clip 6 | ch 7 note 42 | `/composition/layers/5/clips/6/connect` | clip |
-| Left pad 3 (Out 3): clip 3 | ch 7 note 35 | `/composition/layers/5/clips/3/connect` | clip |
-| Left SHIFT + pad 3 (Out 3): clip 7 | ch 7 note 43 | `/composition/layers/5/clips/7/connect` | clip |
-| Left pad 4 (Out 3): clip 4 | ch 7 note 36 | `/composition/layers/5/clips/4/connect` | clip |
-| Left SHIFT + pad 4 (Out 3): clip 8 | ch 7 note 44 | `/composition/layers/5/clips/8/connect` | clip |
-| Left pad 5 (Out 3, hold): Strobe | ch 7 note 37 | `router/lfx1` | range |
-| Left SHIFT + pad 5 (Out 3): latch Strobe | ch 7 note 45 | `router/lfxlatch1` | event |
-| Left pad 6 (Out 3, hold): Shift RGB | ch 7 note 38 | `router/lfx2` | range |
-| Left SHIFT + pad 6 (Out 3): latch Shift RGB | ch 7 note 46 | `router/lfxlatch2` | event |
-| Left pad 7 (Out 3, hold): Fragment | ch 7 note 39 | `router/lfx3` | range |
-| Left SHIFT + pad 7 (Out 3): latch Fragment | ch 7 note 47 | `router/lfxlatch3` | event |
-| Left pad 8 (Out 3, hold): Mirror Quad | ch 7 note 40 | `router/lfx4` | range |
-| Left SHIFT + pad 8 (Out 3): latch Mirror Quad | ch 7 note 48 | `router/lfxlatch4` | event |
-| Left pad 1 (Out 4): clip 1 | ch 7 note 49 | `/composition/layers/7/clips/1/connect` | clip |
-| Left SHIFT + pad 1 (Out 4): clip 5 | ch 7 note 57 | `/composition/layers/7/clips/5/connect` | clip |
-| Left pad 2 (Out 4): clip 2 | ch 7 note 50 | `/composition/layers/7/clips/2/connect` | clip |
-| Left SHIFT + pad 2 (Out 4): clip 6 | ch 7 note 58 | `/composition/layers/7/clips/6/connect` | clip |
-| Left pad 3 (Out 4): clip 3 | ch 7 note 51 | `/composition/layers/7/clips/3/connect` | clip |
-| Left SHIFT + pad 3 (Out 4): clip 7 | ch 7 note 59 | `/composition/layers/7/clips/7/connect` | clip |
-| Left pad 4 (Out 4): clip 4 | ch 7 note 52 | `/composition/layers/7/clips/4/connect` | clip |
-| Left SHIFT + pad 4 (Out 4): clip 8 | ch 7 note 60 | `/composition/layers/7/clips/8/connect` | clip |
-| Left pad 5 (Out 4, hold): Strobe | ch 7 note 53 | `router/lfx1` | range |
-| Left SHIFT + pad 5 (Out 4): latch Strobe | ch 7 note 61 | `router/lfxlatch1` | event |
-| Left pad 6 (Out 4, hold): Shift RGB | ch 7 note 54 | `router/lfx2` | range |
-| Left SHIFT + pad 6 (Out 4): latch Shift RGB | ch 7 note 62 | `router/lfxlatch2` | event |
-| Left pad 7 (Out 4, hold): Fragment | ch 7 note 55 | `router/lfx3` | range |
-| Left SHIFT + pad 7 (Out 4): latch Fragment | ch 7 note 63 | `router/lfxlatch3` | event |
-| Left pad 8 (Out 4, hold): Mirror Quad | ch 7 note 56 | `router/lfx4` | range |
-| Left SHIFT + pad 8 (Out 4): latch Mirror Quad | ch 7 note 64 | `router/lfxlatch4` | event |
-| Left page 2 pad 1 (n65, hold): group Strobe | ch 7 note 65 | `router/lgfx1` | range |
-| Left page 2 SHIFT + pad 1 (n73): latch group Strobe | ch 7 note 73 | `router/lgfxlatch1` | event |
-| Right volume fader: layer opacity | ch 3 CC 1 | `router/rvolume` | range |
-| Right FILTER: hue | ch 3 CC 2 | `router/rhue` | range |
-| Right LOW: speed | ch 3 CC 3 | `router/rspeed` | range |
-| Right MID: organic | ch 3 CC 4 | `router/rorganic` | range |
-| Right HIGH: glitch | ch 3 CC 5 | `router/rglitch` | range |
-| Right tempo fader: layer zoom | ch 3 CC 9 | `router/rtempo` | range |
-| Right jog ring: hue spin | ch 3 CC 10 | `router/rspin` | range |
-| Right jog top turn: scrub | ch 3 CC 11 | `router/rscrub` | range |
-| Right SHIFT + HIGH: Strobe amount | ch 6 CC 5 | `router/rfxamt1` | range |
-| Right SHIFT + MID: Shift RGB amount | ch 6 CC 4 | `router/rfxamt2` | range |
-| Right SHIFT + LOW: Fragment amount | ch 6 CC 3 | `router/rfxamt3` | range |
-| Right SHIFT + FILTER: Mirror Quad amount | ch 6 CC 2 | `router/rfxamt4` | range |
-| Right SHIFT + tempo fader: audio sensitivity | ch 6 CC 9 | `router/raudio` | range |
-| Right SHIFT + volume fader | ch 6 CC 1 | `router/rvolume` | range |
-| Right SHIFT + jog ring | ch 6 CC 10 | `router/rspin` | range |
-| Right SHIFT + jog top turn | ch 6 CC 11 | `router/rscrub` | range |
-| Right SHIFT (held) | ch 3 note 5 | `router/rshift` | range |
-| Right SYNC (hold): glitch burst | ch 3 note 6 | `router/rburst` | range |
-| Right CUE: reset visual + zoom (SHIFT: store look) | ch 3 note 7 | `router/rcue` | event |
-| Right PLAY (SHIFT: next look) | ch 3 note 8 | `router/rplay` | event |
-| Right jog top touch: freeze | ch 3 note 9 | `router/rfreeze` | range |
-| Right HEADPHONE: hide / show layer | ch 3 note 13 | `router/rhide` | event |
-| Right LOAD: hide / show group | ch 3 note 14 | `router/rhidegroup` | event |
-| Right HOT CUE: group Out 1 | ch 3 note 16 | `router/rgroup1` | event |
-| Right SHIFT + HOT CUE: group Out 1 (page 2) | ch 6 note 16 | `router/rgroup1` | event |
-| Right LOOP: group Out 2 | ch 3 note 17 | `router/rgroup2` | event |
-| Right SHIFT + LOOP: group Out 2 (page 2) | ch 6 note 17 | `router/rgroup2` | event |
-| Right FX: group Out 3 | ch 3 note 18 | `router/rgroup3` | event |
-| Right SHIFT + FX: group Out 3 (page 2) | ch 6 note 18 | `router/rgroup3` | event |
-| Right NEURAL MIX: group Out 4 | ch 3 note 19 | `router/rgroup4` | event |
-| Right SHIFT + NEURAL MIX: group Out 4 (page 2) | ch 6 note 19 | `router/rgroup4` | event |
-| Right SHIFT + SYNC (hold) | ch 6 note 6 | `router/rburst` | range |
-| Right SHIFT + CUE: store look | ch 6 note 7 | `router/rstorelook` | event |
-| Right SHIFT + PLAY: next look | ch 6 note 8 | `router/rnextlook` | event |
-| Right SHIFT + jog touch | ch 6 note 9 | `router/rfreeze` | range |
-| Right SHIFT + HEADPHONE | ch 6 note 13 | `router/rhide` | event |
-| Right SHIFT + LOAD | ch 6 note 14 | `router/rhidegroup` | event |
-| Right pad 1 (Out 1): clip 1 | ch 8 note 1 | `/composition/layers/2/clips/1/connect` | clip |
-| Right SHIFT + pad 1 (Out 1): clip 5 | ch 8 note 9 | `/composition/layers/2/clips/5/connect` | clip |
-| Right pad 2 (Out 1): clip 2 | ch 8 note 2 | `/composition/layers/2/clips/2/connect` | clip |
-| Right SHIFT + pad 2 (Out 1): clip 6 | ch 8 note 10 | `/composition/layers/2/clips/6/connect` | clip |
-| Right pad 3 (Out 1): clip 3 | ch 8 note 3 | `/composition/layers/2/clips/3/connect` | clip |
-| Right SHIFT + pad 3 (Out 1): clip 7 | ch 8 note 11 | `/composition/layers/2/clips/7/connect` | clip |
-| Right pad 4 (Out 1): clip 4 | ch 8 note 4 | `/composition/layers/2/clips/4/connect` | clip |
-| Right SHIFT + pad 4 (Out 1): clip 8 | ch 8 note 12 | `/composition/layers/2/clips/8/connect` | clip |
-| Right pad 5 (Out 1, hold): Strobe | ch 8 note 5 | `router/rfx1` | range |
-| Right SHIFT + pad 5 (Out 1): latch Strobe | ch 8 note 13 | `router/rfxlatch1` | event |
-| Right pad 6 (Out 1, hold): Shift RGB | ch 8 note 6 | `router/rfx2` | range |
-| Right SHIFT + pad 6 (Out 1): latch Shift RGB | ch 8 note 14 | `router/rfxlatch2` | event |
-| Right pad 7 (Out 1, hold): Fragment | ch 8 note 7 | `router/rfx3` | range |
-| Right SHIFT + pad 7 (Out 1): latch Fragment | ch 8 note 15 | `router/rfxlatch3` | event |
-| Right pad 8 (Out 1, hold): Mirror Quad | ch 8 note 8 | `router/rfx4` | range |
-| Right SHIFT + pad 8 (Out 1): latch Mirror Quad | ch 8 note 16 | `router/rfxlatch4` | event |
-| Right pad 1 (Out 2): clip 1 | ch 8 note 17 | `/composition/layers/4/clips/1/connect` | clip |
-| Right SHIFT + pad 1 (Out 2): clip 5 | ch 8 note 25 | `/composition/layers/4/clips/5/connect` | clip |
-| Right pad 2 (Out 2): clip 2 | ch 8 note 18 | `/composition/layers/4/clips/2/connect` | clip |
-| Right SHIFT + pad 2 (Out 2): clip 6 | ch 8 note 26 | `/composition/layers/4/clips/6/connect` | clip |
-| Right pad 3 (Out 2): clip 3 | ch 8 note 19 | `/composition/layers/4/clips/3/connect` | clip |
-| Right SHIFT + pad 3 (Out 2): clip 7 | ch 8 note 27 | `/composition/layers/4/clips/7/connect` | clip |
-| Right pad 4 (Out 2): clip 4 | ch 8 note 20 | `/composition/layers/4/clips/4/connect` | clip |
-| Right SHIFT + pad 4 (Out 2): clip 8 | ch 8 note 28 | `/composition/layers/4/clips/8/connect` | clip |
-| Right pad 5 (Out 2, hold): Strobe | ch 8 note 21 | `router/rfx1` | range |
-| Right SHIFT + pad 5 (Out 2): latch Strobe | ch 8 note 29 | `router/rfxlatch1` | event |
-| Right pad 6 (Out 2, hold): Shift RGB | ch 8 note 22 | `router/rfx2` | range |
-| Right SHIFT + pad 6 (Out 2): latch Shift RGB | ch 8 note 30 | `router/rfxlatch2` | event |
-| Right pad 7 (Out 2, hold): Fragment | ch 8 note 23 | `router/rfx3` | range |
-| Right SHIFT + pad 7 (Out 2): latch Fragment | ch 8 note 31 | `router/rfxlatch3` | event |
-| Right pad 8 (Out 2, hold): Mirror Quad | ch 8 note 24 | `router/rfx4` | range |
-| Right SHIFT + pad 8 (Out 2): latch Mirror Quad | ch 8 note 32 | `router/rfxlatch4` | event |
-| Right pad 1 (Out 3): clip 1 | ch 8 note 33 | `/composition/layers/6/clips/1/connect` | clip |
-| Right SHIFT + pad 1 (Out 3): clip 5 | ch 8 note 41 | `/composition/layers/6/clips/5/connect` | clip |
-| Right pad 2 (Out 3): clip 2 | ch 8 note 34 | `/composition/layers/6/clips/2/connect` | clip |
-| Right SHIFT + pad 2 (Out 3): clip 6 | ch 8 note 42 | `/composition/layers/6/clips/6/connect` | clip |
-| Right pad 3 (Out 3): clip 3 | ch 8 note 35 | `/composition/layers/6/clips/3/connect` | clip |
-| Right SHIFT + pad 3 (Out 3): clip 7 | ch 8 note 43 | `/composition/layers/6/clips/7/connect` | clip |
-| Right pad 4 (Out 3): clip 4 | ch 8 note 36 | `/composition/layers/6/clips/4/connect` | clip |
-| Right SHIFT + pad 4 (Out 3): clip 8 | ch 8 note 44 | `/composition/layers/6/clips/8/connect` | clip |
-| Right pad 5 (Out 3, hold): Strobe | ch 8 note 37 | `router/rfx1` | range |
-| Right SHIFT + pad 5 (Out 3): latch Strobe | ch 8 note 45 | `router/rfxlatch1` | event |
-| Right pad 6 (Out 3, hold): Shift RGB | ch 8 note 38 | `router/rfx2` | range |
-| Right SHIFT + pad 6 (Out 3): latch Shift RGB | ch 8 note 46 | `router/rfxlatch2` | event |
-| Right pad 7 (Out 3, hold): Fragment | ch 8 note 39 | `router/rfx3` | range |
-| Right SHIFT + pad 7 (Out 3): latch Fragment | ch 8 note 47 | `router/rfxlatch3` | event |
-| Right pad 8 (Out 3, hold): Mirror Quad | ch 8 note 40 | `router/rfx4` | range |
-| Right SHIFT + pad 8 (Out 3): latch Mirror Quad | ch 8 note 48 | `router/rfxlatch4` | event |
-| Right pad 1 (Out 4): clip 1 | ch 8 note 49 | `/composition/layers/8/clips/1/connect` | clip |
-| Right SHIFT + pad 1 (Out 4): clip 5 | ch 8 note 57 | `/composition/layers/8/clips/5/connect` | clip |
-| Right pad 2 (Out 4): clip 2 | ch 8 note 50 | `/composition/layers/8/clips/2/connect` | clip |
-| Right SHIFT + pad 2 (Out 4): clip 6 | ch 8 note 58 | `/composition/layers/8/clips/6/connect` | clip |
-| Right pad 3 (Out 4): clip 3 | ch 8 note 51 | `/composition/layers/8/clips/3/connect` | clip |
-| Right SHIFT + pad 3 (Out 4): clip 7 | ch 8 note 59 | `/composition/layers/8/clips/7/connect` | clip |
-| Right pad 4 (Out 4): clip 4 | ch 8 note 52 | `/composition/layers/8/clips/4/connect` | clip |
-| Right SHIFT + pad 4 (Out 4): clip 8 | ch 8 note 60 | `/composition/layers/8/clips/8/connect` | clip |
-| Right pad 5 (Out 4, hold): Strobe | ch 8 note 53 | `router/rfx1` | range |
-| Right SHIFT + pad 5 (Out 4): latch Strobe | ch 8 note 61 | `router/rfxlatch1` | event |
-| Right pad 6 (Out 4, hold): Shift RGB | ch 8 note 54 | `router/rfx2` | range |
-| Right SHIFT + pad 6 (Out 4): latch Shift RGB | ch 8 note 62 | `router/rfxlatch2` | event |
-| Right pad 7 (Out 4, hold): Fragment | ch 8 note 55 | `router/rfx3` | range |
-| Right SHIFT + pad 7 (Out 4): latch Fragment | ch 8 note 63 | `router/rfxlatch3` | event |
-| Right pad 8 (Out 4, hold): Mirror Quad | ch 8 note 56 | `router/rfx4` | range |
-| Right SHIFT + pad 8 (Out 4): latch Mirror Quad | ch 8 note 64 | `router/rfxlatch4` | event |
-| Right page 2 pad 1 (n65, hold): group Strobe | ch 8 note 65 | `router/rgfx1` | range |
-| Right page 2 SHIFT + pad 1 (n73): latch group Strobe | ch 8 note 73 | `router/rgfxlatch1` | event |
-(Page-2 pads: the table shows the first secondary bank; every bank from note 65 up maps the same way.)
+| Crossfader | ch 1 CC 0 | `/composition/crossfader/phase` | range |
+| MASTER | ch 1 CC 3 | `/composition/master` | range |
+| BROWSE turn: hue of every layer | ch 1 CC 1 | `router/huenudge` | relative |
+| SHIFT + BROWSE turn: next / previous deck | ch 4 CC 1 | `router/deckstep` | relative |
+| BROWSE press: tap tempo | ch 1 note 0 | `/composition/tempocontroller/tempotap` | event |
+| SHIFT + BROWSE press: beat resync | ch 4 note 0 | `/composition/tempocontroller/resync` | event |
+| NEURAL MIX centre: blackout | ch 1 note 1 | `/composition/bypassed` | toggle |
+| Left volume fader: layer opacity | ch 2 CC 0 | `router/lvolume` | range |
+| Left FILTER: hue | ch 2 CC 1 | `router/lhue` | range |
+| Left LOW: speed | ch 2 CC 2 | `router/lspeed` | range |
+| Left MID: organic | ch 2 CC 3 | `router/lorganic` | range |
+| Left HIGH: glitch | ch 2 CC 4 | `router/lglitch` | range |
+| Left tempo fader: layer zoom | ch 2 CC 8 | `router/ltempo` | range |
+| Left jog ring (flick): hue step | ch 2 CC 9 | `router/lspin` | relative |
+| Left jog top turn: scrub | ch 2 CC 10 | `router/lscrub` | relative |
+| Left SHIFT + HIGH: Strobe amount | ch 5 CC 4 | `router/lfxamt1` | range |
+| Left SHIFT + MID: Shift RGB amount | ch 5 CC 3 | `router/lfxamt2` | range |
+| Left SHIFT + LOW: Fragment amount | ch 5 CC 2 | `router/lfxamt3` | range |
+| Left SHIFT + FILTER: Mirror Quad amount | ch 5 CC 1 | `router/lfxamt4` | range |
+| Left SHIFT + tempo fader: audio sensitivity | ch 5 CC 8 | `router/laudio` | range |
+| Left SHIFT + volume fader | ch 5 CC 0 | `router/lvolume` | range |
+| Left SHIFT + jog ring | ch 5 CC 9 | `router/lspin` | relative |
+| Left SHIFT + jog top turn | ch 5 CC 10 | `router/lscrub` | relative |
+| Left SHIFT (held) | ch 2 note 4 | `router/lshift` | range |
+| Left SYNC (hold): glitch burst | ch 2 note 5 | `router/lburst` | range |
+| Left CUE: reset visual + zoom (SHIFT: store look) | ch 2 note 6 | `router/lcue` | event |
+| Left PLAY (SHIFT: next look) | ch 2 note 7 | `router/lplay` | event |
+| Left jog top touch: freeze | ch 2 note 8 | `router/lfreeze` | range |
+| Left HEADPHONE: hide / show layer | ch 2 note 12 | `router/lhide` | event |
+| Left LOAD: hide / show group | ch 2 note 13 | `router/lhidegroup` | event |
+| Left HOT CUE: group Out 1 | ch 2 note 15 | `router/lgroup1` | event |
+| Left SHIFT + HOT CUE: group Out 1 (page 2) | ch 2 note 19 | `router/lgroup1` | event |
+| Left LOOP: group Out 2 | ch 2 note 16 | `router/lgroup2` | event |
+| Left SHIFT + LOOP: group Out 2 (page 2) | ch 2 note 20 | `router/lgroup2` | event |
+| Left FX: group Out 3 | ch 2 note 17 | `router/lgroup3` | event |
+| Left SHIFT + FX: group Out 3 (page 2) | ch 2 note 21 | `router/lgroup3` | event |
+| Left NEURAL MIX: group Out 4 | ch 2 note 18 | `router/lgroup4` | event |
+| Left SHIFT + NEURAL MIX: group Out 4 (page 2) | ch 2 note 22 | `router/lgroup4` | event |
+| Left SHIFT + SYNC (hold) | ch 5 note 5 | `router/lburst` | range |
+| Left SHIFT + CUE: store look | ch 5 note 6 | `router/lstorelook` | event |
+| Left SHIFT + PLAY: next look | ch 5 note 7 | `router/lnextlook` | event |
+| Left SHIFT + jog touch | ch 5 note 8 | `router/lfreeze` | range |
+| Left SHIFT + HEADPHONE | ch 5 note 12 | `router/lhide` | event |
+| Left SHIFT + LOAD | ch 5 note 13 | `router/lhidegroup` | event |
+| Left pad 1 (Out 1): clip 1 | ch 7 note 0 | `/composition/layers/1/clips/1/connect` | clip |
+| Left SHIFT + pad 1 (Out 1): clip 5 | ch 7 note 8 | `/composition/layers/1/clips/5/connect` | clip |
+| Left pad 2 (Out 1): clip 2 | ch 7 note 1 | `/composition/layers/1/clips/2/connect` | clip |
+| Left SHIFT + pad 2 (Out 1): clip 6 | ch 7 note 9 | `/composition/layers/1/clips/6/connect` | clip |
+| Left pad 3 (Out 1): clip 3 | ch 7 note 2 | `/composition/layers/1/clips/3/connect` | clip |
+| Left SHIFT + pad 3 (Out 1): clip 7 | ch 7 note 10 | `/composition/layers/1/clips/7/connect` | clip |
+| Left pad 4 (Out 1): clip 4 | ch 7 note 3 | `/composition/layers/1/clips/4/connect` | clip |
+| Left SHIFT + pad 4 (Out 1): clip 8 | ch 7 note 11 | `/composition/layers/1/clips/8/connect` | clip |
+| Left pad 5 (Out 1, hold): Strobe | ch 7 note 4 | `router/lfx1` | range |
+| Left SHIFT + pad 5 (Out 1): latch Strobe | ch 7 note 12 | `router/lfxlatch1` | event |
+| Left pad 6 (Out 1, hold): Shift RGB | ch 7 note 5 | `router/lfx2` | range |
+| Left SHIFT + pad 6 (Out 1): latch Shift RGB | ch 7 note 13 | `router/lfxlatch2` | event |
+| Left pad 7 (Out 1, hold): Fragment | ch 7 note 6 | `router/lfx3` | range |
+| Left SHIFT + pad 7 (Out 1): latch Fragment | ch 7 note 14 | `router/lfxlatch3` | event |
+| Left pad 8 (Out 1, hold): Mirror Quad | ch 7 note 7 | `router/lfx4` | range |
+| Left SHIFT + pad 8 (Out 1): latch Mirror Quad | ch 7 note 15 | `router/lfxlatch4` | event |
+| Left pad 1 (Out 2): clip 1 | ch 7 note 16 | `/composition/layers/3/clips/1/connect` | clip |
+| Left SHIFT + pad 1 (Out 2): clip 5 | ch 7 note 24 | `/composition/layers/3/clips/5/connect` | clip |
+| Left pad 2 (Out 2): clip 2 | ch 7 note 17 | `/composition/layers/3/clips/2/connect` | clip |
+| Left SHIFT + pad 2 (Out 2): clip 6 | ch 7 note 25 | `/composition/layers/3/clips/6/connect` | clip |
+| Left pad 3 (Out 2): clip 3 | ch 7 note 18 | `/composition/layers/3/clips/3/connect` | clip |
+| Left SHIFT + pad 3 (Out 2): clip 7 | ch 7 note 26 | `/composition/layers/3/clips/7/connect` | clip |
+| Left pad 4 (Out 2): clip 4 | ch 7 note 19 | `/composition/layers/3/clips/4/connect` | clip |
+| Left SHIFT + pad 4 (Out 2): clip 8 | ch 7 note 27 | `/composition/layers/3/clips/8/connect` | clip |
+| Left pad 5 (Out 2, hold): Strobe | ch 7 note 20 | `router/lfx1` | range |
+| Left SHIFT + pad 5 (Out 2): latch Strobe | ch 7 note 28 | `router/lfxlatch1` | event |
+| Left pad 6 (Out 2, hold): Shift RGB | ch 7 note 21 | `router/lfx2` | range |
+| Left SHIFT + pad 6 (Out 2): latch Shift RGB | ch 7 note 29 | `router/lfxlatch2` | event |
+| Left pad 7 (Out 2, hold): Fragment | ch 7 note 22 | `router/lfx3` | range |
+| Left SHIFT + pad 7 (Out 2): latch Fragment | ch 7 note 30 | `router/lfxlatch3` | event |
+| Left pad 8 (Out 2, hold): Mirror Quad | ch 7 note 23 | `router/lfx4` | range |
+| Left SHIFT + pad 8 (Out 2): latch Mirror Quad | ch 7 note 31 | `router/lfxlatch4` | event |
+| Left pad 1 (Out 3): clip 1 | ch 7 note 32 | `/composition/layers/5/clips/1/connect` | clip |
+| Left SHIFT + pad 1 (Out 3): clip 5 | ch 7 note 40 | `/composition/layers/5/clips/5/connect` | clip |
+| Left pad 2 (Out 3): clip 2 | ch 7 note 33 | `/composition/layers/5/clips/2/connect` | clip |
+| Left SHIFT + pad 2 (Out 3): clip 6 | ch 7 note 41 | `/composition/layers/5/clips/6/connect` | clip |
+| Left pad 3 (Out 3): clip 3 | ch 7 note 34 | `/composition/layers/5/clips/3/connect` | clip |
+| Left SHIFT + pad 3 (Out 3): clip 7 | ch 7 note 42 | `/composition/layers/5/clips/7/connect` | clip |
+| Left pad 4 (Out 3): clip 4 | ch 7 note 35 | `/composition/layers/5/clips/4/connect` | clip |
+| Left SHIFT + pad 4 (Out 3): clip 8 | ch 7 note 43 | `/composition/layers/5/clips/8/connect` | clip |
+| Left pad 5 (Out 3, hold): Strobe | ch 7 note 36 | `router/lfx1` | range |
+| Left SHIFT + pad 5 (Out 3): latch Strobe | ch 7 note 44 | `router/lfxlatch1` | event |
+| Left pad 6 (Out 3, hold): Shift RGB | ch 7 note 37 | `router/lfx2` | range |
+| Left SHIFT + pad 6 (Out 3): latch Shift RGB | ch 7 note 45 | `router/lfxlatch2` | event |
+| Left pad 7 (Out 3, hold): Fragment | ch 7 note 38 | `router/lfx3` | range |
+| Left SHIFT + pad 7 (Out 3): latch Fragment | ch 7 note 46 | `router/lfxlatch3` | event |
+| Left pad 8 (Out 3, hold): Mirror Quad | ch 7 note 39 | `router/lfx4` | range |
+| Left SHIFT + pad 8 (Out 3): latch Mirror Quad | ch 7 note 47 | `router/lfxlatch4` | event |
+| Left pad 1 (Out 4): clip 1 | ch 7 note 48 | `/composition/layers/7/clips/1/connect` | clip |
+| Left SHIFT + pad 1 (Out 4): clip 5 | ch 7 note 56 | `/composition/layers/7/clips/5/connect` | clip |
+| Left pad 2 (Out 4): clip 2 | ch 7 note 49 | `/composition/layers/7/clips/2/connect` | clip |
+| Left SHIFT + pad 2 (Out 4): clip 6 | ch 7 note 57 | `/composition/layers/7/clips/6/connect` | clip |
+| Left pad 3 (Out 4): clip 3 | ch 7 note 50 | `/composition/layers/7/clips/3/connect` | clip |
+| Left SHIFT + pad 3 (Out 4): clip 7 | ch 7 note 58 | `/composition/layers/7/clips/7/connect` | clip |
+| Left pad 4 (Out 4): clip 4 | ch 7 note 51 | `/composition/layers/7/clips/4/connect` | clip |
+| Left SHIFT + pad 4 (Out 4): clip 8 | ch 7 note 59 | `/composition/layers/7/clips/8/connect` | clip |
+| Left pad 5 (Out 4, hold): Strobe | ch 7 note 52 | `router/lfx1` | range |
+| Left SHIFT + pad 5 (Out 4): latch Strobe | ch 7 note 60 | `router/lfxlatch1` | event |
+| Left pad 6 (Out 4, hold): Shift RGB | ch 7 note 53 | `router/lfx2` | range |
+| Left SHIFT + pad 6 (Out 4): latch Shift RGB | ch 7 note 61 | `router/lfxlatch2` | event |
+| Left pad 7 (Out 4, hold): Fragment | ch 7 note 54 | `router/lfx3` | range |
+| Left SHIFT + pad 7 (Out 4): latch Fragment | ch 7 note 62 | `router/lfxlatch3` | event |
+| Left pad 8 (Out 4, hold): Mirror Quad | ch 7 note 55 | `router/lfx4` | range |
+| Left SHIFT + pad 8 (Out 4): latch Mirror Quad | ch 7 note 63 | `router/lfxlatch4` | event |
+| Left page 2 pad 1 (n64, hold): group Strobe | ch 7 note 64 | `router/lgfx1` | range |
+| Left page 2 SHIFT + pad 1 (n72): latch group Strobe | ch 7 note 72 | `router/lgfxlatch1` | event |
+| Right volume fader: layer opacity | ch 3 CC 0 | `router/rvolume` | range |
+| Right FILTER: hue | ch 3 CC 1 | `router/rhue` | range |
+| Right LOW: speed | ch 3 CC 2 | `router/rspeed` | range |
+| Right MID: organic | ch 3 CC 3 | `router/rorganic` | range |
+| Right HIGH: glitch | ch 3 CC 4 | `router/rglitch` | range |
+| Right tempo fader: layer zoom | ch 3 CC 8 | `router/rtempo` | range |
+| Right jog ring (flick): hue step | ch 3 CC 9 | `router/rspin` | relative |
+| Right jog top turn: scrub | ch 3 CC 10 | `router/rscrub` | relative |
+| Right SHIFT + HIGH: Strobe amount | ch 6 CC 4 | `router/rfxamt1` | range |
+| Right SHIFT + MID: Shift RGB amount | ch 6 CC 3 | `router/rfxamt2` | range |
+| Right SHIFT + LOW: Fragment amount | ch 6 CC 2 | `router/rfxamt3` | range |
+| Right SHIFT + FILTER: Mirror Quad amount | ch 6 CC 1 | `router/rfxamt4` | range |
+| Right SHIFT + tempo fader: audio sensitivity | ch 6 CC 8 | `router/raudio` | range |
+| Right SHIFT + volume fader | ch 6 CC 0 | `router/rvolume` | range |
+| Right SHIFT + jog ring | ch 6 CC 9 | `router/rspin` | relative |
+| Right SHIFT + jog top turn | ch 6 CC 10 | `router/rscrub` | relative |
+| Right SHIFT (held) | ch 3 note 4 | `router/rshift` | range |
+| Right SYNC (hold): glitch burst | ch 3 note 5 | `router/rburst` | range |
+| Right CUE: reset visual + zoom (SHIFT: store look) | ch 3 note 6 | `router/rcue` | event |
+| Right PLAY (SHIFT: next look) | ch 3 note 7 | `router/rplay` | event |
+| Right jog top touch: freeze | ch 3 note 8 | `router/rfreeze` | range |
+| Right HEADPHONE: hide / show layer | ch 3 note 12 | `router/rhide` | event |
+| Right LOAD: hide / show group | ch 3 note 13 | `router/rhidegroup` | event |
+| Right HOT CUE: group Out 1 | ch 3 note 15 | `router/rgroup1` | event |
+| Right SHIFT + HOT CUE: group Out 1 (page 2) | ch 3 note 19 | `router/rgroup1` | event |
+| Right LOOP: group Out 2 | ch 3 note 16 | `router/rgroup2` | event |
+| Right SHIFT + LOOP: group Out 2 (page 2) | ch 3 note 20 | `router/rgroup2` | event |
+| Right FX: group Out 3 | ch 3 note 17 | `router/rgroup3` | event |
+| Right SHIFT + FX: group Out 3 (page 2) | ch 3 note 21 | `router/rgroup3` | event |
+| Right NEURAL MIX: group Out 4 | ch 3 note 18 | `router/rgroup4` | event |
+| Right SHIFT + NEURAL MIX: group Out 4 (page 2) | ch 3 note 22 | `router/rgroup4` | event |
+| Right SHIFT + SYNC (hold) | ch 6 note 5 | `router/rburst` | range |
+| Right SHIFT + CUE: store look | ch 6 note 6 | `router/rstorelook` | event |
+| Right SHIFT + PLAY: next look | ch 6 note 7 | `router/rnextlook` | event |
+| Right SHIFT + jog touch | ch 6 note 8 | `router/rfreeze` | range |
+| Right SHIFT + HEADPHONE | ch 6 note 12 | `router/rhide` | event |
+| Right SHIFT + LOAD | ch 6 note 13 | `router/rhidegroup` | event |
+| Right pad 1 (Out 1): clip 1 | ch 8 note 0 | `/composition/layers/2/clips/1/connect` | clip |
+| Right SHIFT + pad 1 (Out 1): clip 5 | ch 8 note 8 | `/composition/layers/2/clips/5/connect` | clip |
+| Right pad 2 (Out 1): clip 2 | ch 8 note 1 | `/composition/layers/2/clips/2/connect` | clip |
+| Right SHIFT + pad 2 (Out 1): clip 6 | ch 8 note 9 | `/composition/layers/2/clips/6/connect` | clip |
+| Right pad 3 (Out 1): clip 3 | ch 8 note 2 | `/composition/layers/2/clips/3/connect` | clip |
+| Right SHIFT + pad 3 (Out 1): clip 7 | ch 8 note 10 | `/composition/layers/2/clips/7/connect` | clip |
+| Right pad 4 (Out 1): clip 4 | ch 8 note 3 | `/composition/layers/2/clips/4/connect` | clip |
+| Right SHIFT + pad 4 (Out 1): clip 8 | ch 8 note 11 | `/composition/layers/2/clips/8/connect` | clip |
+| Right pad 5 (Out 1, hold): Strobe | ch 8 note 4 | `router/rfx1` | range |
+| Right SHIFT + pad 5 (Out 1): latch Strobe | ch 8 note 12 | `router/rfxlatch1` | event |
+| Right pad 6 (Out 1, hold): Shift RGB | ch 8 note 5 | `router/rfx2` | range |
+| Right SHIFT + pad 6 (Out 1): latch Shift RGB | ch 8 note 13 | `router/rfxlatch2` | event |
+| Right pad 7 (Out 1, hold): Fragment | ch 8 note 6 | `router/rfx3` | range |
+| Right SHIFT + pad 7 (Out 1): latch Fragment | ch 8 note 14 | `router/rfxlatch3` | event |
+| Right pad 8 (Out 1, hold): Mirror Quad | ch 8 note 7 | `router/rfx4` | range |
+| Right SHIFT + pad 8 (Out 1): latch Mirror Quad | ch 8 note 15 | `router/rfxlatch4` | event |
+| Right pad 1 (Out 2): clip 1 | ch 8 note 16 | `/composition/layers/4/clips/1/connect` | clip |
+| Right SHIFT + pad 1 (Out 2): clip 5 | ch 8 note 24 | `/composition/layers/4/clips/5/connect` | clip |
+| Right pad 2 (Out 2): clip 2 | ch 8 note 17 | `/composition/layers/4/clips/2/connect` | clip |
+| Right SHIFT + pad 2 (Out 2): clip 6 | ch 8 note 25 | `/composition/layers/4/clips/6/connect` | clip |
+| Right pad 3 (Out 2): clip 3 | ch 8 note 18 | `/composition/layers/4/clips/3/connect` | clip |
+| Right SHIFT + pad 3 (Out 2): clip 7 | ch 8 note 26 | `/composition/layers/4/clips/7/connect` | clip |
+| Right pad 4 (Out 2): clip 4 | ch 8 note 19 | `/composition/layers/4/clips/4/connect` | clip |
+| Right SHIFT + pad 4 (Out 2): clip 8 | ch 8 note 27 | `/composition/layers/4/clips/8/connect` | clip |
+| Right pad 5 (Out 2, hold): Strobe | ch 8 note 20 | `router/rfx1` | range |
+| Right SHIFT + pad 5 (Out 2): latch Strobe | ch 8 note 28 | `router/rfxlatch1` | event |
+| Right pad 6 (Out 2, hold): Shift RGB | ch 8 note 21 | `router/rfx2` | range |
+| Right SHIFT + pad 6 (Out 2): latch Shift RGB | ch 8 note 29 | `router/rfxlatch2` | event |
+| Right pad 7 (Out 2, hold): Fragment | ch 8 note 22 | `router/rfx3` | range |
+| Right SHIFT + pad 7 (Out 2): latch Fragment | ch 8 note 30 | `router/rfxlatch3` | event |
+| Right pad 8 (Out 2, hold): Mirror Quad | ch 8 note 23 | `router/rfx4` | range |
+| Right SHIFT + pad 8 (Out 2): latch Mirror Quad | ch 8 note 31 | `router/rfxlatch4` | event |
+| Right pad 1 (Out 3): clip 1 | ch 8 note 32 | `/composition/layers/6/clips/1/connect` | clip |
+| Right SHIFT + pad 1 (Out 3): clip 5 | ch 8 note 40 | `/composition/layers/6/clips/5/connect` | clip |
+| Right pad 2 (Out 3): clip 2 | ch 8 note 33 | `/composition/layers/6/clips/2/connect` | clip |
+| Right SHIFT + pad 2 (Out 3): clip 6 | ch 8 note 41 | `/composition/layers/6/clips/6/connect` | clip |
+| Right pad 3 (Out 3): clip 3 | ch 8 note 34 | `/composition/layers/6/clips/3/connect` | clip |
+| Right SHIFT + pad 3 (Out 3): clip 7 | ch 8 note 42 | `/composition/layers/6/clips/7/connect` | clip |
+| Right pad 4 (Out 3): clip 4 | ch 8 note 35 | `/composition/layers/6/clips/4/connect` | clip |
+| Right SHIFT + pad 4 (Out 3): clip 8 | ch 8 note 43 | `/composition/layers/6/clips/8/connect` | clip |
+| Right pad 5 (Out 3, hold): Strobe | ch 8 note 36 | `router/rfx1` | range |
+| Right SHIFT + pad 5 (Out 3): latch Strobe | ch 8 note 44 | `router/rfxlatch1` | event |
+| Right pad 6 (Out 3, hold): Shift RGB | ch 8 note 37 | `router/rfx2` | range |
+| Right SHIFT + pad 6 (Out 3): latch Shift RGB | ch 8 note 45 | `router/rfxlatch2` | event |
+| Right pad 7 (Out 3, hold): Fragment | ch 8 note 38 | `router/rfx3` | range |
+| Right SHIFT + pad 7 (Out 3): latch Fragment | ch 8 note 46 | `router/rfxlatch3` | event |
+| Right pad 8 (Out 3, hold): Mirror Quad | ch 8 note 39 | `router/rfx4` | range |
+| Right SHIFT + pad 8 (Out 3): latch Mirror Quad | ch 8 note 47 | `router/rfxlatch4` | event |
+| Right pad 1 (Out 4): clip 1 | ch 8 note 48 | `/composition/layers/8/clips/1/connect` | clip |
+| Right SHIFT + pad 1 (Out 4): clip 5 | ch 8 note 56 | `/composition/layers/8/clips/5/connect` | clip |
+| Right pad 2 (Out 4): clip 2 | ch 8 note 49 | `/composition/layers/8/clips/2/connect` | clip |
+| Right SHIFT + pad 2 (Out 4): clip 6 | ch 8 note 57 | `/composition/layers/8/clips/6/connect` | clip |
+| Right pad 3 (Out 4): clip 3 | ch 8 note 50 | `/composition/layers/8/clips/3/connect` | clip |
+| Right SHIFT + pad 3 (Out 4): clip 7 | ch 8 note 58 | `/composition/layers/8/clips/7/connect` | clip |
+| Right pad 4 (Out 4): clip 4 | ch 8 note 51 | `/composition/layers/8/clips/4/connect` | clip |
+| Right SHIFT + pad 4 (Out 4): clip 8 | ch 8 note 59 | `/composition/layers/8/clips/8/connect` | clip |
+| Right pad 5 (Out 4, hold): Strobe | ch 8 note 52 | `router/rfx1` | range |
+| Right SHIFT + pad 5 (Out 4): latch Strobe | ch 8 note 60 | `router/rfxlatch1` | event |
+| Right pad 6 (Out 4, hold): Shift RGB | ch 8 note 53 | `router/rfx2` | range |
+| Right SHIFT + pad 6 (Out 4): latch Shift RGB | ch 8 note 61 | `router/rfxlatch2` | event |
+| Right pad 7 (Out 4, hold): Fragment | ch 8 note 54 | `router/rfx3` | range |
+| Right SHIFT + pad 7 (Out 4): latch Fragment | ch 8 note 62 | `router/rfxlatch3` | event |
+| Right pad 8 (Out 4, hold): Mirror Quad | ch 8 note 55 | `router/rfx4` | range |
+| Right SHIFT + pad 8 (Out 4): latch Mirror Quad | ch 8 note 63 | `router/rfxlatch4` | event |
+| Right page 2 pad 1 (n64, hold): group Strobe | ch 8 note 64 | `router/rgfx1` | range |
+| Right page 2 SHIFT + pad 1 (n72): latch group Strobe | ch 8 note 72 | `router/rgfxlatch1` | event |
+(Page-2 pads: the table shows the first secondary bank; every bank from note 64 up maps the same way.)

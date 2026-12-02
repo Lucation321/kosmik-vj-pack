@@ -326,8 +326,9 @@ private:
 				return latch.Take( i ) || params[ i ]->GetValue() > 0.5f;
 		return false;
 	}
-	// Relative CC (Hercules encoders: 1..63 = +steps, 65..127 = -steps) arriving as an absolute 0-1 value. The
-	// router reads the steps and puts the parameter back to the neutral 0.5, so the next click changes it again.
+	// Endless encoders (Arena's MIDI mode "Relative", kRelativeSteps steps over the range): every click moves the
+	// parameter a step away from the neutral 0.5. The router counts the steps and puts it back, so it never hits an end.
+	static constexpr float kRelativeSteps = 128.0f;// numSteps of the relative shortcuts in tools/make_midi_preset.py
 	int Steps( const std::string& name )
 	{
 		auto p = GetParam( name );
@@ -336,14 +337,11 @@ private:
 		const float v = p->GetValue();
 		if( std::fabs( v - 0.5f ) < 0.003f )
 			return 0;
-		const int cc = (int)std::lround( v * 127.0f );
 		p->SetValue( 0.5f );
 		for( unsigned int i = 0; i < params.size(); ++i )
 			if( params[ i ] == p )
 				RaiseParamEvent( i, FF_EVENT_FLAG_VALUE );
-		if( cc == 0 || cc == 64 )
-			return 0;
-		return cc < 64 ? cc : cc - 128;
+		return (int)std::lround( ( v - 0.5f ) * kRelativeSteps );
 	}
 	void SendClips( int layer, const std::string& param, float v )
 	{
@@ -471,15 +469,35 @@ private:
 			if( int n = Steps( D + "Scrub" ) )
 			{
 				float& sc = scrub[ layer - 1 ];
-				sc        = std::fmin( 1.0f, std::fmax( 0.0f, sc + 0.004f * n ) );
+				sc += 0.002f * n;
+				sc -= std::floor( sc );// endless: the visual counts the wrap from 1 to 0 as going on
 				SendClips( layer, "scrub", sc );
 			}
+			// Jog ring: the Hercules sends nothing when it is turned slowly and a burst when it is turned fast, so a flick is
+			// one hue step (and one more every 0.3 s while it keeps turning), faded in over 0.25 s.
 			if( int n = Steps( D + "Spin" ) )
 			{
-				SetHue( layer, layerValue[ layer - 1 ][ kHue ] + 0.004f * n );
+				if( now - spinLast[ d ] > std::chrono::milliseconds( 150 ) || ( n > 0 ) != ( spinSum[ d ] > 0 ) )
+					spinSum[ d ] = 0;
+				spinSum[ d ] += n;
+				spinLast[ d ] = now;
+				if( std::abs( spinSum[ d ] ) >= 8 && now - spinStep[ d ] > std::chrono::milliseconds( 300 ) )
+				{
+					spinStep[ d ]  = now;
+					glide[ d ]     = n > 0 ? kHueFlick : -kHueFlick;
+					glideLayer[ d ] = layer;
+				}
+			}
+			if( glide[ d ] != 0.0f )
+			{
+				const float dt   = std::fmin( 0.1f, std::chrono::duration< float >( now - lastUpdate5 ).count() );
+				const float move = std::copysign( std::fmin( std::fabs( glide[ d ] ), kHueFlick * dt / 0.25f ), glide[ d ] );
+				glide[ d ] -= move;
+				SetHue( glideLayer[ d ], layerValue[ glideLayer[ d ] - 1 ][ kHue ] + move );
 				pickedUp[ d ][ kHue ] = false;
 			}
 		}
+		lastUpdate5 = now;
 		if( int n = Steps( "HueNudge" ) )
 		{
 			for( int l = 1; l <= kLayers; ++l )
@@ -677,6 +695,11 @@ private:
 	int burstLayer[ 2 ] = { 1, 2 }, freezeLayer[ 2 ] = { 1, 2 };
 	Clock::time_point dropUntil[ 2 ] = {};
 	int deckSteps = 0, deckPresses = 0;
+	static constexpr float kHueFlick = 0.125f;// one flick of the jog ring = 1/8 of the colour circle
+	int spinSum[ 2 ]         = { 0, 0 };
+	int glideLayer[ 2 ]      = { 1, 2 };
+	float glide[ 2 ]         = { 0.0f, 0.0f };
+	Clock::time_point spinLast[ 2 ], spinStep[ 2 ], lastUpdate5;
 	Clock::time_point lastDeckClick = {}, lastDeckSwitch = {};
 	std::shared_ptr< ParamOption > pAll[ 3 ];
 	int sentAll[ 3 ]          = {};

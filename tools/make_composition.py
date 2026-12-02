@@ -49,6 +49,23 @@ def transform():
 FX = [("Strobe", "MSTX"), ("ShiftRGB", "A153"), ("Fragment", "sy08"), ("MirrorQuad", "A180")]  # the pads' effects
 
 
+def shift_rgb():
+    """Shift RGB as in the TouchDesigner rig: Zoom mode, R / G / B bouncing on their own (the "acid trip" pad)."""
+    out = '<Params name="Params"><ParamChoice name="Mode" T="INT32" default="0" value="5" storeChoices="0"/>'
+    for name, lo, hi, direction in [("R", -0.182741, 0.223350, 0), ("G", -0.177665, 0.213198, 2), ("B", -0.131980, 0.238579, 0)]:
+        scale = (hi - lo) / 2  # of the parameter's range; 5 s * scale = about 1 s per sweep
+        out += (f'<ParamRange name="{name}" T="DOUBLE" default="0" value="0"><DurationSource scale="{scale:.6f}"/>'
+                '<PhaseSourceTimeline name="PhaseSourceTimeline" phase="0"><Params name="Params">'
+                '<ParamRange name="Speed" T="DOUBLE" default="1" value="1"><PhaseSourceStatic name="PhaseSourceStatic"/></ParamRange>'
+                f'<ParamChoice name="PlayDirection" T="INT32" default="1" value="{direction}" storeChoices="0"/>'
+                '<ParamChoice name="PlayMode" T="INT32" default="0" value="1" storeChoices="0"/></Params>'
+                '<Beats_d name="Beats_d" numManualBeats="4" detectedTempo="-1"/></PhaseSourceTimeline>'
+                f'<ValueRange name="startStop" min="{lo}" max="{hi}"/></ParamRange>')
+    out += f'</Params><AnimationSettings name="AnimationSettings" uniqueId="{uid()}">'
+    out += "".join(f'<Setting name="{n}" flags="9223372036854775811"/>' for n in "RGB")
+    return out + '</AnimationSettings>'
+
+
 def fx_chain():
     """Strobe, Shift RGB, Fragment, Mirror Quad, all bypassed: the Hercules pads switch them (via the Kosmik Router)."""
     out = ""
@@ -56,7 +73,7 @@ def fx_chain():
         out += (f'<RenderPass storage="0" name="{name}" type="DryWetEffect" uniqueTypeId="{tid}" uniqueId="{uid()}" '
                 'baseType="DryWetEffect"><Params name="Params"><Param name="Bypassed" altName="Bypass" T="BOOL" default="0" '
                 f'value="1"/></Params><RenderPass name="{name}" type="{name}" uniqueTypeId="{tid}" uniqueId="{uid()}" '
-                f'baseType="Effect" dwType="Effect"/><ChoosableMixer name="Mixer"><VideoMixerStateID uniqueId="{uid()}"/>'
+                f'baseType="Effect" dwType="Effect">{shift_rgb() if name == "ShiftRGB" else ""}</RenderPass><ChoosableMixer name="Mixer"><VideoMixerStateID uniqueId="{uid()}"/>'
                 f'<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="{uid()}" baseType="Mixer"/>'
                 '</ChoosableMixer></RenderPass>')
     return out

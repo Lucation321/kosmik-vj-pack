@@ -342,6 +342,8 @@ private:
 			for( int k = 0; k < kKnobs; ++k )
 				Push( pKnob[ k ], V->defaults[ k ] );
 			Push( pScrub, 0.5f );
+			lastScrub = 0.5f;
+			scrubbed  = 0.0f;
 			if( pFreeze->GetValue() > 0.5f )
 				Push( pFreeze, 0.0f );
 		}
@@ -387,11 +389,16 @@ private:
 			fpsFrames = 0;
 			fpsTime   = 0.0f;
 		}
-		// Clock: speed-integrated so speed changes never jump; Freeze stops it, Scrub offsets it.
+		// Clock: speed-integrated so speed changes never jump; Freeze stops it, Scrub offsets it (full range = 10 s;
+		// a jump over half the range is a wrap, so an endless jog wheel can go on for as long as it likes).
 		const float speed = pKnob[ kSpeed ]->GetValue();
 		const float rate  = ( !( pFreeze->GetValue() > 0.5f ) && V ) ? V->rate[ 0 ] + V->rate[ 1 ] * speed * speed : 0.0f;
 		phase += dt * rate;
-		const float t = phase + ( pScrub->GetValue() - 0.5f ) * 10.0f;
+		float scrubStep = pScrub->GetValue() - lastScrub;
+		lastScrub       = pScrub->GetValue();
+		scrubStep -= std::round( scrubStep );
+		scrubbed += scrubStep * 10.0f;
+		const float t = phase + scrubbed;
 
 		const float aspect = currentViewport.height > 0 ? (float)currentViewport.width / (float)currentViewport.height : 16.0f / 9.0f;
 		const float glitch = pKnob[ kGlitch ]->GetValue(), hue = pKnob[ kHue ]->GetValue();
@@ -825,6 +832,7 @@ private:
 	float fpsTime = 0.0f;
 	int fpsFrames = 0;
 	float age = 0.0f, phase = 0.0f, beatEnv = 0.0f, bassAvg = 0.0f, sinceBeat = 1.0f;
+	float lastScrub = 0.5f, scrubbed = 0.0f;
 	float peak[ 3 ] = { 0.02f, 0.02f, 0.02f };
 	int beatCount = 0, reloadTick = 0, meterTick = 0, lastLook = -1, lastVisual = -1, lastScene = -1, sampleRateSeen = 0;
 };
