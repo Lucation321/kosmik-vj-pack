@@ -36,6 +36,8 @@ controller mapping are the same on both.
   detection with a flash or the next scene. Set per clip, or for all clips in the Kosmik Router. See `docs/beat-exact.md`.
 - **Live lyrics** (macOS helper): the line being sung as moving type, recognised on this computer from your own
   songs, lyrics from LRCLIB. The Lyrics visual also shows any text you type. See `docs/lyrics.md`.
+- **Kosmik FX** (effect, `KZFX`): people on screen. On a camera clip after Arena's Background Removal it turns the dancers'
+  shapes into an outline, trails, stars, liquid, light rays or a cut-out in front of the logo. See `docs/crowd.md`.
 - **Per-computer quality:** `Kosmik settings.txt` next to the plugins (created on first run, read live):
   `quality = full | high | medium | low` (100 / 75 / 50 / 33 % render size, or a percentage). Every clip whose
   Resolution is "Global" (the default) follows it, so one composition runs on a fast and a slow computer.

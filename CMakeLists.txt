@@ -15,11 +15,11 @@ file(GLOB SHADER_FILES ${CMAKE_SOURCE_DIR}/visuals/*/*.frag ${CMAKE_SOURCE_DIR}/
   ${CMAKE_SOURCE_DIR}/plugin/glsl/*.glsl ${CMAKE_SOURCE_DIR}/assets/*/*.png)
 set(SHADERS_H ${CMAKE_SOURCE_DIR}/plugin/src/generated/shaders.h)
 add_custom_command(
-  OUTPUT ${SHADERS_H} ${CMAKE_SOURCE_DIR}/plugin/src/generated/textures.h
+  OUTPUT ${SHADERS_H} ${CMAKE_SOURCE_DIR}/plugin/src/generated/textures.h ${CMAKE_SOURCE_DIR}/plugin/src/generated/texture_logo.h
   COMMAND Python3::Interpreter ${CMAKE_SOURCE_DIR}/tools/embed_shaders.py
   DEPENDS ${SHADER_FILES} ${CMAKE_SOURCE_DIR}/tools/embed_shaders.py
   COMMENT "Embedding shaders")
-add_custom_target(kosmik_shaders DEPENDS ${SHADERS_H} ${CMAKE_SOURCE_DIR}/plugin/src/generated/textures.h)
+add_custom_target(kosmik_shaders DEPENDS ${SHADERS_H} ${CMAKE_SOURCE_DIR}/plugin/src/generated/textures.h ${CMAKE_SOURCE_DIR}/plugin/src/generated/texture_logo.h)
 
 function(kosmik_plugin target display_name)
   add_library(${target} MODULE ${CMAKE_SOURCE_DIR}/plugin/src/${target}.cpp ${FFGL_LIB}/FFGLSDK.cpp)
@@ -43,3 +43,4 @@ endfunction()
 kosmik_plugin(Kosmik "Kosmik")
 kosmik_plugin(KosmikLook "Kosmik Look")
 kosmik_plugin(KosmikRouter "Kosmik Router")
+kosmik_plugin(KosmikFX "Kosmik FX")

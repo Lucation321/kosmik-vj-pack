@@ -38,10 +38,11 @@ PLIST
 build Kosmik "Kosmik"
 build KosmikLook "Kosmik Look"
 build KosmikRouter "Kosmik Router"
+build KosmikFX "Kosmik FX"
 if [ "$INSTALL" = 1 ]; then
   DEST="$HOME/Documents/Resolume Arena/Extra Effects"
   mkdir -p "$DEST"
-  for b in "Kosmik" "Kosmik Look" "Kosmik Router"; do
+  for b in "Kosmik" "Kosmik Look" "Kosmik Router" "Kosmik FX"; do
     # ditto replaces the bundle's files in place (no recursive delete needed)
     ditto "${OUT:?}/$b.bundle" "${DEST:?}/$b.bundle"
   done
