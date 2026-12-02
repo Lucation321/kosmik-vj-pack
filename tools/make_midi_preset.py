@@ -71,7 +71,8 @@ for d, (D, ch, sch, pch) in enumerate([("L", 2, 5, 7), ("R", 3, 6, 8)]):
     for g in range(1, 5):
         mode = ["HOT CUE", "LOOP", "FX", "NEURAL MIX"][g - 1]
         r(f"{side} {mode}: group Out {g}", "note", ch, 14 + g, f"{lo}group{g}", "event")
-        r(f"{side} SHIFT + {mode}: group Out {g} (page 2)", "note", ch, 18 + g, f"{lo}group{g}", "event")  # measured: 19 / 20 / 21
+        # SHIFT + mode button (notes 19-22) stays unmapped: Arena answers mapped buttons with a light message, and that puts
+        # the Hercules back on page 1. The page 2 pads pick the group themselves (below).
     for n, what, p, kind in [(5, "SYNC (hold)", "burst", "range"), (6, "CUE: store look", "storelook", "event"),
                              (7, "PLAY: next look", "nextlook", "event"), (8, "jog touch", "freeze", "range"),
                              (12, "HEADPHONE", "hide", "event"), (13, "LOAD", "hidegroup", "event")]:
@@ -94,12 +95,16 @@ for d, (D, ch, sch, pch) in enumerate([("L", 2, 5, 7), ("R", 3, 6, 8)]):
         k = n - 64
         p, shifted = k % 8 + 1, (k // 8) % 2 == 1
         s = "SHIFT + " if shifted else ""
+        if p not in (5, 6):
+            r(f"{side} page 2 {s}pad {p} (n{n}): group Out {k // 16 + 1}", "note", pch, n, f"{lo}group{k // 16 + 1}", "event")
         if p <= 4:
             fx = ["Strobe", "Shift RGB", "Fragment", "Mirror Quad"][p - 1]
             if shifted:
                 r(f"{side} page 2 {s}pad {p} (n{n}): latch group {fx}", "note", pch, n, f"{lo}gfxlatch{p}", "event")
             else:
                 r(f"{side} page 2 pad {p} (n{n}, hold): group {fx}", "note", pch, n, f"{lo}gfx{p}", "range")
+        elif p == 6 and not shifted:
+            r(f"{side} page 2 pad 6 (n{n}): Autopilot on / off", "note", pch, n, "autopilot", "toggle")
         elif p == 7:
             r(f"{side} page 2 {s}pad 7 (n{n}): next scene", "note", pch, n, f"{lo}nextscene", "event")
         elif p == 8:
@@ -107,14 +112,14 @@ for d, (D, ch, sch, pch) in enumerate([("L", 2, 5, 7), ("R", 3, 6, 8)]):
 
 seen = {}
 for row in rows:
-    key = (row[1], row[2], row[3])
+    key = (row[1], row[2], row[3], "group" in row[4] and "page 2" in row[0])  # a page 2 pad also picks its group
     assert key not in seen, f"duplicate MIDI message {key}: {row[0]} / {seen[key]}"
     seen[key] = row[0]
 
 if args.table:
     print("| Control | MIDI | Target | Kind |\n|---|---|---|---|")
     for c, t, ch, n, target, kind in rows:
-        if "(n" in c and "page 2" in c and not c.split("(n")[1].startswith(("64", "72")):
+        if "(n" in c and "page 2" in c and not 64 <= n < 80:
             continue  # one bank of page 2 is enough for the table
         print(f"| {c} | ch {ch} {'CC' if t == 'cc' else 'note'} {n} | `{target.replace(ROUTER, 'router/')}` | {kind} |")
     raise SystemExit

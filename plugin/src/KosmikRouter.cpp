@@ -196,6 +196,9 @@ public:
 				o.push_back( { kAllNames[ i ][ k ], (float)k } );
 			AddParam( pAll[ i ] = ParamOption::Create( kAll[ i ], o ) );
 		}
+		// Appended after AllSceneOn: what a touch does while the Autopilot is on.
+		pTouch = ParamOption::Create( "AutoTouch", { { "Wait", 0 }, { "Stop", 1 }, { "Keep going", 2 } }, 2 );
+		AddParam( pTouch );
 		for( auto& l : scrub )
 			l = 0.5f;
 		for( auto& l : fxLatched )
@@ -568,12 +571,26 @@ private:
 			++bars;
 		const auto now = Clock::now();
 		int state      = 0;
-		if( Held( "Autopilot" ) )
+		const int touch = (int)pTouch->GetRealValue();// 0 = wait AutoIdle minutes, 1 = a touch switches it off, 2 = ignore touches
+		bool on         = Held( "Autopilot" );
+		if( on && !autoWasOn )
+			autoOnAt = now;
+		if( on )
 		{
 			rest.Start();
 			WatchClips();
-			const int what = (int)pDo->GetRealValue();
-			state          = std::chrono::duration< float >( now - lastTouch ).count() >= pIdle->GetValue() * 60.0f ? 2 : 1;
+			if( touch == 1 && lastTouch > autoOnAt + std::chrono::seconds( 1 ) )// 1 s: the hand that switched it on
+			{
+				on = false;
+				SwitchOff( "Autopilot" );
+			}
+		}
+		autoWasOn = on;
+		if( on )
+		{
+			const int what    = (int)pDo->GetRealValue();
+			const float quiet = std::chrono::duration< float >( now - lastTouch ).count();
+			state             = touch != 0 || quiet >= pIdle->GetValue() * 60.0f ? 2 : 1;
 			if( state == 2 )
 			{
 				if( what == 2 && now - rest.Get( 1 ).when > std::chrono::seconds( 10 ) )
@@ -581,7 +598,8 @@ private:
 				const int every = (std::max)( 1, (int)pEvery->GetRealValue() );
 				if( newBar && bars % every == 0 )
 					Phrase( what );
-				if( what >= 1 && now - lastDrift > std::chrono::milliseconds( 250 ) )
+				// With "Keep going" the hue rests for a while after a touch, or the hue knobs could never be picked up.
+				if( what >= 1 && !( touch == 2 && quiet < 8.0f ) && now - lastDrift > std::chrono::milliseconds( 250 ) )
 				{
 					// A slow drift instead of a jump: 0.05 (18 degrees) per phrase.
 					const float barS = bpm > 1.0f ? 240.0f / bpm : 2.0f;
@@ -599,6 +617,15 @@ private:
 			autoState   = state;
 			statusDirty = true;
 		}
+	}
+	void SwitchOff( const std::string& name )
+	{
+		for( unsigned int i = 0; i < params.size(); ++i )
+			if( params[ i ]->GetName() == name )
+			{
+				params[ i ]->SetValue( 0.0f );
+				RaiseParamEvent( i, FF_EVENT_FLAG_VALUE );
+			}
 	}
 	// Every phrase: next scene on both decks' layers. With clips, the decks take turns: one changes its clip instead.
 	void Phrase( int what )
@@ -647,7 +674,7 @@ private:
 			lastPlaying[ l ]       = s.playing;
 			if( first || !started )
 				continue;
-			if( started & ~expected[ l ] )
+			if( started & ~expected[ l ] && Clock::now() > autoOnAt + std::chrono::seconds( 5 ) )// older news right after switching on
 				lastTouch = Clock::now();
 			expected[ l ] &= ~started;
 		}
@@ -711,6 +738,9 @@ private:
 	int autoState          = 0;// 0 off, 1 waits for idle, 2 drives, 3 drives without clip changes (no web server)
 	int bars = 0, phrases = 0;
 	float lastPhase             = 0.0f;
+	std::shared_ptr< ParamOption > pTouch;
+	bool autoWasOn = false;
+	Clock::time_point autoOnAt = {};
 	Clock::time_point lastTouch = Clock::now(), lastBar = Clock::now(), lastMoving = {}, lastDrift = {};
 	unsigned seen[ kLayers ] = {}, lastPlaying[ kLayers ] = {}, expected[ kLayers ] = {};
 	kz::ArenaRest rest;

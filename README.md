@@ -29,7 +29,10 @@ controller mapping are the same on both.
 - **Autopilot** (in the Kosmik Router, off by default): tick **Autopilot** and it plays when nobody does. After **AutoIdle**
   minutes (0-10) without a controller move or a clip launch it changes the scene of both decks' layers every
   **AutoEvery** bars (4 / 8 / 16 / 32, from Arena's tempo); **AutoDo** adds a slow hue drift, or also the next clip (the
-  decks take turns, empty slots are skipped, a layer that plays nothing stays off). Any touch hands control back.
+  decks take turns, empty slots are skipped, a layer that plays nothing stays off). **AutoTouch**
+  says what a touch does: *Wait* (it pauses, and comes back after AutoIdle minutes), *Stop* (it switches itself off until you
+  switch it on again) or *Keep going* (the default: you play along while it runs). With Stop and Keep going it starts as soon as you
+  switch it on. On the Hercules: page 2 pad 6 = Autopilot on / off.
   Status shows "AUTO waits" / "AUTO". Clip changes and noticing clip launches need Arena's web server on port 8080
   (Preferences > Webserver); scenes and hue work without it. Not noticed: knobs turned on a clip with the mouse.
 - **Beat-exact** (off by default): beats from Arena's clock (Ableton Link), scenes on the next beat or bar, and drop
