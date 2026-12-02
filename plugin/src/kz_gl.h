@@ -35,6 +35,7 @@ public:
 			fired.resize( i + 1, false );
 		fired[ i ] = true;
 	}
+	void Clear() { fired.clear(); }
 	bool Take( unsigned int i )
 	{
 		if( i >= fired.size() || !fired[ i ] )

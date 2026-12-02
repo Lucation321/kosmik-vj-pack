@@ -4,6 +4,7 @@
 // that fails shows a test pattern and logs the error to Arena's log instead of crashing.
 #include <FFGLSDK.h>
 #include <array>
+#include <chrono>
 #include <cstdio>
 #include <fstream>
 #include <map>
@@ -11,6 +12,7 @@
 #include <sstream>
 #include <sys/stat.h>
 #include "kz_gl.h"
+#include "kz_drop.h"
 #include "kz_settings.h"
 #include "generated/textures.h"
 
@@ -96,10 +98,15 @@ public:
 		pLooks = ParamText::create( "Looks", "" );
 		SetParamInfo( (unsigned int)params.size(), "Looks", FF_TYPE_TEXT, "" );
 		params.push_back( pLooks );
+		// Beat-exact, appended after Looks (never reorder or rename). The Kosmik Router can set them for every clip.
+		AddParam( pDrops = ParamOption::Create( "Drops", { { "Off", 0 }, { "Flash", 1 }, { "Next scene", 2 }, { "Flash + scene", 3 } } ) );
+		AddParam( pBeat = ParamOption::Create( "Beat", { { "Audio", 0 }, { "Tempo", 1 } } ) );// Tempo = Arena's clock (Link)
+		AddParam( pSnap = ParamOption::Create( "SceneOn", { { "Now", 0 }, { "Beat", 1 }, { "Bar", 2 } } ) );// when Next scene happens
+		AddParam( pDropNow = ParamTrigger::Create( "DropNow" ) );// next scene at once (+ flash if Drops flashes)
 
 		const std::map< std::string, std::string > display = {
 			{ "NextScene", "Next scene" }, { "NextLook", "Next look" }, { "StoreLook", "Store look" },
-			{ "LowIn", "Low in" }, { "MidIn", "Mid in" }, { "HighIn", "High in" }
+			{ "LowIn", "Low in" }, { "SceneOn", "Scene on" }, { "DropNow", "Drop now" }, { "MidIn", "Mid in" }, { "HighIn", "High in" }
 		};
 		for( unsigned int i = 0; i < params.size(); ++i )
 		{
@@ -113,6 +120,16 @@ public:
 	FFResult ProcessOpenGL( ProcessOpenGLStruct* in ) override
 	{
 		UpdateAudioAndTime();
+		// A clip that starts (again): forget presses and drop history from before. The Router presses every clip of a layer.
+		const auto now = std::chrono::steady_clock::now();
+		if( now - lastFrame > std::chrono::milliseconds( 500 ) )
+		{
+			latch.Clear();
+			scenePending = false;
+			drops        = kz::DropDetector();
+			flash        = 0.0f;
+		}
+		lastFrame = now;
 		const int vi = VisualIndex();
 		HotReload( vi );
 		UpdateState( vi );
@@ -131,6 +148,7 @@ public:
 			glDeleteTextures( 1, &t.second );
 		textures.clear();
 		testPattern.Release();
+		flashProg.Release();
 		copy.Release();
 		meters.Release();
 	}
@@ -264,8 +282,14 @@ private:
 		const float low  = clamp01( band[ 0 ] * sens + pLowIn->GetValue() );
 		const float mid  = clamp01( band[ 1 ] * sens + pMidIn->GetValue() );
 		const float high = clamp01( band[ 2 ] * sens + pHighIn->GetValue() );
+		// Beats: from the bass, or exactly on Arena's clock (Ableton Link) with Beat = Tempo.
+		const bool tempo = pBeat->GetRealValue() > 0.5f;
+		const int slot   = std::min( 3, (int)( barPhase * 4.0f ) );
+		const bool onBeat = slot != lastSlot;
+		const bool onBar  = onBeat && slot == 0;
+		lastSlot          = slot;
 		sinceBeat += dt;
-		if( band[ 0 ] > bassAvg * 1.35f + 0.08f && sinceBeat > 0.2f )
+		if( tempo ? onBeat : band[ 0 ] > bassAvg * 1.35f + 0.08f && sinceBeat > 0.2f )
 		{
 			beatEnv   = 1.0f;
 			sinceBeat = 0.0f;
@@ -282,8 +306,29 @@ private:
 		}
 
 		// Buttons. Values pushed back so Arena (and the controller's soft takeover) see them.
-		if( Fired( pNext ) && V )
-			Push( pScene, (float)( ( (int)std::lround( pScene->GetRealValue() ) + 1 ) % std::max( 1, V->scenes ) ) );
+		// Next scene can wait for the next beat or bar; a press just after one (0.12 s) still counts as on it.
+		const int snap      = (int)std::lround( pSnap->GetRealValue() );
+		const float barS    = bpm > 1.0f ? 240.0f / bpm : 2.0f;
+		const float beatPos = barPhase * 4.0f - (float)slot;
+		const float late    = snap == 2 ? barPhase * barS : beatPos * barS * 0.25f;
+		hostStill           = onBeat ? 0.0f : hostStill + dt;// no running clock: never wait
+		if( Fired( pNext ) )
+			scenePending = true;
+		const bool dropped = drops.Step( dt, BandLevel( 30.0f, 150.0f, true ), BandLevel( 150.0f, 12000.0f, true ) );
+		const int dropMode = (int)std::lround( pDrops->GetRealValue() );
+		const bool manual  = Fired( pDropNow );
+		flash *= std::exp( -dt * 7.0f );
+		if( ( dropped || manual ) && ( dropMode == 1 || dropMode == 3 ) )
+			flash = 1.0f;
+		bool sceneNext = manual || ( dropped && dropMode >= 2 );
+		if( scenePending && ( snap == 0 || late < 0.12f || ( snap == 2 ? onBar : onBeat ) || hostStill > 2.5f ) )
+			sceneNext = true;
+		if( sceneNext )
+		{
+			scenePending = false;
+			if( V )
+				Push( pScene, (float)( ( (int)std::lround( pScene->GetRealValue() ) + 1 ) % std::max( 1, V->scenes ) ) );
+		}
 		if( Fired( pReset ) && V )
 		{
 			for( int k = 0; k < kKnobs; ++k )
@@ -369,7 +414,8 @@ private:
 		d[ 3 ] = e;
 	}
 
-	float BandLevel( float fromHz, float toHz ) const
+	// loud = may go above 1 (drop detection must still see a difference when the music is loud)
+	float BandLevel( float fromHz, float toHz, bool loud = false ) const
 	{
 		const auto& bins = pFFT->fftData;
 		if( bins.empty() )
@@ -380,7 +426,8 @@ private:
 		float mx            = 0.0f;
 		for( size_t i = a; i < b; ++i )
 			mx = std::max( mx, bins[ i ] );
-		return clamp01( ( 20.0f * std::log10( std::max( mx, 1e-6f ) ) + 80.0f ) / 60.0f );
+		const float l = ( 20.0f * std::log10( std::max( mx, 1e-6f ) ) + 80.0f ) / 60.0f;
+		return loud ? std::max( 0.0f, l ) : clamp01( l );
 	}
 
 	// ---------- shaders ----------
@@ -606,6 +653,7 @@ private:
 
 	void DrawMeters( int W, int H )
 	{
+		DrawFlash( W, H );
 		if( pDebug->GetValue() > 0.5f )
 			if( kz::Program* m = Builtin( meters, kGlsl_kz_meters, "meters" ) )
 			{
@@ -618,9 +666,33 @@ private:
 			}
 	}
 
-	std::shared_ptr< ParamOption > pVisual, pScene, pLook, pRes;
+	// Drop flash: the picture gets up to 4x brighter (black stays black) plus a little white, gone after ~0.5 s.
+	void DrawFlash( int W, int H )
+	{
+		if( flash < 0.02f )
+			return;
+		kz::Program* f = Builtin( flashProg, kGlsl_kz_flash, "flash" );
+		if( !f )
+			return;
+		const float keep = u.meters[ 0 ];
+		glEnable( GL_BLEND );
+		glUseProgram( f->Id() );
+		u.meters[ 0 ] = flash;
+		u.Apply( *f, W, H );
+		glBlendFuncSeparate( GL_DST_COLOR, GL_ONE, GL_ZERO, GL_ONE );
+		quad.Draw();
+		quad.Draw();
+		u.meters[ 0 ] = flash * 0.25f;
+		u.Apply( *f, W, H );
+		glBlendFunc( GL_ONE, GL_ONE );
+		quad.Draw();
+		u.meters[ 0 ] = keep;
+		glDisable( GL_BLEND );
+	}
+
+	std::shared_ptr< ParamOption > pVisual, pScene, pLook, pRes, pDrops, pBeat, pSnap;
 	std::shared_ptr< Param > pKnob[ kKnobs ], pScrub, pLowIn, pMidIn, pHighIn, pInput;
-	std::shared_ptr< ParamTrigger > pNext, pReset, pNextLook, pStoreLook;
+	std::shared_ptr< ParamTrigger > pNext, pReset, pNextLook, pStoreLook, pDropNow;
 	std::shared_ptr< ParamBool > pFreeze, pDebug;
 	std::shared_ptr< ParamText > pLooks;
 	std::shared_ptr< ParamFFT > pFFT;
@@ -629,10 +701,15 @@ private:
 	std::map< int, std::unique_ptr< VisualGL > > gl;
 	std::map< std::string, std::unique_ptr< kz::Program > > posts;
 	std::map< std::string, GLuint > textures;
-	kz::Program testPattern, copy, meters;
+	kz::Program testPattern, copy, meters, flashProg;
 	kz::Uniforms u;
 	kz::Latch latch;
 	int cur = 0;
+	kz::DropDetector drops;
+	std::chrono::steady_clock::time_point lastFrame = {};
+	float flash = 0.0f, hostStill = 0.0f;
+	bool scenePending = false;
+	int lastSlot      = 0;
 
 	float fpsTime = 0.0f;
 	int fpsFrames = 0;

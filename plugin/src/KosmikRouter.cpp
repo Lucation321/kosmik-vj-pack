@@ -184,6 +184,18 @@ public:
 		AddParam( pIdle );
 		pDo = ParamOption::Create( "AutoDo", { { "Scenes", 0 }, { "Scenes + hue", 1 }, { "Scenes + hue + clips", 2 } }, 1 );
 		AddParam( pDo );
+		// Beat-exact, appended after AutoDo: one switch for every clip. "Clip" = leave each clip's own setting alone.
+		const char* kAll[ 3 ]                                     = { "AllDrops", "AllBeat", "AllSceneOn" };
+		const std::vector< std::vector< std::string > > kAllNames = { { "Clip", "Off", "Flash", "Next scene", "Flash + scene" },
+																	  { "Clip", "Audio", "Tempo" },
+																	  { "Clip", "Now", "Beat", "Bar" } };
+		for( int i = 0; i < 3; ++i )
+		{
+			std::vector< ParamOption::Option > o;
+			for( size_t k = 0; k < kAllNames[ i ].size(); ++k )
+				o.push_back( { kAllNames[ i ][ k ], (float)k } );
+			AddParam( pAll[ i ] = ParamOption::Create( kAll[ i ], o ) );
+		}
 		for( auto& l : scrub )
 			l = 0.5f;
 		for( auto& l : fxLatched )
@@ -285,6 +297,7 @@ public:
 		}
 		UpdatePhase5();
 		UpdateAutopilot();
+		UpdateAll();
 		if( statusDirty )
 		{
 			statusDirty = false;
@@ -439,7 +452,7 @@ private:
 			if( Fired( D + "Drop" ) )
 			{
 				dropUntil[ d ] = now + std::chrono::milliseconds( 400 );
-				SendClips( layer, "nextscene", 1.0f );
+				SendClips( layer, "dropnow", 1.0f );// next scene at once, whatever "Scene on" says
 			}
 			const bool burst = Held( D + "Burst" ) || now < dropUntil[ d ];
 			if( burst != bursting[ d ] )
@@ -492,6 +505,24 @@ private:
 			Press( deckPresses > 0 ? "/composition/selectnextdeck" : "/composition/selectprevdeck" );
 			deckPresses += deckPresses > 0 ? -1 : 1;
 			lastDeckSwitch = now;
+		}
+	}
+
+	// Sent on a change and again every 3 s, because another deck brings other clips.
+	void UpdateAll()
+	{
+		const char* names[ 3 ] = { "drops", "beat", "sceneon" };
+		const auto now         = Clock::now();
+		const bool again       = now - lastAll > std::chrono::seconds( 3 );
+		if( again )
+			lastAll = now;
+		for( int i = 0; i < 3; ++i )
+		{
+			const int v = (int)std::lround( pAll[ i ]->GetRealValue() );
+			if( v > 0 && ( again || v != sentAll[ i ] ) )
+				for( int l = 1; l <= kLayers; ++l )
+					SendClips( l, names[ i ], (float)( v - 1 ) / (float)( pAll[ i ]->options.size() - 2 ) );// Arena wants options as 0-1
+			sentAll[ i ] = v;
 		}
 	}
 
@@ -647,6 +678,9 @@ private:
 	Clock::time_point dropUntil[ 2 ] = {};
 	int deckSteps = 0, deckPresses = 0;
 	Clock::time_point lastDeckClick = {}, lastDeckSwitch = {};
+	std::shared_ptr< ParamOption > pAll[ 3 ];
+	int sentAll[ 3 ]          = {};
+	Clock::time_point lastAll = {};
 	// Autopilot state
 	std::shared_ptr< ParamOption > pEvery, pDo;
 	std::shared_ptr< ParamRange > pIdle;

@@ -32,6 +32,8 @@ controller mapping are the same on both.
   decks take turns, empty slots are skipped, a layer that plays nothing stays off). Any touch hands control back.
   Status shows "AUTO waits" / "AUTO". Clip changes and noticing clip launches need Arena's web server on port 8080
   (Preferences > Webserver); scenes and hue work without it. Not noticed: knobs turned on a clip with the mouse.
+- **Beat-exact** (off by default): beats from Arena's clock (Ableton Link), scenes on the next beat or bar, and drop
+  detection with a flash or the next scene. Set per clip, or for all clips in the Kosmik Router. See `docs/beat-exact.md`.
 - **Per-computer quality:** `Kosmik settings.txt` next to the plugins (created on first run, read live):
   `quality = full | high | medium | low` (100 / 75 / 50 / 33 % render size, or a percentage). Every clip whose
   Resolution is "Global" (the default) follows it, so one composition runs on a fast and a slow computer.
