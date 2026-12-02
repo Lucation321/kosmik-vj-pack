@@ -3,7 +3,7 @@
   "about": "Bold plain shapes of light for a hazy room (a dot = a rod, a line = a sheet, a ring = a cone). White by default, moves at rest.",
   "rate": [
     0.0,
-    1.2
+    1.2, 2.4
   ],
   "rate_note": "phase speed = 1.2 x Speed^2: Snake about one cell a second at Speed 0.5 (THEMES.md); 0 = frozen",
   "defaults": {

@@ -1,7 +1,7 @@
 {
   "theme": "Lyrics",
   "about": "The line in the clip's Text parameter as moving type (Orbitron). tools/kosmik-lyrics sends the line that is being sung; without it, type any text. No text = fully transparent, so it can lie over another layer.",
-  "rate": [0.0, 1.2],
+  "rate": [0.0, 1.2, 2.4],
   "rate_note": "new for Arena (no TouchDesigner original)",
   "defaults": { "intensity": 1.0, "speed": 0.15, "organic": 0.3, "hue": 0.0, "glitch": 0.0, "audio": 0.4 },
   "post": "post/neon.frag",

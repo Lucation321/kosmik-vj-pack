@@ -1,7 +1,7 @@
 {
   "theme": "Retro",
   "about": "Glitch art, very old computers and meme energy, all original pastiche drawn in code: a rolling-hills desktop with error pop-ups, a dancing pixel cat, a worn VHS tape, screensavers, text-mode screens. Calm at rest, the controller brings it to life. Mosh (datamosh on own camera footage) stays in the TouchDesigner rig for now.",
-  "rate": [0.0, 1.2],
+  "rate": [0.0, 1.2, 2.4],
   "rate_note": "phase speed = 1.2 x Speed^2 units/s, as rg_common.glsl documents for the TD clips; check the feel against TD",
   "defaults": { "intensity": 1.0, "speed": 0.15, "organic": 0.3, "hue": 0.0, "glitch": 0.0, "audio": 0.4 },
   "post": "post/tape.frag",

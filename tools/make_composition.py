@@ -87,13 +87,25 @@ def router():
             'type="Alpha" uniqueTypeId="A006" uniqueId="' + uid() + '" baseType="Mixer"/></ChoosableMixer></RenderPass>')
 
 
+THUMBS = root / "assets" / "thumbs" / "thumbs.json"  # preview pictures, written by tools/make_thumbs.py
+THUMBS = json.loads(THUMBS.read_text(encoding="utf-8")) if THUMBS.exists() else {}
+
+
+def preload(theme, name, inner=""):
+    """The clip's preview picture (Arena makes none by itself for generated clips)."""
+    d = THUMBS.get(f"{theme}/{name}")
+    if d:
+        inner += f'<EmbeddedThumbnail encoding="LZF" width="160" height="120" bitdepth="32" data="{d}"/>'
+    return f"<PreloadData>{inner}</PreloadData>" if inner else ""
+
+
 def clip(layer, column, v, defaults):
     params = (f'<ParamChoice name="Visual" T="FLOAT" default="0" value="{v["id"]}" storeChoices="0"/>'
               '<ParamChoice name="FFT" T="INT32" default="0" value="1" storeChoices="0"/>')
     for k, d0 in zip(KNOBS, PLUGIN_DEFAULTS):
         if abs(defaults[k] - d0) > 1e-6:
             params += rng(k.title(), d0, defaults[k])
-    return (f'<Clip name="Clip" uniqueId="{uid()}" layerIndex="{layer}" columnIndex="{column}">' + name_param("Kosmik", v["name"]) +
+    return (f'<Clip name="Clip" uniqueId="{uid()}" layerIndex="{layer}" columnIndex="{column}">' + preload(v["theme"], v["name"]) + name_param("Kosmik", v["name"]) +
             '<VideoTrack name="VideoTrack"><Params name="Params">' + rng("Width", "1920", CW) + rng("Height", "1080", CH) +
             f'</Params><RenderPass name="RenderPassChain">{transform()}</RenderPass>'
             f'<PrimarySource><VideoSource storage="0" name="VideoSource" width="{CW}" height="{CH}" type="GeneratorVideoSource">'
@@ -102,11 +114,11 @@ def clip(layer, column, v, defaults):
             '</VideoSource></PrimarySource></VideoTrack></Clip>')
 
 
-def video_clip(layer, column, name, path, w=1280, h=720):
+def video_clip(layer, column, name, path, theme, w=1280, h=720):
     """A plain video file clip; its size = the composition clip size, so a 720p loop fills the 1080p frame."""
     f = quoteattr(str(path))
     return (f'<Clip name="Clip" uniqueId="{uid()}" layerIndex="{layer}" columnIndex="{column}">'
-            f'<PreloadData><VideoFile value={f}/></PreloadData>' + name_param(name, name) +
+            + preload(theme, name, f'<VideoFile value={f}/>') + name_param(name, name) +
             '<VideoTrack name="VideoTrack"><Params name="Params">' + rng("Width", w, CW) + rng("Height", h, CH) +
             f'</Params><RenderPass name="RenderPassChain">{transform()}</RenderPass>'
             f'<PrimarySource><VideoSource name="VideoSource" width="{w}" height="{h}" type="VideoFormatReaderSource">'
@@ -115,7 +127,7 @@ def video_clip(layer, column, name, path, w=1280, h=720):
 
 def columns(t):
     """[(column name, clip maker(layer, column) or None)] for one deck."""
-    vis = sorted(t["visuals"], key=lambda v: v["id"])
+    vis = sorted((dict(v, theme=t["theme"]) for v in t["visuals"]), key=lambda v: v["id"])
     if args.loops and "loop_columns" in t:
         by_name = {v["name"]: v for v in vis}
         out = []
@@ -129,7 +141,7 @@ def columns(t):
                     print(f"warning: missing loop {f.name}, left out")
                     out.append((e["name"], None))
                 else:
-                    out.append((e["name"], lambda l, c, e=e, f=f: video_clip(l, c, e["name"], f)))
+                    out.append((e["name"], lambda l, c, e=e, f=f: video_clip(l, c, e["name"], f, t["theme"])))
             else:
                 out.append(("Column #", None))
         return out

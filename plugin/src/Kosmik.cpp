@@ -392,7 +392,7 @@ private:
 		// Clock: speed-integrated so speed changes never jump; Freeze stops it, Scrub offsets it (full range = 10 s;
 		// a jump over half the range is a wrap, so an endless jog wheel can go on for as long as it likes).
 		const float speed = pKnob[ kSpeed ]->GetValue();
-		const float rate  = ( !( pFreeze->GetValue() > 0.5f ) && V ) ? V->rate[ 0 ] + V->rate[ 1 ] * speed * speed : 0.0f;
+		const float rate  = ( !( pFreeze->GetValue() > 0.5f ) && V ) ? V->rate[ 0 ] + V->rate[ 1 ] * speed * speed + V->rate[ 2 ] * std::pow( speed, 5.0f ) : 0.0f;
 		phase += dt * rate;
 		float scrubStep = pScrub->GetValue() - lastScrub;
 		lastScrub       = pScrub->GetValue();

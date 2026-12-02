@@ -1,7 +1,7 @@
 {
   "theme": "Classic",
   "about": "The first visuals of the rig: tunnel, fluid, grid and the logo. Audio-reactive and busier than the later themes.",
-  "rate": [0.05, 2.0],
+  "rate": [0.05, 2.0, 4.0],
   "defaults": { "intensity": 0.7, "speed": 0.3, "organic": 0.3, "hue": 0.0, "glitch": 0.0, "audio": 0.5 },
   "post": "post/glitch.frag",
   "clean_post": true,

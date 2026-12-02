@@ -1,10 +1,7 @@
 {
   "theme": "Liquid",
   "about": "Liquid metal, ferrofluid, microscope worlds: near-monochrome silver / black chrome at rest with a hint of iridescence; calm, almost still at rest.",
-  "rate": [
-    0.0,
-    1.0
-  ],
+  "rate": [0.0, 1.0, 2.0],
   "rate_note": "phase speed = Speed^2 units/s like Acid (the TD Liquid clips were built from the Acid template); check the feel against TD",
   "defaults": {
     "intensity": 1.0,
