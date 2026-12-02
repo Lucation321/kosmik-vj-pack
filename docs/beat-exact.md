@@ -22,16 +22,3 @@ clip starts listening when it starts playing and needs about 8 seconds of bass f
 The **DROP** button changes the scene at once, whatever "Scene on" says. It flashes too if Drops includes Flash.
 
 Without Link, Beat = Tempo follows Arena's own BPM (tap it in).
-
-
-## Drops and buildups from djay Pro 6 (it knows them before they come)
-1. djay Pro 6 (Mac or Windows): Settings > Advanced > **Enable OSC**, port **7010**. IP address: 127.0.0.1 when djay runs on
-   the Arena computer, otherwise the Arena computer's address on the shared Wi-Fi or hotspot.
-2. Kosmik Router: **Djay** = Strobe builds / Flash + scene / Dark, then bang / Mix. **DjayAmount** = how strong.
-   **Strobe builds** and **Mix** flash fast: they can be dangerous for people with photosensitive epilepsy.
-3. The Router's Status shows what it hears, e.g. `djay: Buildup > Drop` (`djay?` = nothing arrives).
-
-Songs djay has no sections for change nothing. With Autopilot on, scenes follow djay's sections instead of counted bars.
-Set AllDrops to Off or Clip, otherwise drops heard by the microphone flash too. The port is only open while Djay is on.
-If djay also reacts to the Hercules: djay Settings > MIDI Devices > Configure > untick "Enable DJControl ...".
-Test without sound: `python3 tools/djay_sim.py` (stop OSC in djay first).
