@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Write the Arena composition "Kosmik Themes" from the visual manifests (Resolume Arena 7.29 format, Mac + Windows).
 
-Usage: python3 tools/make_composition.py [out.avc] [--clip-size 1280x720]
+Usage: python3 tools/make_composition.py [out.avc] [--clip-size 1280x720] [--loops DIR]
 
 One deck per theme (in id order), 4 groups "Out 1-4" x layers A / B (layer A = the left Hercules deck, B = the right),
 8 columns; every layer holds the theme's visuals in columns 1.., so any output can play any visual. Kosmik Router on
 the composition. Each clip: Visual = its id, FFT = External, and the visual's calm defaults written out (a composition
 load never pushes defaults, so they must be in the file). Only non-default values are written; Arena fills in the rest.
+--loops DIR: decks whose manifest has "loop_columns" (Underground) get that layout instead, with pre-rendered video
+loops from DIR/<theme>/ as plain video clips (absolute paths: a local build, never commit its output). Missing files
+are left out with a warning.
 """
 # FFT source as Arena stores it: 0 = Composition, 1 = External (the audio input, e.g. the mic), 2 = Local.
 import argparse, json, pathlib
@@ -16,6 +19,7 @@ root = pathlib.Path(__file__).resolve().parent.parent
 ap = argparse.ArgumentParser()
 ap.add_argument("out", nargs="?", default=str(root / "composition" / "Kosmik Themes.avc"))
 ap.add_argument("--clip-size", default="1920x1080")
+ap.add_argument("--loops", help="folder with <theme>/<file> video loops (local builds only)")
 args = ap.parse_args()
 CW, CH = (int(x) for x in args.clip_size.lower().split("x"))
 KNOBS = ["intensity", "speed", "organic", "hue", "glitch", "audio"]
@@ -64,6 +68,40 @@ def clip(layer, column, v, defaults):
             '</VideoSource></PrimarySource></VideoTrack></Clip>')
 
 
+def video_clip(layer, column, name, path, w=1280, h=720):
+    """A plain video file clip; its size = the composition clip size, so a 720p loop fills the 1080p frame."""
+    f = quoteattr(str(path))
+    return (f'<Clip name="Clip" uniqueId="{uid()}" layerIndex="{layer}" columnIndex="{column}">'
+            f'<PreloadData><VideoFile value={f}/></PreloadData>' + name_param(name, name) +
+            '<VideoTrack name="VideoTrack"><Params name="Params">' + rng("Width", w, CW) + rng("Height", h, CH) +
+            f'</Params><RenderPass name="RenderPassChain">{transform()}</RenderPass>'
+            f'<PrimarySource><VideoSource name="VideoSource" width="{w}" height="{h}" type="VideoFormatReaderSource">'
+            f'<VideoFormatReaderSource fileName={f}/></VideoSource></PrimarySource></VideoTrack></Clip>')
+
+
+def columns(t):
+    """[(column name, clip maker(layer, column) or None)] for one deck."""
+    vis = sorted(t["visuals"], key=lambda v: v["id"])
+    if args.loops and "loop_columns" in t:
+        by_name = {v["name"]: v for v in vis}
+        out = []
+        for e in t["loop_columns"]:
+            if "visual" in e:
+                v = by_name[e["visual"]]
+                out.append((v["name"], lambda l, c, v=v: clip(l, c, v, dict(t["defaults"], **v.get("defaults", {})))))
+            elif "loop" in e:
+                f = pathlib.Path(args.loops).expanduser() / t["theme"] / e["loop"]
+                if not f.exists():
+                    print(f"warning: missing loop {f.name}, left out")
+                    out.append((e["name"], None))
+                else:
+                    out.append((e["name"], lambda l, c, e=e, f=f: video_clip(l, c, e["name"], f)))
+            else:
+                out.append(("Column #", None))
+        return out
+    return [(v["name"], lambda l, c, v=v: clip(l, c, v, dict(t["defaults"], **v.get("defaults", {})))) for v in vis[:COLS]]
+
+
 themes = []
 for m in (root / "visuals").glob("*/manifest.json"):
     t = json.loads(m.read_text(encoding="utf-8"))
@@ -75,9 +113,11 @@ PLUGIN_DEFAULTS = [dict(first["defaults"], **min(first["visuals"], key=lambda v:
 
 COLS = 8
 decks = [(uid(), t) for t in themes]
+deck_cols = {did: columns(t)[:COLS] for did, t in decks}  # Arena keeps 8 columns per deck
+MAXCOLS = COLS
 parts = ['<?xml version="1.0" encoding="utf-8"?>',
          f'<Composition name="Composition" uniqueId="{uid()}" numDecks="{len(decks)}" currentDeckIndex="0" numLayers="8" '
-         f'numColumns="{COLS}" compositionIsRelative="0">',
+         f'numColumns="{MAXCOLS}" compositionIsRelative="0">',
          '<versionInfo name="Resolume Arena" majorVersion="7" minorVersion="29" microVersion="0" revision="33052"/>',
          '<CompositionInfo name="Kosmik Themes" description="Kosmik VJ Pack: one deck per theme" width="1920" height="1080">' +
          "".join(f'<DeckInfo name={quoteattr(t["theme"])} id="{d}" closed="0"/>' for d, t in decks) + '</CompositionInfo>',
@@ -91,19 +131,23 @@ for i in range(8):
     parts.append(f'<Layer name="Layer" uniqueId="{uid()}" layerIndex="{i}" layerGroup="{i // 2}">{name_param("Layer #", "AB"[i % 2])}'
                  '<VideoTrack name="VideoTrack"><Params name="Params">' + rng("Opacity", "0.5", "1") + '</Params></VideoTrack></Layer>')
 parts.append('<TempoController name="TempoController"/>')
+nclips = 0
 for di, (did, t) in enumerate(decks):
-    vis = sorted(t["visuals"], key=lambda v: v["id"])[:COLS]
-    parts.append(f'<Deck name="Deck" uniqueId="{did}" numLayers="8" numColumns="{COLS}" closed="0" deckIndex="{di}">' +
+    cols = deck_cols[did]
+    ncol = max(COLS, len(cols))
+    parts.append(f'<Deck name="Deck" uniqueId="{did}" numLayers="8" numColumns="{ncol}" closed="0" deckIndex="{di}">' +
                  name_param("empty", t["theme"]))
-    for c in range(COLS):
-        parts.append(f'<Column uniqueId="{uid()}" columnIndex="{c}">{name_param("Column #", vis[c]["name"] if c < len(vis) else "Column #")}</Column>')
+    for c in range(ncol):
+        parts.append(f'<Column uniqueId="{uid()}" columnIndex="{c}">{name_param("Column #", cols[c][0] if c < len(cols) else "Column #")}</Column>')
     for layer in range(8):
-        for c, v in enumerate(vis):
-            parts.append(clip(layer, c, v, dict(t["defaults"], **v.get("defaults", {}))))
+        for c, (_, make) in enumerate(cols):
+            if make:
+                parts.append(make(layer, c))
+                nclips += 1
     parts.append('</Deck>')
 parts.append('</Composition>')
 out = pathlib.Path(args.out)
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text("\n".join(parts) + "\n", encoding="utf-8")
 print(f"wrote {out.name}: {len(decks)} decks ({', '.join(t['theme'] for _, t in decks)}), "
-      f"{sum(min(len(t['visuals']), COLS) for _, t in decks) * 8} clips")
+      f"{nclips} clips")

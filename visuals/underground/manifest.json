@@ -63,5 +63,30 @@
         }
       ]
     }
+  ],
+  "loops_note": "Woven and Structures are pre-rendered from TouchDesigner (tools/make_loops.py: 1280x720 DXV, Speed 0.4, seamless): Woven.mov = 3 takes (Organic 0.3/0.6/0.9, 60 s), Structures.mov = its 7 scenes (140 s); single-scene loops sit next to them for dragging in by hand (Arena keeps 8 columns per deck). Not in git: make_composition.py --loops <dir> adds them as video clips from <dir>/Underground/; without --loops the deck holds the live visuals only.",
+  "loop_columns": [
+    {
+      "loop": "Woven.mov",
+      "name": "Woven"
+    },
+    {
+      "visual": "Nodes"
+    },
+    {
+      "visual": "Cubes"
+    },
+    {
+      "visual": "Shards"
+    },
+    {
+      "visual": "Strands"
+    },
+    {
+      "loop": "Structures.mov",
+      "name": "Structures"
+    },
+    {},
+    {}
   ]
 }
