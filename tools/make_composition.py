@@ -4,7 +4,8 @@
 Usage: python3 tools/make_composition.py [out.avc] [--clip-size 1280x720] [--loops DIR]
 
 One deck per theme (in id order), 4 groups "Out 1-4" x layers A / B (layer A = the left Hercules deck, B = the right),
-8 columns; every layer holds the theme's visuals in columns 1.., so any output can play any visual. Kosmik Router on
+8 columns, MIDI preset "Kosmik Hercules" (tools/make_midi_preset.py), Strobe / Shift RGB / Fragment / Mirror Quad
+(bypassed) on every layer and group for the pads; every layer holds the theme's visuals in columns 1.., so any output can play any visual. Kosmik Router on
 the composition. Each clip: Visual = its id, FFT = External, and the visual's calm defaults written out (a composition
 load never pushes defaults, so they must be in the file). Only non-default values are written; Arena fills in the rest.
 --loops DIR: decks whose manifest has "loop_columns" (Underground) get that layout instead, with pre-rendered video
@@ -43,6 +44,22 @@ def rng(name, default, value):
 def transform():
     return (f'<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" '
             f'uniqueId="{uid()}" baseType="Effect"><View name="View" bCanBeDisabled="0" bCanBeRemoved="0"/></RenderPass>')
+
+
+FX = [("Strobe", "MSTX"), ("ShiftRGB", "A153"), ("Fragment", "sy08"), ("MirrorQuad", "A180")]  # the pads' effects
+
+
+def fx_chain():
+    """Strobe, Shift RGB, Fragment, Mirror Quad, all bypassed: the Hercules pads switch them (via the Kosmik Router)."""
+    out = ""
+    for name, tid in FX:
+        out += (f'<RenderPass storage="0" name="{name}" type="DryWetEffect" uniqueTypeId="{tid}" uniqueId="{uid()}" '
+                'baseType="DryWetEffect"><Params name="Params"><Param name="Bypassed" altName="Bypass" T="BOOL" default="0" '
+                f'value="1"/></Params><RenderPass name="{name}" type="{name}" uniqueTypeId="{tid}" uniqueId="{uid()}" '
+                f'baseType="Effect" dwType="Effect"/><ChoosableMixer name="Mixer"><VideoMixerStateID uniqueId="{uid()}"/>'
+                f'<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="{uid()}" baseType="Mixer"/>'
+                '</ChoosableMixer></RenderPass>')
+    return out
 
 
 def router():
@@ -121,15 +138,28 @@ parts = ['<?xml version="1.0" encoding="utf-8"?>',
          '<versionInfo name="Resolume Arena" majorVersion="7" minorVersion="29" microVersion="0" revision="33052"/>',
          '<CompositionInfo name="Kosmik Themes" description="Kosmik VJ Pack: one deck per theme" width="1920" height="1080">' +
          "".join(f'<DeckInfo name={quoteattr(t["theme"])} id="{d}" closed="0"/>' for d, t in decks) + '</CompositionInfo>',
-         name_param("", "Kosmik Themes"),
+         '<Params name="Params"><Param name="Name" T="STRING" default="" value="Kosmik Themes"/>'
+         '<Param name="MidiShortcutPreset" T="STRING" default="" value="Kosmik Hercules"/></Params>',
          '<AudioTrack name="AudioTrack"><AudioEffectChain name="AudioEffectChain"/></AudioTrack>',
          '<VideoTrack name="VideoTrack"><Params name="Params">' + rng("Width", "1920", "1920") + rng("Height", "1080", "1080") +
          f'</Params><RenderPass name="RenderPassChain">{transform()}{router()}</RenderPass></VideoTrack>']
 for g in range(4):
-    parts.append(f'<Group name="Group" uniqueId="{uid()}">{name_param("Layer Group #", "Out #")}</Group>')
+    parts.append(f'<Group name="Group" uniqueId="{uid()}">{name_param("Layer Group #", "Out #")}'
+                 f'<VideoTrack name="VideoTrack"><RenderPass name="RenderPassChain">{transform()}{fx_chain()}</RenderPass>'
+                 f'<ChoosableMixer name="Blend"><VideoMixerStateID uniqueId="{uid()}"/><RenderPass name="Alpha" type="Alpha" '
+                 f'uniqueTypeId="A006" uniqueId="{uid()}" baseType="Mixer"/></ChoosableMixer></VideoTrack></Group>')
 for i in range(8):
-    parts.append(f'<Layer name="Layer" uniqueId="{uid()}" layerIndex="{i}" layerGroup="{i // 2}">{name_param("Layer #", "AB"[i % 2])}'
-                 '<VideoTrack name="VideoTrack"><Params name="Params">' + rng("Opacity", "0.5", "1") + '</Params></VideoTrack></Layer>')
+    # Crossfader side: layer A -> side A (1), layer B -> side B (2), so the Hercules crossfader mixes the two decks.
+    # Layers need their Blend and Transition mixers in the file, or Arena drops the effect chain.
+    parts.append(f'<Layer name="Layer" uniqueId="{uid()}" layerIndex="{i}" layerGroup="{i // 2}"><Params name="Params">'
+                 f'<Param name="Name" T="STRING" default="Layer #" value="{"AB"[i % 2]}"/>'
+                 f'<ParamChoice name="CrossfaderGroup" T="INT32" default="0" value="{1 + i % 2}" storeChoices="0"/></Params>'
+                 '<VideoTrack name="VideoTrack"><Params name="Params">' + rng("Opacity", "0.5", "1") + '</Params>'
+                 f'<RenderPass name="RenderPassChain">{transform()}{fx_chain()}</RenderPass>'
+                 f'<ChoosableMixer name="Blend"><VideoMixerStateID uniqueId="{uid()}"/><RenderPass name="Add" type="Add" '
+                 f'uniqueTypeId="A005" uniqueId="{uid()}" baseType="Mixer"/></ChoosableMixer>'
+                 f'<ChoosableMixer name="Transition"><VideoMixerStateID uniqueId="{uid()}"/><RenderPass name="Alpha" type="Alpha" '
+                 f'uniqueTypeId="A006" uniqueId="{uid()}" baseType="Mixer"/></ChoosableMixer></VideoTrack></Layer>')
 parts.append('<TempoController name="TempoController"/>')
 nclips = 0
 for di, (did, t) in enumerate(decks):

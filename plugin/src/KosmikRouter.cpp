@@ -5,6 +5,7 @@
 #include <FFGLSDK.h>
 #include "kz_gl.h"
 #include <array>
+#include <chrono>
 #include <cmath>
 #include <cstring>
 #include <map>
@@ -106,6 +107,13 @@ const std::vector< Control > kControls = {
 #define KOSMIK_VISUALS_PLUGIN "kosmik"
 #endif
 const std::string kVisualsPlugin = KOSMIK_VISUALS_PLUGIN;
+// Layer and group effects the pads switch (names as in Arena's OSC addresses) and their dry/wet amount parameter.
+const char* kFx[ 4 ] = { "strobe", "shiftrgb", "fragment", "mirrorquad" };
+// SHIFT + knob = effect amount (mapping v5): FILTER (Hue) -> Mirror Quad, LOW (Speed) -> Fragment, MID (Organic) ->
+// Shift RGB, HIGH (Glitch) -> Strobe. Index into kControls -> effect, -1 = no shift function.
+const int kShiftFx[ 7 ] = { 3, 2, 1, 0, -1, -1, -1 };
+const int kHue = 0, kGlitch = 3, kAudio = 4, kTempo = 6;
+const float kBurstGlitch = 0.85f;// SYNC (hold) and DROP: glitch level of the burst
 const int kLayers    = 8;
 const int kClipSlots = 8;
 const float kPickup  = 0.04f;// soft takeover: the knob takes over once it is this close to the layer's value
@@ -140,6 +148,41 @@ public:
 		pStatus     = ParamText::create( "Status", "L: Out 1  R: Out 1" );
 		SetParamInfo( statusIndex, "Status", FF_TYPE_TEXT, pStatus->text.c_str() );
 		params.push_back( pStatus );
+
+		// Phase 5 (Hercules preset), appended after Status: never reorder or rename (compositions store by index).
+		for( const char* deck : { "L", "R" } )
+		{
+			const std::string D = deck;
+			AddParam( Param::Create( D + "Shift", 0.0f ) );// SHIFT held (note velocity: on > 0.5)
+			for( int i = 1; i <= 4; ++i )
+				AddParam( Param::Create( D + "Fx" + std::to_string( i ), 0.0f ) );// pads 5-8: layer effect while held
+			for( int i = 1; i <= 4; ++i )
+				AddParam( ParamTrigger::Create( D + "FxLatch" + std::to_string( i ) ) );// SHIFT + pads 5-8
+			for( int i = 1; i <= 4; ++i )
+				AddParam( Param::Create( D + "GFx" + std::to_string( i ), 0.0f ) );// page 2 pads 1-4: group effect held
+			for( int i = 1; i <= 4; ++i )
+				AddParam( ParamTrigger::Create( D + "GFxLatch" + std::to_string( i ) ) );// page 2 SHIFT + pads 1-4
+			for( int i = 1; i <= 4; ++i )
+				AddParam( Param::Create( D + "FxAmt" + std::to_string( i ), 1.0f ) );// SHIFT + knob: effect amount
+			for( const char* t : { "NextScene", "Drop", "Cue", "Play", "StoreLook", "NextLook", "Hide", "HideGroup" } )
+				AddParam( ParamTrigger::Create( D + t ) );
+			AddParam( Param::Create( D + "Burst", 0.0f ) ); // SYNC held
+			AddParam( Param::Create( D + "Freeze", 0.0f ) );// jog top touched
+			AddParam( Param::Create( D + "Scrub", 0.5f ) ); // jog top turn (relative CC, re-centred by the router)
+			AddParam( Param::Create( D + "Spin", 0.5f ) );  // jog outer ring (relative CC): hue spin
+		}
+		AddParam( Param::Create( "HueNudge", 0.5f ) );// BROWSE turn (relative): every layer's hue
+		AddParam( Param::Create( "DeckStep", 0.5f ) );// SHIFT + BROWSE turn (relative): next / previous deck
+		for( auto& l : scrub )
+			l = 0.5f;
+		for( auto& l : fxLatched )
+			l.fill( false );
+		for( auto& g : gfxLatched )
+			g.fill( false );
+		for( auto& l : fxHeld )
+			l.fill( false );
+		for( auto& g : gfxHeld )
+			g.fill( false );
 
 		for( auto& layer : layerValue )
 			for( size_t i = 0; i < kControls.size(); ++i )
@@ -181,8 +224,34 @@ public:
 				const float v = GetParam( deck + kControls[ i ].suffix )->GetValue();
 				if( v == lastKnob[ d ][ i ] )
 					continue;
-				const float prev  = lastKnob[ d ][ i ];
+				float prev        = lastKnob[ d ][ i ];
 				lastKnob[ d ][ i ] = v;
+				size_t j          = i;
+				if( Held( deck + "Shift" ) && prev >= 0.0f )
+				{
+					pickedUp[ d ][ i ] = false;// the knob leaves its visual value: pick it up again after SHIFT
+					if( kShiftFx[ i ] >= 0 )
+					{
+						SendFxAmount( layer, kShiftFx[ i ], v );
+						continue;
+					}
+					if( i != (size_t)kTempo )
+						continue;
+					j = kAudio;// SHIFT + tempo fader = audio sensitivity (soft takeover against the layer's Audio)
+					if( shiftTempoPrev[ d ] < 0.0f )
+						prev = -1.0f;
+					else
+						prev = shiftTempoPrev[ d ];
+					shiftTempoPrev[ d ] = v;
+					float& cur = layerValue[ layer - 1 ][ j ];
+					const bool crossed = prev >= 0.0f && ( ( prev - cur ) * ( v - cur ) <= 0.0f );
+					if( std::fabs( v - cur ) > kPickup && !crossed )
+						continue;
+					cur = v;
+					Send( layer, kControls[ j ], v );
+					continue;
+				}
+				(void)j;
 				float& current    = layerValue[ layer - 1 ][ i ];
 				if( !pickedUp[ d ][ i ] )
 				{
@@ -195,16 +264,215 @@ public:
 				Send( layer, kControls[ i ], v );
 			}
 		}
+		UpdatePhase5();
 		if( statusDirty )
 		{
 			statusDirty = false;
-			const std::string s = "L: Out " + std::to_string( group[ 0 ] ) + "  R: Out " + std::to_string( group[ 1 ] );
+			std::string s = "L: Out " + std::to_string( group[ 0 ] ) + "  R: Out " + std::to_string( group[ 1 ] );
+			if( deckSteps != 0 )
+				s += std::string( "  DECK " ) + ( deckSteps > 0 ? "+" : "" ) + std::to_string( deckSteps );
 			pStatus->text = s;
 			RaiseParamEvent( statusIndex, FF_EVENT_FLAG_VALUE );
 		}
 	}
 
 private:
+	using Clock = std::chrono::steady_clock;
+	float Value( const std::string& name )
+	{
+		auto p = GetParam( name );
+		return p ? p->GetValue() : 0.0f;
+	}
+	bool Held( const std::string& name ) { return Value( name ) > 0.5f; }
+	bool Fired( const std::string& name )
+	{
+		for( unsigned int i = 0; i < params.size(); ++i )
+			if( params[ i ]->GetName() == name )
+				return latch.Take( i ) || params[ i ]->GetValue() > 0.5f;
+		return false;
+	}
+	// Relative CC (Hercules encoders: 1..63 = +steps, 65..127 = -steps) arriving as an absolute 0-1 value. The
+	// router reads the steps and puts the parameter back to the neutral 0.5, so the next click changes it again.
+	int Steps( const std::string& name )
+	{
+		auto p = GetParam( name );
+		if( !p )
+			return 0;
+		const float v = p->GetValue();
+		if( std::fabs( v - 0.5f ) < 0.003f )
+			return 0;
+		const int cc = (int)std::lround( v * 127.0f );
+		p->SetValue( 0.5f );
+		for( unsigned int i = 0; i < params.size(); ++i )
+			if( params[ i ] == p )
+				RaiseParamEvent( i, FF_EVENT_FLAG_VALUE );
+		if( cc == 0 || cc == 64 )
+			return 0;
+		return cc < 64 ? cc : cc - 128;
+	}
+	void SendClips( int layer, const std::string& param, float v )
+	{
+		const std::string L = "/composition/layers/" + std::to_string( layer );
+		for( int clip = 1; clip <= kClipSlots; ++clip )
+			osc.SendFloat( L + "/clips/" + std::to_string( clip ) + "/video/source/" + kVisualsPlugin + "/" + param, v );
+	}
+	// Arena takes a press as a single 1 (a 1 followed by a 0 is ignored, two presses in one frame count once).
+	void Press( const std::string& address ) { osc.SendFloat( address, 1.0f ); }
+	void SendFxAmount( int layer, int fx, float v )
+	{
+		osc.SendFloat( "/composition/layers/" + std::to_string( layer ) + "/video/effects/" + kFx[ fx ] + "/opacity", v );
+	}
+	void SendLayerFx( int layer, int fx )
+	{
+		const bool on = fxHeld[ layer - 1 ][ fx ] || fxLatched[ layer - 1 ][ fx ];
+		osc.SendFloat( "/composition/layers/" + std::to_string( layer ) + "/video/effects/" + kFx[ fx ] + "/bypassed", on ? 0.0f : 1.0f );
+	}
+	void SendGroupFx( int g, int fx )
+	{
+		const bool on = gfxHeld[ g - 1 ][ fx ] || gfxLatched[ g - 1 ][ fx ];
+		osc.SendFloat( "/composition/groups/" + std::to_string( g ) + "/video/effects/" + kFx[ fx ] + "/bypassed", on ? 0.0f : 1.0f );
+	}
+	void SetHue( int layer, float h )
+	{
+		h -= std::floor( h );
+		layerValue[ layer - 1 ][ kHue ] = h;
+		SendClips( layer, "hue", h );
+	}
+
+	void UpdatePhase5()
+	{
+		const auto now = Clock::now();
+		for( int d = 0; d < 2; ++d )
+		{
+			const std::string D = d == 0 ? "L" : "R";
+			const int g         = group[ d ];
+			const int layer     = 2 * g - 1 + d;
+			const bool shift    = Held( D + "Shift" );
+			if( !shift )
+				shiftTempoPrev[ d ] = -1.0f;
+			for( int i = 0; i < 4; ++i )
+			{
+				const std::string n = std::to_string( i + 1 );
+				const bool h        = Held( D + "Fx" + n );
+				if( h != fxHeld[ layer - 1 ][ i ] )
+				{
+					fxHeld[ layer - 1 ][ i ] = h;
+					SendLayerFx( layer, i );
+				}
+				if( Fired( D + "FxLatch" + n ) )
+				{
+					fxLatched[ layer - 1 ][ i ] = !fxLatched[ layer - 1 ][ i ];
+					SendLayerFx( layer, i );
+				}
+				const bool gh = Held( D + "GFx" + n );
+				if( gh != gfxHeldBy[ d ][ i ] )
+				{
+					gfxHeldBy[ d ][ i ] = gh;
+					gfxHeld[ g - 1 ][ i ] = gh;
+					SendGroupFx( g, i );
+				}
+				if( Fired( D + "GFxLatch" + n ) )
+				{
+					gfxLatched[ g - 1 ][ i ] = !gfxLatched[ g - 1 ][ i ];
+					SendGroupFx( g, i );
+				}
+				const float amt = Value( D + "FxAmt" + n );
+				if( amt != lastAmt[ d ][ i ] )
+				{
+					if( lastAmt[ d ][ i ] >= 0.0f )
+						SendFxAmount( layer, i, amt );
+					lastAmt[ d ][ i ] = amt;
+				}
+			}
+			if( Fired( D + "NextScene" ) )
+				SendClips( layer, "nextscene", 1.0f );
+			const bool cue  = Fired( D + "Cue" );
+			const bool play = Fired( D + "Play" );
+			if( Fired( D + "StoreLook" ) || ( cue && shift ) )
+				SendClips( layer, "storelook", 1.0f );
+			else if( cue )
+			{
+				SendClips( layer, "reset", 1.0f );
+				osc.SendFloat( "/composition/layers/" + std::to_string( layer ) + "/video/effects/transform/scale", 0.1f );
+				scrub[ layer - 1 ] = 0.5f;
+				for( size_t i = 0; i < kControls.size(); ++i )
+					if( kControls[ i ].target == Target::SourceParam )
+						layerValue[ layer - 1 ][ i ] = kControls[ i ].initial;// approximate: the visual's own defaults
+				layerValue[ layer - 1 ][ kTempo ] = 0.5f;
+				pickedUp[ d ].fill( false );
+			}
+			if( Fired( D + "NextLook" ) || ( play && shift ) )
+				SendClips( layer, "nextlook", 1.0f );
+			if( Fired( D + "Hide" ) )
+			{
+				layerHidden[ layer - 1 ] = !layerHidden[ layer - 1 ];
+				osc.SendFloat( "/composition/layers/" + std::to_string( layer ) + "/bypassed", layerHidden[ layer - 1 ] ? 1.0f : 0.0f );
+			}
+			if( Fired( D + "HideGroup" ) )
+			{
+				groupHidden[ g - 1 ] = !groupHidden[ g - 1 ];
+				osc.SendFloat( "/composition/groups/" + std::to_string( g ) + "/bypassed", groupHidden[ g - 1 ] ? 1.0f : 0.0f );
+			}
+			// Glitch burst: SYNC held, or DROP (0.4 s burst + next scene).
+			if( Fired( D + "Drop" ) )
+			{
+				dropUntil[ d ] = now + std::chrono::milliseconds( 400 );
+				SendClips( layer, "nextscene", 1.0f );
+			}
+			const bool burst = Held( D + "Burst" ) || now < dropUntil[ d ];
+			if( burst != bursting[ d ] )
+			{
+				bursting[ d ]   = burst;
+				burstLayer[ d ] = burst ? layer : burstLayer[ d ];
+				SendClips( burstLayer[ d ], "glitch", burst ? kBurstGlitch : layerValue[ burstLayer[ d ] - 1 ][ kGlitch ] );
+			}
+			const bool frz = Held( D + "Freeze" );
+			if( frz != frozen[ d ] )
+			{
+				frozen[ d ]      = frz;
+				freezeLayer[ d ] = frz ? layer : freezeLayer[ d ];
+				SendClips( freezeLayer[ d ], "freeze", frz ? 1.0f : 0.0f );
+			}
+			if( int n = Steps( D + "Scrub" ) )
+			{
+				float& sc = scrub[ layer - 1 ];
+				sc        = std::fmin( 1.0f, std::fmax( 0.0f, sc + 0.004f * n ) );
+				SendClips( layer, "scrub", sc );
+			}
+			if( int n = Steps( D + "Spin" ) )
+			{
+				SetHue( layer, layerValue[ layer - 1 ][ kHue ] + 0.004f * n );
+				pickedUp[ d ][ kHue ] = false;
+			}
+		}
+		if( int n = Steps( "HueNudge" ) )
+		{
+			for( int l = 1; l <= kLayers; ++l )
+				SetHue( l, layerValue[ l - 1 ][ kHue ] + 0.01f * n );
+			pickedUp[ 0 ][ kHue ] = pickedUp[ 1 ][ kHue ] = false;
+		}
+		// Deck steps as in mapping v5: collect clicks, switch 0.6 s after the last one, never within 3 s of the last switch.
+		if( int n = Steps( "DeckStep" ) )
+		{
+			deckSteps += n > 0 ? 1 : -1;
+			lastDeckClick = now;
+			statusDirty   = true;
+		}
+		if( deckSteps != 0 && deckPresses == 0 && now - lastDeckClick > std::chrono::milliseconds( 600 ) &&
+			now - lastDeckSwitch > std::chrono::seconds( 3 ) )
+		{
+			deckPresses = deckSteps;// sent one per 120 ms below
+			deckSteps   = 0;
+			statusDirty = true;
+		}
+		if( deckPresses != 0 && now - lastDeckSwitch > std::chrono::milliseconds( 120 ) )
+		{
+			Press( deckPresses > 0 ? "/composition/selectnextdeck" : "/composition/selectprevdeck" );
+			deckPresses += deckPresses > 0 ? -1 : 1;
+			lastDeckSwitch = now;
+		}
+	}
+
 	void Send( int layer, const Control& c, float v )
 	{
 		const std::string L = "/composition/layers/" + std::to_string( layer );
@@ -234,6 +502,20 @@ private:
 	std::array< std::array< float, 7 >, kLayers > layerValue;
 	std::array< std::array< float, 7 >, 2 > lastKnob;
 	std::array< std::array< bool, 7 >, 2 > pickedUp;
+	// Phase 5 state
+	std::array< float, kLayers > scrub;
+	std::array< std::array< bool, 4 >, kLayers > fxHeld, fxLatched;
+	std::array< std::array< bool, 4 >, 4 > gfxHeld, gfxLatched;
+	bool gfxHeldBy[ 2 ][ 4 ]   = {};
+	float lastAmt[ 2 ][ 4 ]    = { { -1, -1, -1, -1 }, { -1, -1, -1, -1 } };
+	float shiftTempoPrev[ 2 ]  = { -1.0f, -1.0f };
+	bool layerHidden[ kLayers ] = {};
+	bool groupHidden[ 4 ]       = {};
+	bool bursting[ 2 ] = {}, frozen[ 2 ] = {};
+	int burstLayer[ 2 ] = { 1, 2 }, freezeLayer[ 2 ] = { 1, 2 };
+	Clock::time_point dropUntil[ 2 ] = {};
+	int deckSteps = 0, deckPresses = 0;
+	Clock::time_point lastDeckClick = {}, lastDeckSwitch = {};
 };
 
 static PluginInstance p = Effect::CreatePlugin< KosmikRouter >( {

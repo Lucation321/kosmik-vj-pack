@@ -31,7 +31,7 @@ jobs:
           cp build/Release/*.dll kit/plugins/
           python tools/make_test_composition.py "kit/composition/Kosmik Selftest.avc"
           cp "install/windows/Install Kosmik VJ.bat" install/windows/SELFTEST.md kit/
-          cp midi/README.md kit/midi/
+          cp midi/README.md "midi/Kosmik Hercules.xml" kit/midi/
           echo "commit ${GITHUB_SHA}" > kit/VERSION.txt
       - uses: actions/upload-artifact@v4
         with:
