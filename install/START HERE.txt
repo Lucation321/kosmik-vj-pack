@@ -1,0 +1,117 @@
+KOSMIK VJ PACK - test release v0.1
+==================================
+
+Audio-reactive visuals for Resolume Arena, played live with a Hercules DJControl Mix Ultra.
+11 themes (Classic, Haze, Acid, Cyber, Saver, Halloween, Constellation, Retro, Liquid, Underground, Lyrics),
+55 visuals, all running inside Arena: no other software to start next to it.
+
+This is the first test release. Please say what worked and what didn't (see FEEDBACK at the end).
+
+
+WHAT YOU NEED
+-------------
+- Resolume Arena 7.29 or newer. Arena, not Avenue: Avenue can't do projection mapping.
+- Windows 10 or 11 (64-bit) with an up-to-date graphics driver, or macOS 13.4 or newer (Apple Silicon or Intel).
+- A Hercules DJControl Mix Ultra (USB cable, or Bluetooth on a Mac). Without it you can still play with the mouse.
+- A microphone or line input, so the visuals hear the music.
+
+
+1. INSTALL
+----------
+Quit Arena first.
+
+Windows
+  1. Right-click the downloaded zip, pick "Extract All...", open the extracted folder.
+  2. Double-click "Install Kosmik VJ.bat".
+     If Windows says "Windows protected your PC": click "More info", then "Run anyway".
+
+Mac
+  1. Double-click the downloaded zip, open the folder that appears.
+  2. Right-click (or Control-click) "Install Kosmik VJ.command", pick Open, then Open again.
+     If there is no Open button (newer macOS): click Done, open System Settings > Privacy & Security,
+     scroll down and click "Open Anyway" next to the installer, then confirm.
+
+The installer copies into your Documents/Resolume Arena folder:
+  Extra Effects/       4 plugins: Kosmik, Kosmik Look, Kosmik Router, Kosmik FX
+  Compositions/        Kosmik Themes.avc
+  Shortcuts/MIDI/      Kosmik Hercules.xml (the controller mapping)
+If you already have files with those names, it first copies them to Documents/Resolume Arena/Kosmik backups/.
+
+
+2. FIRST START (once)
+---------------------
+Start Arena, then open Arena > Preferences:
+  a. MIDI: tick "DJControl Mix Ultra" as Input AND as Output (the output lights the pads).
+     Over Bluetooth it is called "DJControl Mix Ultra Bluetooth".
+  b. OSC: switch OSC Input on, port 7000. The controller's knobs go through it.
+  c. Audio: set "External Audio FFT Input" to your microphone or line input.
+  d. Webserver: switch it on, port 8080. Only needed for Autopilot to change clips by itself.
+Close Preferences, then Composition > Open... > Documents/Resolume Arena/Compositions/Kosmik Themes.avc.
+Check: Shortcuts > MIDI shows "Kosmik Hercules".
+
+Bluetooth on a Mac: open Audio MIDI Setup > Window > Show MIDI Studio > Bluetooth (the icon in the toolbar),
+connect the Hercules there, then tick it in Arena (step a). Bluetooth on Windows is not tested yet: use the cable.
+
+Projector: set up your output in Arena under Output > Advanced Output, as with any Arena show.
+
+
+3. PLAY
+-------
+Every theme is a deck. The composition has 4 output groups (Out 1-4), each with a layer A (left side of the
+Hercules) and a layer B (right side).
+
+  HOT CUE pads 1-4, SHIFT + pads 1-4    clips 1-8 of the deck on that side's layer
+  LOOP / FX / NEURAL (mode buttons)      the pads and knobs work on output group 2 / 3 / 4
+  FILTER / LOW / MID / HIGH knobs        hue / speed / organic / glitch (turn through the current value first)
+  Volume fader / tempo fader             layer opacity / zoom (centre = 100 %)
+  Pads 5-8 held                          Strobe / Shift RGB / Fragment / Mirror Quad (SHIFT + pad = stays on)
+  CUE                                    calm reset of the layer
+  SHIFT + PLAY / SHIFT + CUE             next look / store the current look
+  SYNC held                              glitch burst
+  Jog wheel                              touch = freeze, turn = scrub, outer ring = hue spin
+  Crossfader, MASTER                     mix left against right, overall brightness
+  NEURAL MIX centre                      blackout (press again to come back)
+  BROWSE turn / press                    hue of everything / tap tempo
+  SHIFT + BROWSE turn                    next / previous theme deck
+  Page 2 (SHIFT + a mode button)         pads 1-4 = effects on the whole group, pad 6 = Autopilot on/off,
+                                         pad 7 = next scene, pad 8 = DROP (glitch burst + next scene)
+
+Every control is listed in midi/Controller map.md.
+
+Autopilot plays by itself when nobody touches anything (switch it on with page 2 pad 6, or tick Autopilot on the
+Kosmik Router effect of the composition).
+
+Slow computer? After the first start there is a file "Kosmik settings.txt" in Documents/Resolume Arena/Extra Effects.
+Open it in a text editor and set  quality = high  (or medium, or low). Arena picks it up while running.
+
+
+KNOWN LIMITS IN v0.1
+--------------------
+- Built and tested on a Mac with the real Hercules. Not yet tested on a Windows PC: if you're on Windows, you're
+  the first, so please report what happens.
+- Underground has its 4 live visuals; Woven and Structures are video loops and are not in the pack.
+- The Lyrics deck shows text you type into the clip's Text field. Live song recognition is a separate Mac helper
+  that isn't included yet.
+- No printed cheat sheet yet: use the table above and midi/Controller map.md.
+
+
+UNINSTALL
+---------
+Delete from Documents/Resolume Arena:
+  Extra Effects/Kosmik*.dll (Windows) or Extra Effects/Kosmik*.bundle (Mac), and Extra Effects/Kosmik settings.txt
+  Compositions/Kosmik Themes.avc
+  Shortcuts/MIDI/Kosmik Hercules.xml
+Earlier versions of your files are in Kosmik backups/.
+
+
+FEEDBACK
+--------
+Tell the person who sent you this, or open an issue: https://github.com/Lucation321/kosmik-vj-pack/issues
+Useful to mention: Windows or Mac, your graphics card, Arena version, what you did and what happened.
+
+
+LICENCE
+-------
+Code and shaders: MIT (LICENSE.txt). The Kosmik constellation logo and other Kosmik art: all rights reserved,
+included only so the pack works. Fonts: SIL Open Font License. Resolume FFGL SDK: BSD-3-Clause. Studio HDRI: CC0.
+All licence texts are in the licences folder.
